@@ -22,7 +22,7 @@ const navItems = [
   <div class="sl-device">
     <div class="sl-lid">
       <div class="sl-bezel">
-        <span class="sl-cam" aria-hidden="true"></span>
+        <span class="sl-notch" aria-hidden="true"></span>
         <div class="sl-screen" id="sl-screen">
           <header class="sl-chrome">
             <span class="sl-dots" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -45,6 +45,7 @@ const navItems = [
         </div>
       </div>
     </div>
+    <div class="sl-bname" aria-hidden="true">MacBook Pro</div>
     <div class="sl-hinge" aria-hidden="true"></div>
     <div class="sl-base" aria-hidden="true">
       <div class="sl-deck">
@@ -138,7 +139,9 @@ if (root) {
 .sl-device{position:relative;max-width:880px;margin:0 auto;perspective:2400px;perspective-origin:50% -20%}
 .sl-lid{position:relative;background:linear-gradient(180deg,#f4f5f7 0%,#d4d7dc 55%,#b7bbc3 100%);padding:3px 3px 0;border-radius:calc(1.6cqw + 6px) calc(1.6cqw + 6px) 0 0;box-shadow:inset 0 1px 0 #ffffffe6,inset 1px 0 0 #ffffff80,inset -1px 0 0 #00000014}
 .sl-bezel{position:relative;background:#0b0b0d;border-radius:1.6cqw 1.6cqw 0 0;padding:1.9% 1.9% 2.4%;box-shadow:inset 0 0 0 1px #000}
-.sl-cam{position:absolute;top:.7%;left:50%;transform:translateX(-50%);width:max(4px,.45cqw);height:max(4px,.45cqw);border-radius:50%;background:radial-gradient(circle at 35% 35%,#41527a,#0b0d12 70%);box-shadow:0 0 2px #000;z-index:2}
+.sl-notch{position:absolute;top:0;left:50%;transform:translateX(-50%);width:12%;height:3.4%;background:#08080a;border-radius:0 0 .9cqw .9cqw;z-index:6}
+.sl-notch:after{content:'';position:absolute;top:30%;left:50%;transform:translateX(-50%);width:max(3px,.4cqw);height:max(3px,.4cqw);border-radius:50%;background:radial-gradient(circle at 35% 35%,#41527a,#0b0d12 70%)}
+.sl-bname{background:#08080a;color:#9aa0a8;text-align:center;font-size:.95cqw;letter-spacing:.04em;padding:.35cqw 0 .5cqw;font-family:Arial,Helvetica,sans-serif}
 .sl-screen{position:relative;aspect-ratio:16/10;border-radius:.5cqw;overflow:hidden;display:flex;flex-direction:column;background:linear-gradient(150deg,#fdf8f0,#f6ead9);box-shadow:inset 0 0 0 1px #00000066;font-family:Arial,Helvetica,sans-serif}
 .sl-glare{position:absolute;inset:0;z-index:5;pointer-events:none;background:linear-gradient(112deg,rgba(255,255,255,.10) 0%,rgba(255,255,255,.03) 30%,transparent 46%),radial-gradient(130% 100% at 88% -10%,rgba(255,255,255,.10),transparent 55%)}
 .sl-hinge{position:relative;height:max(7px,.9cqw);width:100%;background:linear-gradient(180deg,#43464c 0%,#17181b 45%,#2e3136 100%);box-shadow:inset 0 1px 1px #00000099;border-radius:0 0 2px 2px}
