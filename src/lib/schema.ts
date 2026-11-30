@@ -28,6 +28,16 @@ export function getOrganizationEntity() {
       url: `${siteConfig.siteUrl}/`
     },
     url: `${siteConfig.siteUrl}/`,
+    sameAs: [
+      siteConfig.social.linkedin,
+      siteConfig.social.x,
+      siteConfig.social.github,
+      siteConfig.social.instagram,
+      siteConfig.social.youtube,
+      siteConfig.social.clutch,
+      siteConfig.social.trustpilot,
+      siteConfig.social.googleMaps
+    ],
     logo: {
       "@type": "ImageObject",
       "@id": `${siteConfig.siteUrl}/#logo`,
@@ -40,7 +50,7 @@ export function getOrganizationEntity() {
     description: siteConfig.meta.defaultDescription,
     address: {
       "@type": "PostalAddress",
-      addressLocality: siteConfig.contact.address.city,
+      addressLocality: `${siteConfig.contact.address.locality}, ${siteConfig.contact.address.city}`,
       addressRegion: siteConfig.contact.address.state,
       addressCountry: siteConfig.contact.address.countryCode
     },
