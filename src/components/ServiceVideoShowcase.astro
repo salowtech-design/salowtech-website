@@ -58,7 +58,7 @@ const {
         controls
         playsinline
         preload="none"
-        poster="/assets/video_cover_black.webp"
+        poster={poster}
       >
         <source src={videoSrc} type="video/mp4" />
         {fallbackVideoSrc && <source src={fallbackVideoSrc} type="video/mp4" />}
