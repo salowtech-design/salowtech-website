@@ -58,20 +58,8 @@
 
   <!-- typing line -->
   <g transform="translate(92,238)">
-    <rect x="-8" y="-22" width="430" height="34" rx="8" fill="#1C1713" fill-opacity="0.045"/>
     <text class="sans type" x="0" y="1" font-size="17" fill="#1C1713">Web · Apps · CRM · ERP · AI agents</text>
     <rect class="caret" x="284" y="-17" width="2.4" height="24" fill="#7D3024"/>
   </g>
 
-  <!-- chips -->
-  <g class="sans" font-size="14.5">
-    <g>
-      <rect x="88" y="282" width="118" height="32" rx="16" fill="#7D3024"/>
-      <text x="147" y="303" text-anchor="middle" fill="#FAF7F0">salowtech.com</text>
-    </g>
-    <g>
-      <rect x="218" y="282" width="172" height="32" rx="16" fill="none" stroke="#7D3024" stroke-opacity="0.5"/>
-      <text x="304" y="303" text-anchor="middle" fill="#7D3024">Surat, Gujarat, India</text>
-    </g>
-  </g>
 </svg>
