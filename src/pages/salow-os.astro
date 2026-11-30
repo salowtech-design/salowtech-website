@@ -1,0 +1,162 @@
+---
+/**
+ * Salow OS & Salow Browser Launch Page
+ * Purpose: Public launch/download page for the first public builds of Salow OS
+ *   and Salow Browser, with an honest "what's not done yet" section.
+ * Consumers: Astro route (/salow-os).
+ * Backend/API: None (static). Download URLs live in src/lib/salow-release.ts.
+ */
+import Layout from "../layouts/Layout.astro";
+import { pagesSEO } from "../lib/seo";
+import { getLegalPageSchema } from "../lib/schema";
+import {
+  salowOsRelease,
+  salowBrowserRelease,
+  salowOsFacts,
+  salowBrowserFacts,
+  salowReleaseLimits
+} from "../lib/salow-release";
+
+const seo = pagesSEO.salowOs;
+const title = seo.title;
+const description = seo.description;
+const keywords =
+  "Salow OS download, Salow Browser download, Salowtech operating system, Salow OS first public build, Salow Browser public build, Salow Technologies";
+const canonicalPath = seo.canonicalPath;
+const ogTitle = seo.title;
+const ogDescription = seo.description;
+const bodyClass =
+  "selection:bg-neutral-900 selection:text-white min-h-screen bg-[#FAF7F0] font-sans antialiased text-stone-900";
+const showChatbot = false;
+const schemaJson = getLegalPageSchema("Salow OS & Salow Browser", seo.canonicalPath, seo.description);
+---
+
+<Layout
+  title={title}
+  description={description}
+  keywords={keywords}
+  canonicalPath={canonicalPath}
+  ogTitle={ogTitle}
+  ogDescription={ogDescription}
+  bodyClass={bodyClass}
+  showChatbot={showChatbot}
+  schemaJson={schemaJson}
+>
+  <main id="main-content" class="pt-36 sm:pt-44 pb-20">
+    <div class="max-w-[1340px] mx-auto px-5 sm:px-8 lg:px-12">
+      <!-- Breadcrumbs -->
+      <nav class="flex items-center gap-2 text-xs font-sans text-stone-500 mb-6">
+        <a href="/" class="hover:text-[#5C2017] transition-colors">Home</a>
+        <span>/</span>
+        <span class="text-stone-800 font-semibold">Salow OS &amp; Salow Browser</span>
+      </nav>
+
+      <!-- Headline -->
+      <div class="max-w-4xl mb-12">
+        <p class="text-xs font-bold uppercase tracking-wider text-[#5C2017] mb-3 font-sans">
+          {salowOsRelease.badge}
+        </p>
+        <h1 class="font-editorial text-4xl sm:text-5xl md:text-6xl text-neutral-950 font-normal tracking-tight leading-tight mb-2">
+          Salow OS &amp; Salow Browser
+        </h1>
+        <p class="text-xl sm:text-2xl font-editorial italic text-[#5C2017] mb-4">
+          Our own operating system and browser, in public for the first time
+        </p>
+        <p class="text-stone-600 text-base sm:text-lg leading-relaxed max-w-3xl font-sans">
+          Salow OS is an operating system built from zero at Salowtech in Surat, India, and Salow
+          Browser is its companion web browser, also available on its own. This is the first public
+          build: free to download and try, early by design, and honest about what is not finished
+          yet.
+        </p>
+      </div>
+
+      <!-- Downloads -->
+      <section id="download" class="max-w-4xl mb-14">
+        <h2 class="text-2xl mb-4">Download</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <div class="p-6 rounded-2xl border border-stone-200 bg-white">
+            <h3 class="text-lg font-semibold text-neutral-950 mb-1">{salowOsRelease.name}</h3>
+            <p class="text-sm text-stone-500 mb-4">Virtual-machine image, ready to boot and try.</p>
+            <div class="space-y-2.5">
+              {salowOsRelease.downloads.map((d) =>
+                d.url ? (
+                  <a
+                    href={d.url}
+                    class="block text-center px-5 py-2.5 rounded-xl bg-[#5C2017] text-white text-sm font-semibold hover:bg-[#4a1a12] transition-colors"
+                  >
+                    {d.label}
+                  </a>
+                ) : (
+                  <span class="block text-center px-5 py-2.5 rounded-xl bg-stone-100 text-stone-400 text-sm font-semibold cursor-not-allowed">
+                    {d.label} - link goes live at release
+                  </span>
+                )
+              )}
+            </div>
+          </div>
+          <div class="p-6 rounded-2xl border border-stone-200 bg-white">
+            <h3 class="text-lg font-semibold text-neutral-950 mb-1">{salowBrowserRelease.name}</h3>
+            <p class="text-sm text-stone-500 mb-4">Standalone builds for desktop and mobile.</p>
+            <div class="grid grid-cols-2 gap-2.5">
+              {salowBrowserRelease.downloads.map((d) =>
+                d.url ? (
+                  <a
+                    href={d.url}
+                    class="block text-center px-5 py-2.5 rounded-xl bg-[#5C2017] text-white text-sm font-semibold hover:bg-[#4a1a12] transition-colors"
+                  >
+                    {d.label}
+                  </a>
+                ) : (
+                  <span class="block text-center px-5 py-2.5 rounded-xl bg-stone-100 text-stone-400 text-sm font-semibold cursor-not-allowed">
+                    {d.label}
+                  </span>
+                )
+              )}
+            </div>
+            <p class="text-xs text-stone-400 mt-3">Standalone browser links go live at release.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- What it is -->
+      <section id="salow-os" class="max-w-4xl mb-10 p-6 rounded-2xl border border-stone-200 bg-white">
+        <h2 class="text-2xl mb-3">What is Salow OS</h2>
+        <ul class="list-disc pl-5 space-y-2 text-stone-700 leading-relaxed">
+          {salowOsFacts.map((fact) => <li>{fact}</li>)}
+        </ul>
+      </section>
+
+      <section id="salow-browser" class="max-w-4xl mb-10 p-6 rounded-2xl border border-stone-200 bg-white">
+        <h2 class="text-2xl mb-3">What is Salow Browser</h2>
+        <ul class="list-disc pl-5 space-y-2 text-stone-700 leading-relaxed">
+          {salowBrowserFacts.map((fact) => <li>{fact}</li>)}
+        </ul>
+      </section>
+
+      <!-- Honest limits -->
+      <section id="not-done-yet" class="max-w-4xl mb-10 p-6 rounded-2xl border border-[#E3CFA8] bg-[#FBF6EA]">
+        <h2 class="text-2xl mb-3">What is not done yet</h2>
+        <p class="text-stone-600 mb-3 leading-relaxed">
+          This is a first public build, and we would rather say the limits out loud than have you
+          find them yourself:
+        </p>
+        <ul class="list-disc pl-5 space-y-2 text-stone-700 leading-relaxed">
+          {salowReleaseLimits.map((limit) => <li>{limit}</li>)}
+        </ul>
+      </section>
+
+      <!-- Licences + contact -->
+      <section class="max-w-4xl mb-4 p-6 rounded-2xl border border-stone-200 bg-white">
+        <h2 class="text-2xl mb-3">Licences and thanks</h2>
+        <p class="text-stone-700 leading-relaxed mb-2">
+          Salow OS and Salow Browser include open-source components. The full list, with licence
+          texts, is on the <a href="/licences" class="underline text-[#5C2017] hover:text-[#4a1a12]">licences page</a>.
+        </p>
+        <p class="text-stone-700 leading-relaxed">
+          Found a bug or have feedback on the first build? Write to
+          <a href="mailto:contact@salowtech.com" class="underline text-[#5C2017] hover:text-[#4a1a12]">contact@salowtech.com</a>.
+        </p>
+      </section>
+    </div>
+  </main>
+</Layout>

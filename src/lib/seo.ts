@@ -111,6 +111,20 @@ export const pagesSEO: Record<string, PageSEO> = {
     canonicalPath: "/blog",
     h1: "Blog"
   },
+  salowOs: {
+    title: "Salow OS & Salow Browser - First Public Build | Salowtech",
+    description:
+      "Download the first public build of Salow OS, our operating system built from zero, and Salow Browser. Early by design, with an honest list of what is not finished yet.",
+    canonicalPath: "/salow-os",
+    h1: "Salow OS & Salow Browser"
+  },
+  licences: {
+    title: "Licences | Salowtech",
+    description:
+      "Open-source components and asset licences for Salow OS and Salow Browser public builds.",
+    canonicalPath: "/licences",
+    h1: "Licences"
+  },
   privacyPolicy: {
     title: "Privacy Policy | Salowtech",
     description:
