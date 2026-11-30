@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/readme/header.svg" alt="Salowtech - Your growth, our engineering" width="100%"/>
+<img src="https://raw.githubusercontent.com/salowtech-design/salowtech-website/main/assets/readme/header.svg?v=2" alt="Salowtech - Your growth, our engineering" width="100%"/>
 
 **The source behind [salowtech.com](https://salowtech.com) - the Salowtech studio site.**
 
