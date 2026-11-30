@@ -6772,17 +6772,12 @@ select:focus,
   cursor: pointer;
   transition: all 0.25s cubic-bezier(0.215, 0.61, 0.355, 1);
 }
-.am-personas-tab:hover {
-  background-color: var(--am--primary-light);
-  color: var(--am--primary-dark);
-}
 .am-personas-tab.w--current {
   border-color: var(--am--borders--black-medium);
   background-color: var(--am--primary-light);
   color: var(--am--primary-dark);
   font-weight: 600;
 }
-.am-personas-tab:hover .am-personas-hero-illustration,
 .am-personas-tab.w--current .am-personas-hero-illustration {
   opacity: 1;
 }

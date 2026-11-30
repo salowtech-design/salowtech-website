@@ -2204,20 +2204,22 @@ function initChatbotWidget() {
    14. Unified High-Performance Scroll Reveals Engine (120fps GPU Butter-Smooth)
    -------------------------------------------------------------------------- */
 function observeReplayReveal(target, onReveal, onReset) {
+  // Reveal once and stay revealed: fast scrolling up and down must never
+  // blank a section again. The observer disconnects after the first reveal
+  // and starts 400px before the section enters the viewport.
   if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) {
     onReveal();
     return;
   }
-  let shown = false;
-  new IntersectionObserver(entries => {
+  const io = new IntersectionObserver(entries => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
-        if (!shown) { shown = true; onReveal(); }
-      } else if (entry.boundingClientRect.bottom <= 0 || entry.boundingClientRect.top >= innerHeight) {
-        if (shown) { shown = false; onReset(); }
+        onReveal();
+        io.disconnect();
       }
     });
-  }, {threshold: 0, rootMargin: '0px'}).observe(target);
+  }, {threshold: 0, rootMargin: '400px 0px 400px 0px'});
+  io.observe(target);
 }
 
 function initScrollReveals() {
