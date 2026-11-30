@@ -1,0 +1,27 @@
+# Salowtech (Salow Technologies)
+
+> Software development and business workflow services. Project scope, costs, rights, timelines and support need a written agreement.
+
+## Services
+- [Web development](https://salowtech.com/web-development)
+- [Mobile app development](https://salowtech.com/mobile-app-development)
+- [CRM development](https://salowtech.com/crm-development)
+- [ERP development](https://salowtech.com/erp-development)
+- [HRM and payroll](https://salowtech.com/hrm-payroll)
+- [AI voice assistants](https://salowtech.com/ai-voice-assistant)
+- [SEO and search growth](https://salowtech.com/seo-and-growth)
+
+## Company and website
+- [About](https://salowtech.com/about-us)
+- [Contact](https://salowtech.com/contact-us)
+- [Testimonials, coming soon](https://salowtech.com/testimonials)
+- [Blog](https://salowtech.com/blog)
+- [Privacy](https://salowtech.com/privacy-policy)
+- [Terms](https://salowtech.com/terms-and-conditions)
+- [Sitemap](https://salowtech.com/sitemap.xml)
+- [RSS](https://salowtech.com/rss.xml)
+
+## Reading this site
+Service descriptions and technical planning guides are not measured client results, certifications or delivery guarantees. No search position, AI citation, lead volume, fixed performance score or app-store approval is guaranteed. AI can make mistakes. An enquiry does not create a signed NDA. Do not send secrets or confidential records through website forms or chat. Testimonials remain Coming Soon; no client quote or result is verified by this summary.
+
+This optional file is a navigation aid. It is not a search-engine inclusion mechanism.
