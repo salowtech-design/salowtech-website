@@ -73,9 +73,5 @@
       <rect x="218" y="282" width="172" height="32" rx="16" fill="none" stroke="#7D3024" stroke-opacity="0.5"/>
       <text x="304" y="303" text-anchor="middle" fill="#7D3024">Surat, Gujarat, India</text>
     </g>
-    <g>
-      <rect x="402" y="282" width="208" height="32" rx="16" fill="none" stroke="#7D3024" stroke-opacity="0.5"/>
-      <text x="506" y="303" text-anchor="middle" fill="#7D3024">Astro + Cloudflare Workers</text>
-    </g>
   </g>
 </svg>
