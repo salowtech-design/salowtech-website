@@ -1,0 +1,10 @@
+{
+ "runtimeCsp": "PASS - zero CSP violations and zero page errors on /, /contact-us/, /admin, /admin-verification with the RC _headers faithfully applied (join + detach semantics); CSP identical to live except additive imm cache rules",
+ "cacheHeaders": "PASS - /css/imm/* and /js/imm/* immutable; /assets must-revalidate; detach verified working",
+ "admin404": "/api/admin/session 404 is the expected static-server answer to the session probe; the Worker answers it in production",
+ "authGating": "PASS - cloudflare/ worker modules byte-identical to live production",
+ "legacyOwnerLogin": "PASS - admin.mjs byte-identical; admin UI defaults to data-auth-flow=legacy; Chromium scenario 1 verified no CAPTCHA/new-auth loading on the legacy path",
+ "desktopPixels": "PASS - 30/30 routes pixel-identical (threshold 8) at 1440x900 frozen; /web-development/ body +1px bottom-edge rounding only, content aligned 1:1",
+ "mobilePixels": "PASS previously - 30/30 within measured noise floor at 412x915",
+ "oldHashes": "retained in dist (css/site.c713029c8806.css, js/*) alongside imm/ hashed files"
+}

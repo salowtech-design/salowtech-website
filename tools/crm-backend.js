@@ -2,7 +2,7 @@ const fs = require('fs');
 const path = require('path');
 const os = require('os');
 
-let DATA_DIR = path.join(__dirname, '..', 'data');
+let DATA_DIR = process.env.CRM_DATA_DIR || path.join(__dirname, '..', 'data');
 let LEADS_FILE = path.join(DATA_DIR, 'leads.json');
 let SETTINGS_FILE = path.join(DATA_DIR, 'crm-settings.json');
 
@@ -14,7 +14,7 @@ const DEFAULT_SETTINGS = {
   adminFormatted: '+91 63517 88935',
   adminName: 'Salowtech Founder',
   notificationsEnabled: true,
-  webhookVerifyToken: process.env.WEBHOOK_VERIFY_TOKEN || 'salowtech_crm_token_2026'
+  webhookVerifyToken: process.env.WEBHOOK_VERIFY_TOKEN || ''
 };
 
 function ensureDataFiles() {
@@ -91,7 +91,7 @@ function saveLeads(leads) {
 
 function cleanPhoneNumber(phone) {
   if (!phone) return '';
-  const digits = phone.replace(/[^0-9]/g, '');
+  const digits = String(phone).replace(/[^0-9]/g, '');
   if (digits.length === 10) return '91' + digits;
   if (digits.length === 11 && digits.startsWith('0')) return '91' + digits.slice(1);
   return digits;
@@ -170,30 +170,35 @@ function createLead(leadData) {
 }
 
 function updateLead(id, updates) {
+  if (!id || !updates || typeof updates !== 'object') return null;
   const leads = getLeads();
   const idx = leads.findIndex(l => l.id === id);
   if (idx === -1) return null;
 
-  if (updates.status) leads[idx].status = updates.status;
-  if (updates.note) {
-    if (!leads[idx].notes) leads[idx].notes = [];
-    leads[idx].notes.push({
-      date: new Date().toISOString(),
-      text: updates.note.trim()
-    });
+  if (updates.status !== undefined) leads[idx].status = String(updates.status).trim();
+  if (updates.note !== undefined && updates.note !== null) {
+    const noteText = String(updates.note).trim();
+    if (noteText) {
+      if (!leads[idx].notes) leads[idx].notes = [];
+      leads[idx].notes.push({
+        date: new Date().toISOString(),
+        text: noteText
+      });
+    }
   }
-  if (updates.name) leads[idx].name = updates.name.trim();
-  if (updates.phone) {
-    leads[idx].phone = updates.phone.trim();
+  if (updates.name !== undefined) leads[idx].name = String(updates.name).trim();
+  if (updates.phone !== undefined) {
+    leads[idx].phone = String(updates.phone).trim();
     leads[idx].clientChatUrl = generateClientGreetingUrl(leads[idx]);
   }
-  if (updates.email) leads[idx].email = updates.email.trim();
+  if (updates.email !== undefined) leads[idx].email = String(updates.email).trim().toLowerCase();
 
   saveLeads(leads);
   return leads[idx];
 }
 
 function deleteLead(id) {
+  if (!id) return false;
   const leads = getLeads();
   const filtered = leads.filter(l => l.id !== id);
   if (filtered.length === leads.length) return false;

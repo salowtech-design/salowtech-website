@@ -1,16 +1,23 @@
 ---
+/**
+ * SEO & Growth Engineering Service Page
+ * Purpose: Covers technical SEO, Core Web Vitals optimization, and digital growth marketing.
+ * Consumers: Astro route (/seo-and-growth).
+ * Backend/API: POST /api/leads (via QuoteForm & Chatbot).
+ */
 import Layout from "../layouts/Layout.astro";
 import { Image } from "astro:assets";
 import mascotExplaining from "../assets/mascot_explaining.png";
 import salowtechMascot3d from "../assets/salowtech_mascot_3d.png";
 import ctaIllustration from "../assets/cta_illustration_cream.png";
 import salowtechLogo from "../assets/salowtech_logo.png";
+import seoStrategyGuide from "../assets/seo_strategy_guide.jpg";
 import ServiceVideoShowcase from "../components/ServiceVideoShowcase.astro";
 import Breadcrumb from "../components/Breadcrumb.astro";
 import RelatedServicesAndGuides from "../components/RelatedServicesAndGuides.astro";
-import { pagesSEO } from "../data/seo";
-import { getServiceSchema } from "../data/schema";
-import { getServiceRelatedData } from "../data/serviceGuides";
+import { pagesSEO } from "../lib/seo";
+import { getServiceSchema } from "../lib/schema";
+import { getServiceRelatedData } from "../lib/serviceGuides";
 
 const seo = pagesSEO.seoAndGrowth;
 const title = seo.title;
@@ -20,7 +27,7 @@ const keywords =
 const canonicalPath = seo.canonicalPath;
 const ogTitle = seo.title;
 const ogDescription = seo.description;
-const bodyClass = "bg-cream-100 text-slate-800 antialiased selection:bg-maroon-800 selection:text-white";
+const bodyClass = "bg-[#FAF7F0] text-slate-800 antialiased selection:bg-maroon-800 selection:text-white";
 const showChatbot = true;
 const relatedData = getServiceRelatedData("seo-and-growth");
 const schemaJson = getServiceSchema({
@@ -46,17 +53,13 @@ const schemaJson = getServiceSchema({
 >
   <!-- END: SiteHeader / Navigation -->
 
-  <main>
+  <main id="main-content" class="mobile-service">
     <Breadcrumb
-      items={[
-        { name: "Home", url: "/" },
-        { name: "Services", url: "/services" },
-        { name: "SEO & Growth" }
-      ]}
+      currentPage="SEO & Growth"
     />
 
     <!-- BEGIN: HeroSection -->
-    <section class="relative pt-28 sm:pt-36 pb-16 lg:pb-20 overflow-hidden bg-cream-50" data-purpose="hero-section">
+    <section class="relative pt-28 sm:pt-36 pb-16 lg:pb-20 overflow-hidden bg-[#FAF7F0]" data-purpose="hero-section">
       <div class="absolute inset-0 hero-pattern pointer-events-none"></div>
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
@@ -66,6 +69,7 @@ const schemaJson = getServiceSchema({
             <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 leading-[1.12] tracking-tight">
               SEO &amp; Growth
             </h1>
+<p class="text-xs text-stone-500 mt-3">Interface examples are demonstrations, not verified client results. Features, safeguards and costs are agreed per project.</p>
             <p class="text-xl sm:text-2xl font-bold text-slate-800 leading-snug mb-2">
               Dominate Search Rankings &amp; Accelerate{" "}
               <span class="italic font-serif text-maroon-800">Digital Growth</span>
@@ -75,27 +79,63 @@ const schemaJson = getServiceSchema({
             <ul class="space-y-3.5 pt-2 text-slate-700">
               <li class="flex items-start gap-3">
                 <span class="w-6 h-6 rounded-full bg-cream-200 text-maroon-800 flex items-center justify-center shrink-0 mt-0.5 text-xs font-bold">
-                  <i class="fa-solid fa-check"></i>
+                  <svg
+                    class="w-3.5 h-3.5"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.5"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                  >
+                    <path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"></path>
+                  </svg>
                 </span>
-                <span class="font-medium text-slate-800">Technical SEO &amp; Website Architecture Optimization</span>
+                <span class="font-medium text-slate-800">Technical SEO &amp; Core Web Vitals Optimization</span>
               </li>
               <li class="flex items-start gap-3">
                 <span class="w-6 h-6 rounded-full bg-cream-200 text-maroon-800 flex items-center justify-center shrink-0 mt-0.5 text-xs font-bold">
-                  <i class="fa-solid fa-check"></i>
+                  <svg
+                    class="w-3.5 h-3.5"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.5"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                  >
+                    <path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"></path>
+                  </svg>
                 </span>
-                <span class="font-medium text-slate-800">High-Intent Keyword Strategy &amp; Content Authority</span>
+                <span class="font-medium text-slate-800">High-Intent Keywords &amp; Topical Authority</span>
               </li>
               <li class="flex items-start gap-3">
                 <span class="w-6 h-6 rounded-full bg-cream-200 text-maroon-800 flex items-center justify-center shrink-0 mt-0.5 text-xs font-bold">
-                  <i class="fa-solid fa-check"></i>
+                  <svg
+                    class="w-3.5 h-3.5"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.5"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                  >
+                    <path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"></path>
+                  </svg>
                 </span>
-                <span class="font-medium text-slate-800">AI-Powered Search Optimization (AEO, GEO &amp; LLMO)</span>
+                <span class="font-medium text-slate-800">AI Search Optimization (AEO, GEO &amp; LLMO)</span>
               </li>
               <li class="flex items-start gap-3">
                 <span class="w-6 h-6 rounded-full bg-cream-200 text-maroon-800 flex items-center justify-center shrink-0 mt-0.5 text-xs font-bold">
-                  <i class="fa-solid fa-check"></i>
+                  <svg
+                    class="w-3.5 h-3.5"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.5"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                  >
+                    <path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"></path>
+                  </svg>
                 </span>
-                <span class="font-medium text-slate-800">Measurable Organic Conversions &amp; Revenue Scaling</span>
+                <span class="font-medium text-slate-800">Data-Driven Conversion Optimization (CRO)</span>
               </li>
             </ul>
 
@@ -106,25 +146,45 @@ const schemaJson = getServiceSchema({
                   class="px-6 py-2.5 rounded-full text-white font-medium text-sm hover:bg-maroon-900 transition-colors flex items-center gap-2"
                   href="/contact-us"
                 >
-                  <i class="fa-regular fa-paper-plane text-xs"></i> Contact Us
+                  <svg
+                    class="w-3.5 h-3.5"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                  >
+                    <path d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" stroke-linecap="round" stroke-linejoin="round"></path>
+                  </svg>{" "}
+                  Contact Us
                 </a>
               </div>
             </div>
           </div>
 
           <!-- Hero Right Column: Request A Quote Card -->
-          <div class="lg:col-span-5" id="contact">
+          <div class="lg:col-span-5" id="lead-form">
             <div class="bg-white rounded-2xl shadow-[0_12px_40px_-10px_rgba(43,35,26,0.08)] border border-[#E8E3D7] p-6 sm:p-7 relative">
               <div class="flex items-center justify-between mb-4">
                 <div>
                   <h2 class="text-base sm:text-lg font-bold text-neutral-900 tracking-tight">Request A Quote</h2>
-                  <p class="text-[11px] text-stone-500 mt-0.5">SEO roadmap &amp; sprint estimate in 24 hours</p>
+                  <p class="text-[11px] text-stone-500 mt-0.5">SEO scope and timeline discussion</p>
                 </div>
-                <div class="w-8 h-8 rounded-full bg-[#FAF7F2] border border-[#7D3024]/20 p-0.5 flex items-center justify-center shadow-xs overflow-hidden shrink-0" title="Salowtech Mascot">
-                  <Image src={salowtechMascot3d} alt="Salowtech Mascot" width={32} height={32} class="w-full h-full object-contain" loading="lazy" />
+                <div
+                  class="w-8 h-8 rounded-full bg-[#FAF7F2] border border-[#7D3024]/20 p-0.5 flex items-center justify-center shadow-xs overflow-hidden shrink-0"
+                  title="Salowtech Mascot"
+                >
+                  <Image
+                    src={salowtechMascot3d}
+                    alt="Salowtech Mascot"
+                    width={32}
+                    height={32}
+                    class="w-full h-full object-contain"
+                    loading="lazy"
+                  />
                 </div>
               </div>
-              <form class="space-y-2.5" onsubmit="event.preventDefault(); handleQuoteFormSubmit(this);">
+              <form class="space-y-2.5" data-salow-lead-form>
                 <div>
                   <label class="sr-only" for="lead_name">
                     Name*
@@ -189,11 +249,11 @@ const schemaJson = getServiceSchema({
                         d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"
                       />
                     </svg>
-                    <span>100% Strict Mutual NDA Protected</span>
+                    <span>Please avoid sharing secrets</span>
                   </span>
-                  <span class="font-bold text-neutral-800">Verified</span>
+                  <span class="font-bold text-neutral-800">Privacy</span>
                 </div>
-                <!-- Google reCAPTCHA v3 Protection Badge -->
+                <!-- a security verification service Protection Badge -->
                 <div class="px-3.5 py-2.5 bg-white border border-stone-200 rounded-xl flex items-center justify-between text-xs text-stone-600 shadow-2xs">
                   <span class="flex items-center gap-2 font-medium text-stone-700">
                     <svg
@@ -209,11 +269,11 @@ const schemaJson = getServiceSchema({
                         d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"
                       />
                     </svg>
-                    <span>Protected by Google reCAPTCHA v3</span>
+                    <span>Protected by a security check</span>
                   </span>
                   <span class="text-[11px] text-stone-400">
                     <a
-                      href="https://policies.google.com/privacy"
+                      href="https://www.cloudflare.com/privacypolicy/"
                       target="_blank"
                       rel="noopener noreferrer"
                       class="hover:underline hover:text-stone-600 transition-colors"
@@ -222,7 +282,7 @@ const schemaJson = getServiceSchema({
                     </a>
                     <span class="mx-1">&bull;</span>
                     <a
-                      href="https://policies.google.com/terms"
+                      href="https://www.cloudflare.com/website-terms/"
                       target="_blank"
                       rel="noopener noreferrer"
                       class="hover:underline hover:text-stone-600 transition-colors"
@@ -258,7 +318,7 @@ const schemaJson = getServiceSchema({
     <!-- END: HeroSection -->
 
     <!-- BEGIN: AuthorityValueSection -->
-    <section class="py-16 bg-cream-100 border-y border-cream-200" data-purpose="value-proposition">
+    <section class="py-16 bg-[#FAF7F0] border-y border-stone-200/60" data-purpose="value-proposition">
       <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-5">
         <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight leading-tight">
           From Search Clicks to{" "}
@@ -277,7 +337,16 @@ const schemaJson = getServiceSchema({
             href="/contact-us"
           >
             <span>Get SEO Consultation</span>
-            <i class="fa-solid fa-arrow-right text-xs"></i>
+            <svg
+              class="w-3.5 h-3.5"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+            >
+              <path d="M14 5l7 7m0 0l-7 7m7-7H3" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
           </a>
         </div>
       </div>
@@ -285,7 +354,7 @@ const schemaJson = getServiceSchema({
     <!-- END: AuthorityValueSection -->
 
     <!-- BEGIN: StrategicTakeawaysSection -->
-    <section class="py-20 bg-cream-50" data-purpose="key-takeaways" id="methodology">
+    <section class="py-20 bg-[#FAF7F0]" data-purpose="key-takeaways" id="methodology">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center max-w-3xl mx-auto mb-14">
           <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
@@ -305,43 +374,106 @@ const schemaJson = getServiceSchema({
             <ul class="space-y-3.5 text-slate-700">
               <li class="flex items-center gap-3">
                 <span class="w-5 h-5 rounded-full bg-maroon-800/10 text-maroon-800 flex items-center justify-center shrink-0 text-xs">
-                  <i class="fa-solid fa-check"></i>
+                  <svg
+                    class="w-3.5 h-3.5"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.5"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                  >
+                    <path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"></path>
+                  </svg>
                 </span>
                 <span class="font-medium text-slate-800">Technical SEO &amp; Website Optimization</span>
               </li>
               <li class="flex items-center gap-3">
                 <span class="w-5 h-5 rounded-full bg-maroon-800/10 text-maroon-800 flex items-center justify-center shrink-0 text-xs">
-                  <i class="fa-solid fa-check"></i>
+                  <svg
+                    class="w-3.5 h-3.5"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.5"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                  >
+                    <path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"></path>
+                  </svg>
                 </span>
                 <span class="font-medium text-slate-800">Keyword Research &amp; Search Intent Strategy</span>
               </li>
               <li class="flex items-center gap-3">
                 <span class="w-5 h-5 rounded-full bg-maroon-800/10 text-maroon-800 flex items-center justify-center shrink-0 text-xs">
-                  <i class="fa-solid fa-check"></i>
+                  <svg
+                    class="w-3.5 h-3.5"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.5"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                  >
+                    <path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"></path>
+                  </svg>
                 </span>
                 <span class="font-medium text-slate-800">On-Page SEO &amp; Content Optimization</span>
               </li>
               <li class="flex items-center gap-3">
                 <span class="w-5 h-5 rounded-full bg-maroon-800/10 text-maroon-800 flex items-center justify-center shrink-0 text-xs">
-                  <i class="fa-solid fa-check"></i>
+                  <svg
+                    class="w-3.5 h-3.5"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.5"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                  >
+                    <path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"></path>
+                  </svg>
                 </span>
-                <span class="font-medium text-slate-800">Local SEO &amp; Google Business Profile Optimization</span>
+                <span class="font-medium text-slate-800">Local SEO &amp; business profile Optimization</span>
               </li>
               <li class="flex items-center gap-3">
                 <span class="w-5 h-5 rounded-full bg-maroon-800/10 text-maroon-800 flex items-center justify-center shrink-0 text-xs">
-                  <i class="fa-solid fa-check"></i>
+                  <svg
+                    class="w-3.5 h-3.5"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.5"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                  >
+                    <path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"></path>
+                  </svg>
                 </span>
                 <span class="font-medium text-slate-800">High-Quality Authority Link Building</span>
               </li>
               <li class="flex items-center gap-3">
                 <span class="w-5 h-5 rounded-full bg-maroon-800/10 text-maroon-800 flex items-center justify-center shrink-0 text-xs">
-                  <i class="fa-solid fa-check"></i>
+                  <svg
+                    class="w-3.5 h-3.5"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.5"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                  >
+                    <path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"></path>
+                  </svg>
                 </span>
                 <span class="font-medium text-slate-800">AI SEO (AEO, GEO, LLMO &amp; HEO)</span>
               </li>
               <li class="flex items-center gap-3">
                 <span class="w-5 h-5 rounded-full bg-maroon-800/10 text-maroon-800 flex items-center justify-center shrink-0 text-xs">
-                  <i class="fa-solid fa-check"></i>
+                  <svg
+                    class="w-3.5 h-3.5"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.5"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                  >
+                    <path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"></path>
+                  </svg>
                 </span>
                 <span class="font-medium text-slate-800">
                   Monthly Performance Reports &amp; Strategic Recommendations
@@ -353,8 +485,8 @@ const schemaJson = getServiceSchema({
           <div class="lg:col-span-5">
             <div class="rounded-2xl overflow-hidden border border-cream-300 shadow-warm-card bg-white flex items-center justify-center">
               <img
-                src="https://lh3.googleusercontent.com/aida-public/AB6AXuAsLhjnBsIVNVPy2B7nnzupcYVQbxpXJQCzhlBkQn8H50ZdBuAq7jReqVnM9u7oLsnf2rqUK_jAdbOgTZmu1uLL4CzjXUDsXcQO6ETOf1Cxp2f07CIhWLhK88_AY6PSGuwFsGncOzjLSAdGKdCX1g0zIzTF45DETCUG--dqj9pdCFuj4OQzx-O-TUZz7RGiHYC_sbrScfVNIUQ7yHlJ3GaPd8YSnOp6vWEKentZ33f7L5OviTEhD2eV-HiHPR_eVLKg"
-                alt="SEO Strategy to Rank #1 on Google"
+                src="/assets/seo_strategy_mockup.webp"
+                alt="SEO Strategy to Rank #1 in search"
                 class="w-full h-auto object-cover rounded-2xl transition-transform hover:scale-105 duration-300"
                 width="600"
                 height="380"
@@ -369,7 +501,7 @@ const schemaJson = getServiceSchema({
     <!-- END: StrategicTakeawaysSection -->
 
     <!-- BEGIN: CoreServicesGrid (Exact Reference Asymmetric Bento Grid) -->
-    <section class="py-20 lg:py-24 bg-cream-50" data-purpose="core-services-grid" id="services">
+    <section class="py-20 lg:py-24 bg-[#FAF7F0]" data-purpose="core-services-grid" id="services">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <!-- Section Header Matching Reference -->
         <div class="text-center max-w-3xl mx-auto mb-14">
@@ -533,11 +665,12 @@ const schemaJson = getServiceSchema({
           id="transmission-title"
           class="font-display text-3xl sm:text-4xl md:text-5xl font-extrabold text-neutral-950 tracking-tight mt-2 mb-3"
         >
-          Programmatic Search &amp; <span class="font-editorial italic font-normal text-[#7D3024]">Growth Transmission Engine</span>
+          Programmatic Search &amp;{" "}
+          <span class="font-editorial italic font-normal text-[#7D3024]">Growth Transmission Engine</span>
         </h2>
         <p class="text-stone-600 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed">
           How high-velocity technical crawls, semantic entity schemas, and edge rendering pipelines drive unshakeable
-          algorithmic dominance on Google.
+          algorithmic dominance in search.
         </p>
       </div>
 
@@ -648,9 +781,23 @@ const schemaJson = getServiceSchema({
     </section>
     <!-- END: Superb Radial Orbit Transmission Hub -->
 
-    <!-- BEGIN: Canonical FAQ Section (Exact Match to Home Page #faq-section) -->
+    <!-- ==========================================
+       SEO & GROWTH IN ACTION (VIDEO SHOWCASE)
+       ========================================== -->
+    <ServiceVideoShowcase
+      id="seo-video-showcase"
+      eyebrow="SEO & Growth In Action"
+      titleHtml='Watch How We Engineer <span class="font-serif italic font-normal text-[#AD8B73]">Compounding Search Dominance</span>'
+      description="Technical SEO architecture, Core Web Vitals acceleration, and sovereign search rankings."
+      poster="/assets/posters/video1.jpg"
+      videoSrc="/assets/SalowTech_video1.mp4"
+    />
 
-    <!-- BEGIN: SalowTech Interactive Mascot Service Guide -->
+    <!-- BEGIN: Related Enterprise Solutions & Guides -->
+    <RelatedServicesAndGuides services={relatedData.services} guides={relatedData.guides} />
+
+    <!-- BEGIN: Canonical FAQ Section (Exact Match to Home Page #faq-section) -->
+    <!-- BEGIN: Salowtech Interactive Mascot Service Guide -->
     <section class="py-12 sm:py-16 relative overflow-hidden" data-purpose="mascot-service-guide">
       <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-12 items-center">
@@ -659,7 +806,7 @@ const schemaJson = getServiceSchema({
             <div class="w-36 sm:w-44 lg:w-52 flex-shrink-0 transition-transform duration-300 hover:scale-105">
               <Image
                 src={mascotExplaining}
-                alt="SalowTech Engineering Mascot"
+                alt="Salowtech Engineering Mascot"
                 class="w-full h-auto object-contain filter drop-shadow-[0_12px_24px_rgba(125, 48, 36,0.22)]"
                 width={240}
                 height={240}
@@ -687,7 +834,7 @@ const schemaJson = getServiceSchema({
         </div>
       </div>
     </section>
-    <!-- END: SalowTech Interactive Mascot Service Guide -->
+    <!-- END: Salowtech Interactive Mascot Service Guide -->
 
     <section class="faq" id="faq-section" aria-labelledby="faq-title">
       <div class="head">
@@ -708,11 +855,7 @@ const schemaJson = getServiceSchema({
           </h3>
           <div class="a" id="faq-seo-ans-1" role="region" aria-labelledby="faq-seo-btn-1">
             <div>
-              <p>
-                We execute full-funnel search engine optimization: deep technical website audits, Core Web Vitals
-                optimization, semantic schema markup (JSON-LD), programmatic SEO architecture, competitive keyword
-                mapping, and authority-building content strategies.
-              </p>
+              <p>Search work can include crawlability checks, useful content, metadata, internal links, performance and appropriate structured data. Search engines decide eligibility, indexing and rankings.</p>
             </div>
           </div>
         </div>
@@ -727,11 +870,7 @@ const schemaJson = getServiceSchema({
           </h3>
           <div class="a" id="faq-seo-ans-2" role="region" aria-labelledby="faq-seo-btn-2">
             <div>
-              <p>
-                Technical fixes (crawl errors, indexing, page speed) often produce positive signals within 2 to 4 weeks.
-                Sustained high-intent organic keyword rankings and inbound sales pipeline growth typically materialize
-                within 3 to 6 months.
-              </p>
+              <p>Search changes may take time to be crawled and assessed. Timing and results vary by competition, content and search-engine decisions; no improvement deadline is guaranteed.</p>
             </div>
           </div>
         </div>
@@ -740,17 +879,13 @@ const schemaJson = getServiceSchema({
         <div class="q">
           <h3>
             <button type="button" id="faq-seo-btn-3" aria-expanded="false" aria-controls="faq-seo-ans-3">
-              Do you guarantee first-page Google rankings for our business?
+              Do you guarantee first-page search rankings for our business?
               <i class="ic" aria-hidden="true"></i>
             </button>
           </h3>
           <div class="a" id="faq-seo-ans-3" role="region" aria-labelledby="faq-seo-btn-3">
             <div>
-              <p>
-                We strictly adhere to Google Search Essentials (white-hat SEO) and avoid fraudulent 'guaranteed
-                overnight #1' claims that lead to algorithmic penalties. We deliver proven, transparent organic traffic
-                growth, top-3 keyword positions for commercial queries, and verifiable inbound leads.
-              </p>
+              <p>No. We do not guarantee a search position, traffic level, AI citation or number of leads. Work should be measured with transparent reporting and realistic goals.</p>
             </div>
           </div>
         </div>
@@ -759,17 +894,13 @@ const schemaJson = getServiceSchema({
         <div class="q">
           <h3>
             <button type="button" id="faq-seo-btn-4" aria-expanded="false" aria-controls="faq-seo-ans-4">
-              How do you optimize for Google Core Web Vitals and page experience?
+              How do you optimize for Core Web Vitals and page experience?
               <i class="ic" aria-hidden="true"></i>
             </button>
           </h3>
           <div class="a" id="faq-seo-ans-4" role="region" aria-labelledby="faq-seo-btn-4">
             <div>
-              <p>
-                We resolve Largest Contentful Paint (LCP), Interaction to Next Paint (INP), and Cumulative Layout Shift
-                (CLS) directly in the website code: reducing JavaScript execution time, optimizing CSS delivery, and
-                eliminating layout shifts.
-              </p>
+              <p>Performance work can address loading, interaction and layout stability. Test agreed pages under stated conditions; scores vary with devices, networks and third-party services.</p>
             </div>
           </div>
         </div>
@@ -778,17 +909,13 @@ const schemaJson = getServiceSchema({
         <div class="q">
           <h3>
             <button type="button" id="faq-seo-btn-5" aria-expanded="false" aria-controls="faq-seo-ans-5">
-              Can you help our local business dominate Google Maps and local search?
+              Can you help our local business dominate map services and local search?
               <i class="ic" aria-hidden="true"></i>
             </button>
           </h3>
           <div class="a" id="faq-seo-ans-5" role="region" aria-labelledby="faq-seo-btn-5">
             <div>
-              <p>
-                Yes. Our Local SEO package optimizes your Google Business Profile (GBP), builds authoritative local
-                citations, manages customer review workflows, and implements geo-targeted schema markup to drive phone
-                calls and foot traffic.
-              </p>
+              <p>Local discovery work can include accurate business information, eligible business profiles and useful local content. Profile eligibility, verification and ranking are controlled by the platform.</p>
             </div>
           </div>
         </div>
@@ -803,11 +930,7 @@ const schemaJson = getServiceSchema({
           </h3>
           <div class="a" id="faq-seo-ans-6" role="region" aria-labelledby="faq-seo-btn-6">
             <div>
-              <p>
-                You receive an executive real-time dashboard linking Google Analytics 4, Search Console, and keyword
-                rank trackers. Monthly reviews cover organic impressions, click-through rates, keyword ranking deltas,
-                and qualified lead conversions.
-              </p>
+              <p>Reporting can use owner-approved analytics and webmaster tools. Agree the metrics, data access, privacy notices and reporting schedule. This website does not currently enable advertising or analytics trackers.</p>
             </div>
           </div>
         </div>
@@ -835,25 +958,12 @@ const schemaJson = getServiceSchema({
     </section>
     <!-- END: Canonical FAQ Section -->
 
-      <!-- ==========================================
-       SEO & GROWTH IN ACTION (VIDEO SHOWCASE)
-       ========================================== -->
-  <ServiceVideoShowcase
-    id="seo-video-showcase"
-    eyebrow="SEO & Growth In Action"
-    titleHtml='Watch How We Engineer <span class="font-serif italic font-normal text-[#AD8B73]">Compounding Search Dominance</span>'
-    description="Technical SEO architecture, Core Web Vitals acceleration, and sovereign search rankings."
-    poster="/assets/posters/video1.jpg"
-    videoSrc="/assets/SalowTech_video1.mp4"
-  />
-
-    <!-- BEGIN: CTA Section (Choose SalowTech) -->
-
+    <!-- BEGIN: CTA Section (Choose Salowtech) -->
     <section class="cta-wrap" id="cta-section">
       <div class="cta-card">
         <div class="cta-text">
           <h2>
-            Choose SalowTech.
+            Choose Salowtech.
             <br />
             Accelerate business growth.
           </h2>
@@ -919,9 +1029,6 @@ const schemaJson = getServiceSchema({
       </div>
     </section>
     <!-- END: CTA Section -->
-
-    <!-- BEGIN: Related Enterprise Solutions & Guides -->
-    <RelatedServicesAndGuides services={relatedData.services} guides={relatedData.guides} />
   </main>
 
   <!-- BEGIN: Footer Section -->

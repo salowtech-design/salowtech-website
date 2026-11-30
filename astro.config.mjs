@@ -7,12 +7,17 @@ export default defineConfig({
   trailingSlash: "never",
   compressHTML: true,
   image: {
-    domains: ["images.unsplash.com", "salowtech.com"],
-    remotePatterns: [{ protocol: "https" }]
+    domains: ["images.unsplash.com", "salowtech.com", "lh3.googleusercontent.com"]
   },
   build: {
     format: "directory",
     inlineStylesheets: "auto"
+  },
+  vite: {
+    build: {
+      minify: "esbuild",
+      cssMinify: true
+    }
   },
   prefetch: {
     prefetchAll: true,

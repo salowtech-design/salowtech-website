@@ -33,9 +33,18 @@ function verifyRecaptcha(token, remoteIp) {
     });
   }
 
+  const secretKey = process.env.RECAPTCHA_SECRET_KEY || RECAPTCHA_SECRET;
+  if (!secretKey) {
+    return Promise.resolve({
+      verified: false,
+      score: null,
+      reason: 'secret_not_configured'
+    });
+  }
+
   return new Promise((resolve) => {
     try {
-      const postData = `secret=${encodeURIComponent(RECAPTCHA_SECRET)}&response=${encodeURIComponent(token)}${remoteIp ? `&remoteip=${encodeURIComponent(remoteIp)}` : ''}`;
+      const postData = `secret=${encodeURIComponent(secretKey)}&response=${encodeURIComponent(token)}${remoteIp ? `&remoteip=${encodeURIComponent(remoteIp)}` : ''}`;
 
       const req = https.request({
         hostname: 'www.google.com',
@@ -52,7 +61,8 @@ function verifyRecaptcha(token, remoteIp) {
         res.on('end', () => {
           try {
             const data = JSON.parse(raw);
-            const verified = Boolean(data.success);
+            const allowedHosts = (process.env.RECAPTCHA_ALLOWED_HOSTNAMES || 'salowtech.com,www.salowtech.com').split(',').map(value => value.trim());
+            const verified = Boolean(data.success && allowedHosts.includes(data.hostname) && data.action === 'submit_lead');
             const score = typeof data.score === 'number' ? data.score : (verified ? 1.0 : 0.0);
             resolve({
               verified,
@@ -89,4 +99,3 @@ module.exports = {
   RECAPTCHA_SECRET,
   verifyRecaptcha
 };
-

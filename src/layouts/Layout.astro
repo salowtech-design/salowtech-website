@@ -1,14 +1,23 @@
 ---
 /**
- * Main Layout Component: Standard HTML document shell with SEO meta tags, OpenGraph data,
- * font links, smooth scroll scripts, navigation bar, footer, and interactive chatbot.
- * Props: title, description, keywords, canonicalPath, ogTitle, ogDescription, ogImage, bodyClass, activePath, showChatbot, showPreFooterCTA, ctaHeading, schemaJson
+ * Master Layout Template
+ * Purpose: Standard HTML document shell with SEO meta tags, OpenGraph, Navbar, Footer, and Chatbot.
+ * Consumers: All Astro pages in src/pages/.
+ * Backend/API: None (Directly mounts Chatbot which calls POST /api/leads).
  */
+import CookieNotice from "../components/CookieNotice.astro";
 import Navbar from "../components/Navbar.astro";
 import Footer from "../components/Footer.astro";
 import Chatbot from "../components/Chatbot.astro";
 import PreFooterCTA from "../components/PreFooterCTA.astro";
-import { siteConfig } from "../data/site";
+import InquiryCapture from "../components/InquiryCapture.astro";
+import PreviewSheetModal from "../components/PreviewSheetModal.astro";
+import { siteConfig } from "../lib/site";
+import { resolveTurnstileSiteKey } from "../lib/public-config.mjs";
+const turnstileSiteKey = resolveTurnstileSiteKey(import.meta.env.PUBLIC_TURNSTILE_SITE_KEY);
+import "../styles/global.css";
+import "../styles/mobile-refinements.css";
+import assets from "../generated/assets.json";
 
 interface Props {
   title: string;
@@ -18,6 +27,7 @@ interface Props {
   ogTitle?: string;
   ogDescription?: string;
   ogImage?: string;
+  ogImageAlt?: string;
   bodyClass?: string;
   activePath?: string;
   showChatbot?: boolean;
@@ -35,6 +45,7 @@ const {
   ogTitle,
   ogDescription,
   ogImage = siteConfig.meta.defaultOgImage,
+  ogImageAlt,
   bodyClass = "selection:bg-neutral-900 selection:text-white min-h-screen",
   activePath = "",
   showChatbot = true,
@@ -45,7 +56,8 @@ const {
 } = Astro.props;
 
 // Clean canonical URL without www and without trailing slash (or '/' for home)
-const cleanPath = canonicalPath.startsWith("/") ? canonicalPath : canonicalPath ? `/${canonicalPath}` : "";
+const rawPath = canonicalPath || Astro.url.pathname || "";
+const cleanPath = rawPath.startsWith("/") ? rawPath : rawPath ? `/${rawPath}` : "";
 const normalizedPath = cleanPath === "/" || cleanPath === "" ? "/" : cleanPath.replace(/\/$/, "");
 const canonicalUrl = `${siteConfig.siteUrl}${normalizedPath}`;
 const finalOgTitle = ogTitle || title;
@@ -55,21 +67,29 @@ const finalOgDescription = ogDescription || description;
 <!doctype html>
 <html lang="en">
   <head>
+  <!-- Google Tag Manager -->
+  <script is:inline>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-PNTMRLZJ');</script>
+  <!-- End Google Tag Manager -->
+    <meta name="turnstile-site-key" content={turnstileSiteKey} />
     <meta charset="utf-8" />
-    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="only light" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="application-name" content="Salowtech" />
     <meta name="apple-mobile-web-app-title" content="Salowtech" />
     {keywords && <meta name="keywords" content={keywords} />}
-    {
-      noindex ? (
-        <meta name="robots" content="noindex, nofollow" />
-      ) : (
-        <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
-      )
-    }
+    {noindex ? (
+      <meta name="robots" content="noindex, nofollow" />
+    ) : (
+      <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+    )}
     <link rel="canonical" href={canonicalUrl} />
+    <link rel="alternate" type="application/rss+xml" title="Salowtech Engineering Blog" href="/rss.xml" />
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
@@ -79,18 +99,18 @@ const finalOgDescription = ogDescription || description;
     <meta property="og:description" content={finalOgDescription} />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:image" content={ogImage} />
-    <meta property="og:image:width" content="1024" />
-    <meta property="og:image:height" content="682" />
-    <meta property="og:image:alt" content="Salowtech Core Engineering Team" />
+    {ogImage === siteConfig.meta.defaultOgImage && <meta property="og:image:width" content="1024" />}
+    {ogImage === siteConfig.meta.defaultOgImage && <meta property="og:image:height" content="1024" />}
+    <meta property="og:image:alt" content={ogImageAlt || (ogImage === siteConfig.meta.defaultOgImage ? "Salowtech logo" : finalOgTitle)} />
 
-    <!-- Twitter -->
+    <!-- Social updates -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content="@salowtech" />
     <meta name="twitter:title" content={finalOgTitle} />
     <meta name="twitter:description" content={finalOgDescription} />
     <meta name="twitter:image" content={ogImage} />
 
-    <!-- Favicons & Mobile Icons (Google Sitelinks & Favicon Guidelines Compliant) -->
+    <!-- Favicons & Mobile Icons (search providers Sitelinks & Favicon Guidelines Compliant) -->
     <link rel="icon" href="/favicon.ico" sizes="48x48 32x32" />
     <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
     <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
@@ -99,95 +119,41 @@ const finalOgDescription = ogDescription || description;
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
 
-    <!-- Resource Hints & DNS Preconnects for Microsecond Asset Delivery -->
-    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
-    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com" />
-    <link rel="preconnect" href="https://images.unsplash.com" crossorigin />
-    <link rel="dns-prefetch" href="https://images.unsplash.com" />
 
-    {canonicalPath === "/" && (
-      <link
-        rel="preload"
-        href="/assets/clouds_hero_poster.webp"
-        as="image"
-        type="image/webp"
-        fetchpriority="high"
-      />
+
+    {(canonicalPath === "/" || normalizedPath === "/") && (
+      <link rel="preload" href="/assets/clouds_hero_poster.webp" as="image" type="image/webp" fetchpriority="high" />
     )}
 
-    <!-- Preload Critical Fonts -->
-    <link
-      rel="preload"
-      href="/assets/fonts/plus-jakarta-sans-latin-400-normal.woff2"
-      as="font"
-      type="font/woff2"
-      crossorigin
-    />
-    <link
-      rel="preload"
-      href="/assets/fonts/instrument-serif-latin-400-normal.woff2"
-      as="font"
-      type="font/woff2"
-      crossorigin
-    />
+    <!-- Preload Critical Fonts (Route-Tailored for Zero-Delay First Paint) -->
+    {(canonicalPath === "/" || normalizedPath === "/") ? (
+      <>
+        <link rel="preload" href="/assets/fonts/instrument-sans-latin-400-700-normal.woff2" as="font" type="font/woff2" crossorigin />
+        <link rel="preload" href="/assets/fonts/instrument-sans-latin-400-700-italic.woff2" as="font" type="font/woff2" crossorigin />
+      </>
+    ) : (
+      <>
+        <link rel="preload" href="/assets/fonts/instrument-sans-latin-400-700-normal.woff2" as="font" type="font/woff2" crossorigin />
+      </>
+    )}
 
-    <!-- Local Self-Hosted Fonts -->
-    <link rel="stylesheet" href="/css/fonts.css" />
+
     <script is:inline>
       document.documentElement.classList.add("js");
-      // Microsecond Instant Navigation Prefetcher
-      (function() {
-        if (typeof window === 'undefined') return;
-        var prefetched = new Set();
-        function prefetch(url) {
-          if (!url || prefetched.has(url)) return;
-          if (url.indexOf(window.location.origin) !== 0 && url.indexOf('/') !== 0) return;
-          if (url.indexOf('#') !== -1 || url.match(/\.(pdf|zip|mp4|png|jpg|jpeg|webp)$/i)) return;
-          prefetched.add(url);
-          var link = document.createElement('link');
-          link.rel = 'prefetch';
-          link.href = url;
-          document.head.appendChild(link);
-        }
-        document.addEventListener('pointerover', function(e) {
-          var a = e.target && e.target.closest('a');
-          if (a && a.href) prefetch(a.href);
-        }, { passive: true });
-        document.addEventListener('touchstart', function(e) {
-          var a = e.target && e.target.closest('a');
-          if (a && a.href) prefetch(a.href);
-        }, { passive: true });
-      })();
     </script>
-
-    <!-- FontAwesome 6 Icons (Async non-blocking load) -->
-    <link
-      rel="preload"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
-      as="style"
-      onload="this.onload=null;this.rel='stylesheet'"
-      crossorigin="anonymous"
-      referrerpolicy="no-referrer"
-    />
-    <noscript>
-      <link
-        rel="stylesheet"
-        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
-        crossorigin="anonymous"
-        referrerpolicy="no-referrer"
-      />
-    </noscript>
 
     <!-- Critical 0ms Instant First Visual Paint & Lenis Reset -->
     <style is:inline>
       :root {
-        --bg-cream: #FAF7F0;
-        --text-dark: #171513;
-        --brand-maroon: #7D3024;
+        color-scheme: only light;
+        scroll-padding-top: 96px;
+        --bg-cream: var(--dm-page);
+        --text-dark: var(--dm-ink);
+        --brand-maroon: #7d3024;
       }
       html {
-        background-color: #FAF7F0;
-        color: #171513;
+        background-color: var(--dm-page);
+        color: var(--dm-ink);
         text-rendering: optimizeLegibility;
         -webkit-font-smoothing: antialiased;
         -moz-osx-font-smoothing: grayscale;
@@ -196,48 +162,115 @@ const finalOgDescription = ogDescription || description;
       }
       body {
         margin: 0;
-        background-color: #FAF7F0;
+        background-color: var(--dm-page);
         touch-action: manipulation;
         -webkit-tap-highlight-color: transparent;
       }
       /* Lenis Viewport Lock & GPU Scroll Hygiene */
-      html.lenis, html.lenis body { height: auto; }
-      .lenis.lenis-smooth { scroll-behavior: auto !important; }
-      .lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
-      .lenis.lenis-stopped { overflow: hidden; }
-      .lenis.lenis-smooth iframe { pointer-events: none; }
-      
+      html.lenis,
+      html.lenis body {
+        height: auto;
+      }
+      .lenis.lenis-smooth {
+        scroll-behavior: auto !important;
+      }
+      .lenis.lenis-smooth [data-lenis-prevent] {
+        overscroll-behavior: contain;
+      }
+      .lenis.lenis-stopped {
+        overflow: hidden;
+      }
+      .lenis.lenis-smooth iframe {
+        pointer-events: none;
+      }
+
       /* Instant Touch & Click Response (< 16ms Single-Frame Tactile Feedback) */
-      a, button, [role="button"], input[type="submit"], input[type="button"], select, summary {
+      a,
+      button,
+      [role="button"],
+      input[type="submit"],
+      input[type="button"],
+      select,
+      summary {
         touch-action: manipulation;
         -webkit-tap-highlight-color: transparent;
       }
-      input, textarea, select {
+      input,
+      textarea,
+      select {
         touch-action: manipulation;
         font-size: 16px; /* Eliminates 300ms mobile viewport zoom jump */
       }
-      button:active, a:active, [role="button"]:active, input[type="submit"]:active {
+      button:active,
+      a:active,
+      [role="button"]:active,
+      input[type="submit"]:active {
         transform: scale(0.978) translateZ(0);
         transition: transform 30ms cubic-bezier(0.16, 1, 0.3, 1) !important;
       }
-      
-      /* Below-the-fold Content Virtualization: Skips off-screen layout work on initial paint (< 1ms FCP) */
-      @media (min-width: 640px) {
-        main > section:not(:first-of-type), footer {
-          content-visibility: auto;
-          contain-intrinsic-size: 0 500px;
+
+      /* Deep Off-screen Content Virtualization (Zero-shift intrinsic bounds verified) */
+      #strategic-roadmap,
+      #enterprise-security,
+      #showcase-work,
+      #showcase-video,
+      #lead-capture {
+        content-visibility: auto;
+        contain-intrinsic-size: auto 900px;
+      }
+      #faq-section {
+        content-visibility: auto;
+        contain-intrinsic-size: auto 1220px;
+      }
+      #cta-section {
+        content-visibility: auto;
+        contain-intrinsic-size: auto 560px;
+      }
+      footer {
+        content-visibility: auto;
+        contain-intrinsic-size: auto 1220px;
+      }
+      @media (min-width: 768px) {
+        footer {
+          contain-intrinsic-size: auto 450px;
         }
       }
-    </style>
-    <link rel="stylesheet" href="/css/tailwind.css" />
-    <link rel="stylesheet" href="/css/styles.min.css?v=20261111_v1" />
 
-    {schemaJson && <script type="application/ld+json" set:html={JSON.stringify(schemaJson)} />}
+      /* Accessible Keyboard Skip Link */
+      .skip-link {
+        position: absolute;
+        top: -999px;
+        left: 1rem;
+        z-index: 10000;
+        padding: 0.75rem 1.25rem;
+        background: #7d3024;
+        color: #faf7f0;
+        font-family: inherit;
+        font-weight: 600;
+        font-size: 14px;
+        border-radius: 0.5rem;
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+        text-decoration: none;
+        transition: top 0.2s ease;
+      }
+      .skip-link:focus {
+        top: 1rem;
+        outline: 2px solid #faf7f0;
+        outline-offset: 2px;
+      }
+    </style>
+    <!-- Local Self-Hosted Fonts & Master Stylesheets -->
+    <link rel="stylesheet" href={assets.site} />
+
+    {schemaJson && <script type="application/ld+json" set:html={JSON.stringify(schemaJson).replace(/</g, "\\u003c")} />}
 
     <slot name="head" />
   </head>
 
   <body class={bodyClass}>
+    <a href="#main-content" class="skip-link">
+      Skip to main content
+    </a>
     <Navbar activePath={activePath || cleanPath} />
 
     <slot />
@@ -248,126 +281,21 @@ const finalOgDescription = ogDescription || description;
 
     {showChatbot && <Chatbot />}
 
+    <PreviewSheetModal />
+    <CookieNotice />
+    <InquiryCapture />
+
     <!-- Scripts -->
-    <script is:inline src="/js/lenis.min.js"></script>
-    <script is:inline src="/js/gsap.min.js"></script>
-    <script is:inline>
-      // Canonical Lenis Smooth Inertia Engine Initialization (Buttery 120fps Smooth Scrolling)
-      (function () {
-        if (typeof window === "undefined") return;
-        const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        if (!prefersReducedMotion && typeof Lenis !== "undefined" && !window.lenis) {
-          const lenis = new Lenis({
-            lerp: 0.085,
-            wheelMultiplier: 0.95,
-            touchMultiplier: 1.2,
-            smoothWheel: true,
-            syncTouch: true,
-            syncTouchLerp: 0.075,
-            touchInertiaMultiplier: 35,
-            duration: 1.2,
-            easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-            orientation: "vertical",
-            gestureOrientation: "vertical",
-            infinite: false,
-            autoRaf: false
-          });
-          window.lenis = lenis;
+    <script is:inline src="/js/lenis.min.js" defer></script>
+      <script is:inline src={assets["gsap-loader"]} defer></script>
+    <script is:inline src={assets["smooth-scroll"]} defer></script>
+    <script is:inline src={assets.main} defer></script>
+    <script is:inline src={assets["chat-enquiry"]} defer></script>
 
-          // Sync with GSAP ticker for stutter-free frame rendering
-          if (typeof gsap !== "undefined" && gsap.ticker) {
-            gsap.ticker.add((time) => {
-              lenis.raf(time * 1000);
-            });
-            if (typeof gsap.ticker.lagSmoothing === "function") {
-              gsap.ticker.lagSmoothing(0);
-            }
-          } else {
-            function raf(time) {
-              lenis.raf(time);
-              requestAnimationFrame(raf);
-            }
-            requestAnimationFrame(raf);
-          }
-
-          // Sync ScrollTrigger if available
-          if (typeof ScrollTrigger !== "undefined") {
-            lenis.on("scroll", ScrollTrigger.update);
-          }
-
-          // Respect prefers-reduced-motion dynamically
-          window.matchMedia("(prefers-reduced-motion: reduce)").addEventListener("change", (e) => {
-            if (e.matches && window.lenis) {
-              window.lenis.destroy();
-              window.lenis = null;
-            }
-          });
-        }
-      })();
-    </script>
-    <script is:inline src="/js/main.min.js?v=20261111_v1" defer></script>
-
-    <script is:inline>
-      // Accessibility: Sanitize dynamic iframes (e.g. reCAPTCHA role="presentation" W3C ARIA violation)
-      (function () {
-        function sanitizeIframe(node) {
-          if (!node) return;
-          if (node.nodeName === "IFRAME") {
-            if (node.getAttribute("role") === "presentation" || node.getAttribute("role") === "none") {
-              node.removeAttribute("role");
-            }
-            if (!node.getAttribute("title")) {
-              node.setAttribute("title", "Security and Verification Service");
-            }
-          }
-          if (node.querySelectorAll) {
-            var nested = node.querySelectorAll('iframe[role="presentation"], iframe[role="none"]');
-            for (var i = 0; i < nested.length; i++) {
-              nested[i].removeAttribute("role");
-            }
-          }
-        }
-
-        function sanitizeAllIframes() {
-          var iframes = document.querySelectorAll("iframe");
-          for (var i = 0; i < iframes.length; i++) {
-            var f = iframes[i];
-            if (f.getAttribute("role") === "presentation" || f.getAttribute("role") === "none") {
-              f.removeAttribute("role");
-            }
-            if (!f.getAttribute("title")) {
-              f.setAttribute("title", "Security and Verification Service");
-            }
-          }
-        }
-
-        sanitizeAllIframes();
-
-        if ("MutationObserver" in window) {
-          var iframeObserver = new MutationObserver(function (mutations) {
-            for (var i = 0; i < mutations.length; i++) {
-              var m = mutations[i];
-              if (m.addedNodes && m.addedNodes.length > 0) {
-                for (var j = 0; j < m.addedNodes.length; j++) {
-                  sanitizeIframe(m.addedNodes[j]);
-                }
-              }
-            }
-          });
-          iframeObserver.observe(document.body || document.documentElement, {
-            childList: true,
-            subtree: true
-          });
-        }
-
-        if (document.readyState === "loading") {
-          document.addEventListener("DOMContentLoaded", sanitizeAllIframes);
-        }
-        window.addEventListener("load", sanitizeAllIframes, { once: true });
-      })();
-    </script>
+      <script is:inline src={assets["iframe-sanitize"]} defer></script>
 
     <slot name="scripts" />
-    <script src="../scripts/page-animations.ts"></script>
+    <script is:inline src={assets["page-animations"]} defer></script>
+    <script is:inline src={assets["analytics-beacon"]} defer></script>
   </body>
 </html>

@@ -1,0 +1,92 @@
+/* Owner-approved mobile-only refinement. Desktop, colors, content and motion are unchanged. */
+@media(max-width:640px){
+body main#main-content.mobile-service section[data-purpose="hero-section"]{padding-top:32px!important;padding-bottom:32px!important}
+body main#main-content.mobile-service section[data-purpose="hero-section"] h1{font-size:32px!important;line-height:1.14!important;margin-bottom:16px!important}
+body main#main-content.mobile-service [data-purpose="dual-cta-group"] a{min-height:46px;font-size:13px!important;width:100%;justify-content:center}
+body main#main-content.mobile-service #quote-card h2,body main#main-content.mobile-service #lead-form h2{font-size:24px!important;line-height:1.25!important}
+body main#main-content.mobile-service section[data-purpose="hero-section"] input:not([type="hidden"]){min-height:44px;font-size:16px!important}
+body main#main-content.mobile-service section[data-purpose="hero-section"] textarea{font-size:16px!important;min-height:76px}
+body main#main-content.mobile-service section[data-purpose="hero-section"] button[type="submit"]{min-height:46px;font-size:14px!important}
+body main#main-content.mobile-service section[data-purpose="hero-section"] .lg\:col-span-7>ul{margin-bottom:24px!important}
+body main#main-content.mobile-service section[data-purpose="hero-section"] .lg\:col-span-7 a{min-height:44px}
+body main#main-content.mobile-service section[data-purpose="hero-section"] .grid{row-gap:32px!important}
+}
+
+@media(max-width:640px){
+.sw-about #swHero{min-height:760px;justify-content:flex-start;padding-top:170px}
+.sw-about #swBadge{top:80px;right:22px;width:72px;height:72px}
+.sw-about .sw-eyebrow{font-size:10px;letter-spacing:.15em;margin-bottom:22px}
+.sw-about .sw-h1{font-size:48px!important;line-height:1.08!important;max-width:12ch}
+.sw-about #swHeroSub{font-size:15px!important;line-height:1.7;max-width:32ch}
+.sw-about #swHeroMeta{display:flex;flex-direction:column;align-items:flex-start;gap:12px!important;margin-top:24px!important}
+.sw-about #swHeroMeta .sw-btnPrimary{min-height:46px;padding:12px 22px!important}
+.sw-about #swMascotHero{bottom:35px;right:20px;width:90px}
+.sw-about #swMascotShadow{bottom:20px;right:24px}
+}
+/* Fixed panels must use the viewport, not the transformed mascot's 68px box. */
+@media (max-width:640px){
+ #chatbot-widget{transform:none!important;will-change:auto!important}
+ #chatbot-window{position:fixed!important;left:10px!important;right:10px!important;bottom:max(12px,env(safe-area-inset-bottom))!important;top:auto!important;width:calc(100vw - 20px)!important;max-width:420px!important;height:min(680px,82dvh)!important;max-height:calc(100dvh - 86px)!important;border-radius:22px!important;box-shadow:0 16px 50px #31140f40!important}
+ #chatbot-window .chatbot-header{padding:12px 14px;flex-shrink:0}
+ #chatbot-window .chatbot-messages{padding:14px 12px}
+ #chatbot-window .chatbot-bot-avatar{width:28px;height:28px;flex-shrink:0}
+ #chatbot-window .chatbot-footer{padding:8px 10px}
+ #chatbot-window .chatbot-input-box{border-radius:16px}
+ #chatbot-window #chatbot-input{font-size:16px}
+ #chatbot-window .chatbot-footer{flex-shrink:0}
+ #chatbot-window .chatbot-input-box{min-width:0}
+ #chatbot-window #chatbot-input{min-width:0}
+}
+/* Owner-approved chat polish: calm reading surface, compact suggestions and uncluttered composer. */
+#chatbot-window .chatbot-header{background:#7d3024}
+#chatbot-window .chatbot-ai-label{font-size:11px;color: #f5e4d8;display:block;margin-top:2px;font-weight:400}
+#chatbot-window .chatbot-messages{background: #fdfbf7;gap:18px;scrollbar-width:thin}
+#chatbot-window .chatbot-date-label{background:#fdfbf7}
+#chatbot-window .chatbot-bot-bubble{background: var(--dm-surface);border-color: #ece5d9;color: #30261f;line-height:1.6;border-radius:16px;border-top-left-radius:5px;box-shadow:none;overflow-wrap:anywhere}
+#chatbot-window .chatbot-user-bubble{box-shadow:none;line-height:1.5}
+#chatbot-window .chatbot-options-stack{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+#chatbot-window .chatbot-option-btn{background: var(--dm-page);border: 1px solid #e3d8ca;border-radius:12px;padding:10px 8px;font-size:12px;font-weight:500;min-height:42px}
+#chatbot-window .chatbot-option-btn:hover{background: #7d3024;color: #fff;box-shadow:none}
+#chatbot-window .chatbot-footer-wrap{padding:8px 12px 12px;background: var(--dm-surface);border-top:1px solid #eee7dc}
+#chatbot-window .chatbot-input-box{background: var(--dm-page);border: 1px solid #dfd4c5;box-shadow:none!important;gap:3px;padding:6px}
+#chatbot-window .chatbot-input-field{outline:none!important;outline-offset:0!important;min-width:0}
+#chatbot-window .chatbot-ai-details{font-size:11px;color: #73665b;margin:0 2px 7px;line-height:1.5}
+#chatbot-window .chatbot-ai-details summary{cursor:pointer;width:max-content;min-height:18px}
+#chatbot-window .chatbot-ai-details p{padding:6px 0;max-width:32ch}
+#chatbot-window .chatbot-ai-details a{text-decoration:underline;color:#7d3024}
+#chatbot-window #chatbot-photo-btn,#chatbot-window #chatbot-emoji-btn{display:none}
+#chatbot-window .chatbot-timestamp{font-size:10px}
+@media(max-width:640px){#chatbot-window .chatbot-messages{padding:18px 12px}#chatbot-window .chatbot-msg-row{gap:8px}#chatbot-window .chatbot-bot-bubble{padding:12px;font-size:14px}#chatbot-window .chatbot-sender-meta{margin-bottom:5px}}
+#chatbot-window .chatbot-code{max-width:100%;overflow-x:auto;padding:12px;margin:12px 0;border: 1px solid #e3d8ca;border-radius:10px;background: var(--dm-page);font-size:12px;line-height:1.5;white-space:pre}
+#chatbot-window .chatbot-msg-content{min-width:0;max-width:calc(100% - 36px)}
+#chatbot-window .chatbot-bot-bubble a{color: var(--dm-accent-text);text-decoration:underline}
+#chatbot-window .chatbot-table{overflow-x:auto;max-width:100%;margin:10px 0;white-space:normal;border: 1px solid #e3d8ca;border-radius:10px}
+#chatbot-window .chatbot-table table{border-collapse:collapse;font-size:12px;line-height:1.5;min-width:460px}
+#chatbot-window .chatbot-table th,#chatbot-window .chatbot-table td{padding:9px;vertical-align:top;border-bottom:1px solid #eee7dc;text-align:left}
+#chatbot-window .chatbot-table th{background:#faf7f0}
+
+.crm-mobile-flow{display:none}
+@media(max-width:640px){
+body .mobile-service #ecosystem .circuit-hub-container{display:none}
+body #ecosystem .circuit-hub-container{display:none}
+body #ecosystem.transmission-orbit-section{min-height:0;height:auto;padding-bottom:36px}
+.crm-mobile-flow{display:flex;flex-direction:column;align-items:center;gap:10px;margin:24px 16px 0;color:#30261f}
+.crm-flow-group{width:100%;border: 1px solid #e3d8ca;border-radius:18px;padding:16px;background:#fffaf2}
+.crm-flow-group h3{font-size:12px!important;letter-spacing:.08em;text-transform:uppercase;margin:0 0 12px;color:#7d3024}
+.crm-flow-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.crm-flow-grid>div{background: white;border: 1px solid #e8dfd3;border-radius:12px;padding:12px;min-width:0}
+.crm-flow-grid strong{display:block;font-size:13px;line-height:1.4;font-weight:650}
+.crm-flow-grid span{display:block;font-size:11px;line-height:1.5;margin-top:5px;color:#64564b}
+.crm-flow-arrow{font-size:27px;line-height:1;color: var(--dm-accent-text);animation:crmFlowPulse 2s ease-in-out infinite}
+.crm-flow-core{padding:20px 24px;border: 1px solid #7d3024;border-radius:18px;background: #7d3024;color: #fff;text-align:center;width:90%;box-shadow:0 6px 24px #7d30241a}
+.crm-flow-core strong{display:block;font-size:14px;letter-spacing:.04em}
+.crm-flow-core span{display:block;font-size:12px;margin-top:5px}
+@keyframes crmFlowPulse{0%,100%{opacity:.55;translate:0 -2px}50%{opacity:1;translate:0 2px}}
+@media(prefers-reduced-motion:reduce){.crm-flow-arrow{animation:none}}
+}
+#nx-email-btn svg{color:#fff!important}
+/* Long engineering samples and comparison tables scroll within the article. */
+.blog-content-body { min-width: 0; }
+.blog-content-body pre { max-width: 100%; overflow-x: auto; box-sizing: border-box; }
+.blog-content-body table { display: block; width: 100%; max-width: 100%; overflow-x: auto; }
+.blog-content-body :not(pre) > code { overflow-wrap: anywhere; }

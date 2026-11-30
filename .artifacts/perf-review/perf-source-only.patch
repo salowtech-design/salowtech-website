@@ -1,0 +1,410 @@
+diff -ruN '--exclude=node_modules' '--exclude=dist' src1/salowtech/public/_headers salowtech-perf-6748/public/_headers
+--- src1/salowtech/public/_headers	2026-11-22 19:23:58.000000000 +0530
++++ salowtech-perf-6748/public/_headers	2026-11-22 21:11:27.432241275 +0530
+@@ -14,6 +14,16 @@
+   Cache-Control: public, max-age=0, must-revalidate
+ /js/*
+   Cache-Control: public, max-age=0, must-revalidate
++# Only content-hashed build output lives under imm/ (see tools/minify-assets.js);
++# the hash changes whenever content changes, so these are safe to cache forever.
++# The detach removes the broader /css/* and /js/* Cache-Control above first,
++# because matching rules would otherwise join two conflicting Cache-Control values.
++/css/imm/*
++  ! Cache-Control
++  Cache-Control: public, max-age=31536000, immutable
++/js/imm/*
++  ! Cache-Control
++  Cache-Control: public, max-age=31536000, immutable
+ /assets/*
+   Cache-Control: public, max-age=0, must-revalidate
+ 
+Binary files src1/salowtech/public/assets/clouds_hero_touch.webm and salowtech-perf-6748/public/assets/clouds_hero_touch.webm differ
+diff -ruN '--exclude=node_modules' '--exclude=dist' src1/salowtech/src/sections/home/HomeHero.astro salowtech-perf-6748/src/sections/home/HomeHero.astro
+--- src1/salowtech/src/sections/home/HomeHero.astro	2026-11-22 19:23:58.000000000 +0530
++++ salowtech-perf-6748/src/sections/home/HomeHero.astro	2026-11-22 21:13:30.117909643 +0530
+@@ -21,6 +21,7 @@
+     aria-hidden="true"
+     tabindex="-1"
+   >
++    <source media="(pointer: coarse), (max-width: 767px)" src="/assets/clouds_hero_touch.webm" type="video/webm" />
+     <source media="(pointer: coarse), (max-width: 767px)" src="/assets/clouds_hero_touch.mp4" type="video/mp4" />
+     <source media="(max-width: 767px)" src="/assets/clouds_hero_clean_mobile.mp4" type="video/mp4" />
+     <source src="/assets/clouds_hero_clean.webm" type="video/webm" />
+diff -ruN '--exclude=node_modules' '--exclude=dist' src1/salowtech/src/styles/site.css salowtech-perf-6748/src/styles/site.css
+--- src1/salowtech/src/styles/site.css	2026-11-22 19:23:58.000000000 +0530
++++ salowtech-perf-6748/src/styles/site.css	2026-11-22 21:10:22.271350071 +0530
+@@ -7434,10 +7434,6 @@
+     transform: scaleY(1);
+   }
+ }
+-@keyframes bubbleFloat {
+-  0%, 100% { transform: translateY(0); }
+-  50% { transform: translateY(-4px); }
+-}
+ @keyframes mascot3dHop {
+   0%, 100% {
+     transform: translate3d(0, 0, 0) scale3d(1, 1, 1) rotate(0deg);
+@@ -7507,22 +7503,6 @@
+     filter: blur(0px);
+   }
+ }
+-@keyframes chatbot-pulse {
+-  0% {
+-    transform: scale(1);
+-    opacity: 0.8;
+-  }
+-
+-  70% {
+-    transform: scale(2);
+-    opacity: 0;
+-  }
+-
+-  100% {
+-    transform: scale(2.2);
+-    opacity: 0;
+-  }
+-}
+ @keyframes chatbot-msg-fade {
+   from {
+     opacity: 0;
+@@ -7534,20 +7514,6 @@
+     transform: translateY(0);
+   }
+ }
+-@keyframes chatbot-dot-blink {
+-
+-  0%,
+-  80%,
+-  100% {
+-    transform: scale(0);
+-    opacity: 0.3;
+-  }
+-
+-  40% {
+-    transform: scale(1);
+-    opacity: 1;
+-  }
+-}
+ @keyframes mic-pulse {
+   0% {
+     box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.6);
+@@ -7561,15 +7527,6 @@
+     box-shadow: 0 0 0 0 rgba(239, 68, 68, 0);
+   }
+ }
+-@keyframes pageFadeIn {
+-  from {
+-    opacity: 0;
+-  }
+-
+-  to {
+-    opacity: 1;
+-  }
+-}
+ @keyframes heroLineReveal {
+   from {
+     opacity: 0;
+@@ -7671,14 +7628,6 @@
+     transform: translate3d(0, -9px, 0) rotate(-0.5deg);
+   }
+ }
+-@keyframes glassPillFloat {
+-  0% { transform: translate3d(0, 0, 0) scale(1); }
+-  100% { transform: translate3d(0, -6px, 0) scale(1.02); }
+-}
+-@keyframes glassPillFloatReverse {
+-  0% { transform: translate3d(0, 0, 0) scale(1); }
+-  100% { transform: translate3d(0, 6px, 0) scale(0.99); }
+-}
+ @keyframes mascotLevitate {
+   0% {
+     transform: translate3d(0, 0, 0) rotate(0deg);
+@@ -7733,22 +7682,6 @@
+     opacity: 1;
+   }
+ }
+-@keyframes deviceFloat {
+-  0%, 100% {
+-    transform: translateY(0px);
+-  }
+-  50% {
+-    transform: translateY(-8px);
+-  }
+-}
+-@keyframes deviceFloatReverse {
+-  0%, 100% {
+-    transform: translateY(0px);
+-  }
+-  50% {
+-    transform: translateY(8px);
+-  }
+-}
+ @keyframes islandWave {
+   0%, 100% { transform: scaleY(0.33); }
+   50% { transform: scaleY(1); }
+@@ -7763,18 +7696,10 @@
+   50% { transform: scale(1.1); opacity: 1; }
+   100% { transform: scale(0.9); opacity: 0.5; }
+ }
+-@keyframes radarPing {
+-  0% { transform: scale(0.85); opacity: 0.9; }
+-  100% { transform: scale(1.4); opacity: 0; }
+-}
+ @keyframes circuitGlowPulse {
+   0% { transform: translate(-50%, -50%) scale(0.92); opacity: 0.65; }
+   100% { transform: translate(-50%, -50%) scale(1.18); opacity: 1; }
+ }
+-@keyframes telemetryPulse {
+-  0%, 100% { opacity: 1; transform: scale(1); }
+-  50% { opacity: 0.4; transform: scale(0.85); }
+-}
+ @keyframes voiceWave {
+   0% { transform: scaleY(0.4); }
+   100% { transform: scaleY(1.1); }
+@@ -7783,75 +7708,6 @@
+   0%, 100% { transform: scale(0.96); opacity: 0.7; }
+   50% { transform: scale(1.05); opacity: 1; }
+ }
+-@keyframes laserScan {
+-  0% { transform: translateY(0); opacity: 0.3; }
+-  50% { transform: translateY(54px); opacity: 1; }
+-  100% { transform: translateY(0); opacity: 0.3; }
+-}
+-@keyframes typingDots {
+-  0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; }
+-  40% { transform: scale(1.1); opacity: 1; }
+-}
+-@keyframes truckGlide {
+-  0% { transform: translateX(0); }
+-  50% { transform: translateX(82px); }
+-  100% { transform: translateX(0); }
+-}
+-@keyframes rfidBeam {
+-  0% { transform: translateX(0); opacity: 0.2; }
+-  50% { transform: translateX(140px); opacity: 0.95; }
+-  100% { transform: translateX(0); opacity: 0.2; }
+-}
+-@keyframes packetGlide {
+-  0% { transform: translateX(0); opacity: 0.2; }
+-  50% { opacity: 1; }
+-  100% { transform: translateX(110px); opacity: 0.2; }
+-}
+-@keyframes stampSlam {
+-  0% { transform: scale(1.4) rotate(-15deg); opacity: 0; }
+-  70% { transform: scale(0.92) rotate(-8deg); opacity: 1; }
+-  100% { transform: scale(1) rotate(-8deg); opacity: 1; }
+-}
+-@keyframes terminalBlink {
+-  0%, 49% { opacity: 1; }
+-  50%, 100% { opacity: 0; }
+-}
+-@keyframes gemini-sparkle {
+-  0% { transform: scale(1) rotate(0deg); filter: drop-shadow(0 0 2px #4285F4); }
+-  100% { transform: scale(1.18) rotate(8deg); filter: drop-shadow(0 0 5px #9B72CF); }
+-}
+-@keyframes grok-pulse {
+-  0% { transform: scale(1); filter: drop-shadow(0 0 1px #38BDF8); }
+-  100% { transform: scale(1.15); filter: drop-shadow(0 0 6px #38BDF8); }
+-}
+-@keyframes chatgpt-rotate {
+-  0% { transform: rotate(0deg) scale(1); }
+-  100% { transform: rotate(28deg) scale(1.14); filter: drop-shadow(0 0 4px #10A37F); }
+-}
+-@keyframes claude-breathe {
+-  0% { transform: scale(1); }
+-  100% { transform: scale(1.16); filter: drop-shadow(0 0 5px #D97706); }
+-}
+-@keyframes qwen-prism {
+-  0% { transform: rotate(0deg) scale(1); }
+-  100% { transform: rotate(15deg) scale(1.15); filter: drop-shadow(0 0 6px #615CED); }
+-}
+-@keyframes deepseek-wave {
+-  0% { transform: translateY(0px) scale(1); }
+-  100% { transform: translateY(-2px) scale(1.16); filter: drop-shadow(0 0 6px #1E88E5); }
+-}
+-@keyframes kimi-infinity {
+-  0% { transform: scale(1); }
+-  100% { transform: scale(1.18); filter: drop-shadow(0 0 6px #00E5FF); }
+-}
+-@keyframes badgeFloat {
+-  0%, 100% {
+-    transform: translateY(0px) rotate(0deg);
+-  }
+-  50% {
+-    transform: translateY(-8px) rotate(1.5deg);
+-  }
+-}
+ @keyframes cultureMarqueeLeft {
+   0% {
+     transform: translate3d(0, 0, 0);
+@@ -7868,151 +7724,6 @@
+     transform: translate3d(0, 0, 0);
+   }
+ }
+-@keyframes textFocusLinear {
+-  0% {
+-    color: #d6d6d2;
+-    opacity: 0.35;
+-  }
+-  40%, 60% {
+-    color: var(--dm-ink);
+-    opacity: 1;
+-  }
+-  100% {
+-    color: #d6d6d2;
+-    opacity: 0.35;
+-  }
+-}
+-@keyframes textFocusAccent {
+-  0% {
+-    color: #d6d6d2;
+-    opacity: 0.35;
+-  }
+-  40%, 60% {
+-    color: #581C15;
+-    opacity: 1;
+-  }
+-  100% {
+-    color: #d6d6d2;
+-    opacity: 0.35;
+-  }
+-}
+-@keyframes drawScribbleLinear {
+-  0%, 25% {
+-    stroke-dashoffset: var(--path-length, 360);
+-    opacity: 0;
+-  }
+-  45%, 65% {
+-    stroke-dashoffset: 0;
+-    opacity: 1;
+-  }
+-  85%, 100% {
+-    stroke-dashoffset: 0;
+-    opacity: 0.25;
+-  }
+-}
+-@keyframes doodleSlideFadeLinear {
+-  0%, 20% {
+-    opacity: 0;
+-    transform: translateY(20px);
+-  }
+-  40%, 75% {
+-    opacity: 1;
+-    transform: translateY(0);
+-  }
+-  100% {
+-    opacity: 0.2;
+-    transform: translateY(-8px);
+-  }
+-}
+-@keyframes glowFadeInLinear {
+-  0% {
+-    opacity: 0.15;
+-    transform: translateX(-50%) scale(0.85);
+-  }
+-  100% {
+-    opacity: 0.85;
+-    transform: translateX(-50%) scale(1.05);
+-  }
+-}
+-@keyframes elementFadeUp {
+-  0% {
+-    opacity: 0;
+-    transform: translateY(28px);
+-  }
+-  100% {
+-    opacity: 1;
+-    transform: translateY(0);
+-  }
+-}
+-@keyframes elementScaleIn {
+-  0% {
+-    opacity: 0;
+-    transform: scale(0.92);
+-  }
+-  100% {
+-    opacity: 1;
+-    transform: scale(1);
+-  }
+-}
+-@keyframes livePulseDot {
+-  0%, 100% {
+-    transform: scale(1);
+-    opacity: 1;
+-  }
+-  50% {
+-    transform: scale(1.35);
+-    opacity: 0.4;
+-  }
+-}
+-@keyframes subtleFloat {
+-  0%, 100% {
+-    transform: translateY(0);
+-  }
+-  50% {
+-    transform: translateY(-6px);
+-  }
+-}
+-@keyframes mascotPerchFloat {
+-  0%, 100% {
+-    transform: translate3d(0, 0, 0) rotate(0deg);
+-  }
+-  50% {
+-    transform: translate3d(0, -3px, 0) rotate(2deg);
+-  }
+-}
+-@keyframes mascotAuraSpin {
+-  from { transform: rotate(0deg); }
+-  to { transform: rotate(360deg); }
+-}
+-@keyframes mascotHoverWeb {
+-  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+-  50% { transform: translate3d(0, -6px, 0) scale(1.03); }
+-}
+-@keyframes mascotPulseMobile {
+-  0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+-  50% { transform: translate3d(0, -5px, 0) rotate(-3deg); }
+-}
+-@keyframes mascotAssembleErp {
+-  0%, 100% { transform: translate3d(0, 0, 0); }
+-  30% { transform: translate3d(0, -6px, 0) rotate(2deg); }
+-  70% { transform: translate3d(0, -2px, 0) rotate(-2deg); }
+-}
+-@keyframes mascotRadarCrm {
+-  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+-  50% { transform: translate3d(0, -5px, 0) scale(1.04); }
+-}
+-@keyframes mascotShieldHrm {
+-  0%, 100% { transform: translate3d(0, 0, 0); }
+-  50% { transform: translate3d(0, -4px, 0); }
+-}
+-@keyframes mascotVoiceWave {
+-  0% { transform: scale(1); filter: drop-shadow(0 0 6px rgba(125, 48, 36, 0.3)); }
+-  100% { transform: scale(1.06); filter: drop-shadow(0 0 16px rgba(125, 48, 36, 0.65)); }
+-}
+-@keyframes mascotTelescopeSeo {
+-  0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+-  50% { transform: translate3d(0, -6px, 0) rotate(3deg); }
+-}
+ @keyframes videoPlayRipple {
+   0% { transform: scale(0.95); opacity: 0.9; }
+   100% { transform: scale(1.35); opacity: 0; }
+diff -ruN '--exclude=node_modules' '--exclude=dist' src1/salowtech/tools/minify-assets.js salowtech-perf-6748/tools/minify-assets.js
+--- src1/salowtech/tools/minify-assets.js	2026-11-22 19:23:58.000000000 +0530
++++ salowtech-perf-6748/tools/minify-assets.js	2026-11-22 21:15:24.431451433 +0530
+@@ -7,12 +7,13 @@
+ const manifest = {};
+ function emit(kind, name, code) {
+   const hash = crypto.createHash('sha256').update(code).digest('hex').slice(0, 12);
+-  const dir = path.join(root, 'public', kind);
++  // Content-hashed assets live under imm/ so _headers can cache them immutably.
++  const dir = path.join(root, 'public', kind, 'imm');
+   fs.mkdirSync(dir, { recursive: true });
+   for (const old of fs.readdirSync(dir)) if (old.startsWith(`${name}.`) && /\.[a-f0-9]{12}\.(css|js)$/.test(old)) fs.unlinkSync(path.join(dir, old));
+   const file = `${name}.${hash}.${kind === 'css' ? 'css' : 'js'}`;
+   fs.writeFileSync(path.join(dir, file), code);
+-  manifest[name] = `/${kind}/${file}`;
++  manifest[name] = `/${kind}/imm/${file}`;
+   console.log(`${name}: ${Buffer.byteLength(code)} bytes`);
+ }
+ async function main() {

@@ -1,0 +1,19 @@
+---
+import assets from '../generated/assets.json';
+---
+<aside id="cookie-notice" class="cookie-notice" aria-label="Cookies and privacy" hidden>
+  <h2>Cookies &amp; privacy</h2>
+  <p>Essential storage remembers this notice and helps protect forms. Hosting and security services may process traffic data. Optional chat sends your question to an external AI service only when you send it. See our privacy policy for details.</p>
+  <div><a href="/privacy-policy">Privacy policy</a><button id="cookie-notice-dismiss" type="button">Essential only</button></div>
+</aside>
+  <script is:inline src={assets["cookie-notice"]} defer></script>
+<style>
+  .cookie-notice{position:fixed;bottom:16px;left:16px;width:min(380px,calc(100vw - 112px));z-index:8000;background: var(--dm-page);color: var(--dm-ink);border: 1px solid var(--dm-line);border-radius:18px;padding:18px;box-shadow:0 8px 30px #30261f18;font:13px/1.5 'Instrument Sans',system-ui,sans-serif}
+  .cookie-notice[hidden]{display:none}
+  h2{font-family:inherit;font-size:15px!important;font-weight:600;line-height:1.4;margin:0 0 7px}
+  p{margin:0 0 13px}
+  .cookie-notice div{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  a{color: var(--dm-accent-text);text-decoration:underline;text-underline-offset:3px}
+  button{border: 0;border-radius:10px;background: #7d3024;color: white;padding:10px 17px;min-height:42px;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer}
+  @media(max-width:640px){.cookie-notice{left:12px;bottom:12px;padding:14px;font-size:12px}h2{font-size:14px!important}}
+</style>

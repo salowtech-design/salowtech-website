@@ -1,0 +1,94 @@
+{
+ "old-mobile-home": {
+  "errors": [],
+  "bad": [],
+  "video": [
+   "/assets/clouds_hero_poster.webp",
+   "/assets/clouds_hero_touch.mp4"
+  ],
+  "css": [
+   "/css/site.c713029c8806.css",
+   "/_astro/seo.DcQiHmdt.css",
+   "/_astro/index.wgbK2b-s.css"
+  ]
+ },
+ "old-mobile-about": {
+  "errors": [],
+  "bad": [],
+  "video": [],
+  "css": [
+   "/css/site.c713029c8806.css",
+   "/_astro/seo.DcQiHmdt.css",
+   "/_astro/about-us.BhWmORv8.css"
+  ]
+ },
+ "old-desktop-home": {
+  "errors": [],
+  "bad": [],
+  "video": [
+   "/assets/clouds_hero_poster.webp",
+   "/assets/clouds_hero_clean.webm"
+  ],
+  "css": [
+   "/css/site.c713029c8806.css",
+   "/_astro/seo.DcQiHmdt.css",
+   "/_astro/index.wgbK2b-s.css"
+  ]
+ },
+ "old-desktop-about": {
+  "errors": [],
+  "bad": [],
+  "video": [],
+  "css": [
+   "/css/site.c713029c8806.css",
+   "/_astro/seo.DcQiHmdt.css",
+   "/_astro/about-us.BhWmORv8.css"
+  ]
+ },
+ "new-mobile-home": {
+  "errors": [],
+  "bad": [],
+  "video": [
+   "/assets/clouds_hero_poster.webp",
+   "/assets/clouds_hero_touch.webm"
+  ],
+  "css": [
+   "/_astro/seo.DcQiHmdt.css",
+   "/css/imm/site.10798a698655.css",
+   "/_astro/index.wgbK2b-s.css"
+  ]
+ },
+ "new-mobile-about": {
+  "errors": [],
+  "bad": [],
+  "video": [],
+  "css": [
+   "/css/imm/site.10798a698655.css",
+   "/_astro/seo.DcQiHmdt.css",
+   "/_astro/about-us.BhWmORv8.css"
+  ]
+ },
+ "new-desktop-home": {
+  "errors": [],
+  "bad": [],
+  "video": [
+   "/assets/clouds_hero_poster.webp",
+   "/assets/clouds_hero_clean.webm"
+  ],
+  "css": [
+   "/css/imm/site.10798a698655.css",
+   "/_astro/seo.DcQiHmdt.css",
+   "/_astro/index.wgbK2b-s.css"
+  ]
+ },
+ "new-desktop-about": {
+  "errors": [],
+  "bad": [],
+  "video": [],
+  "css": [
+   "/css/imm/site.10798a698655.css",
+   "/_astro/seo.DcQiHmdt.css",
+   "/_astro/about-us.BhWmORv8.css"
+  ]
+ }
+}

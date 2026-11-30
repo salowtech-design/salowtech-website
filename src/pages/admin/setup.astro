@@ -1,0 +1,52 @@
+---
+import assets from '../../generated/assets.json';
+import {resolveTurnstileSiteKey} from '../../lib/public-config.mjs';
+const sitekey=resolveTurnstileSiteKey(import.meta.env.PUBLIC_TURNSTILE_SITE_KEY);
+// Same flow gate as the admin dashboard: the setup form only works in factors builds;
+// in legacy builds this page renders the unavailable card.
+const authFlow=['factors','factors-transition'].includes(import.meta.env.PUBLIC_AUTH_FLOW)?import.meta.env.PUBLIC_AUTH_FLOW:'legacy';
+---
+<!doctype html>
+<html lang="en">
+<head><meta name="turnstile-site-key" content={sitekey} /><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><meta name="robots" content="noindex,nofollow,noarchive" /><meta name="referrer" content="no-referrer" /><meta name="color-scheme" content="only light" /><title>Account setup | Salowtech Admin</title>
+<style>
+:root{color-scheme:light}
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:#fff8f1;color:#2d2319;font-family:'DM Sans',system-ui,sans-serif;padding:24px;box-sizing:border-box}
+.card{background:#fff;border-radius:26px;width:100%;max-width:424px;padding:32px 24px;text-align:center;box-shadow:0 16px 44px rgba(89,62,38,.09);border:1px solid rgba(89,62,38,.08);box-sizing:border-box}
+.card img{width:52px;height:52px;margin-bottom:8px}
+h1{font-size:21px;font-weight:700;margin:0 0 12px}
+.sub{font-size:14px;color:#6b5d4f;margin:0 0 18px}
+.field{display:flex;gap:8px;margin:0 0 8px}
+input[type=password],input[type=text]{flex:1;min-width:0;padding:12px 14px;border-radius:14px;border:1px solid #e5d9cb;font-size:15px;font-family:inherit}
+.peek{border:1px solid #e5d9cb;background:#fff;border-radius:14px;padding:0 14px;cursor:pointer;font-family:inherit;font-size:13px}
+button[type=submit]{width:100%;margin-top:10px;padding:13px;border:0;border-radius:16px;background:#ff7a1a;color:#fff;font-size:15px;font-weight:600;cursor:pointer;font-family:inherit}
+button[type=submit]:disabled{opacity:.6;cursor:wait}
+.hint{font-size:12px;color:#8a7a68;margin:6px 0 0;text-align:left}
+.status{min-height:20px;font-size:13px;margin:12px 0 0}
+.status[data-state=error]{color:#b3261e}
+.status[data-state=ok]{color:#1e7d32}
+.back{color:#ff7a1a;text-decoration:none;font-size:14px;font-weight:600}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style></head>
+<body data-auth-flow={authFlow}>
+<main class="card" id="setup-card">
+  <img src="/assets/salowtech_logo_square.png" width="52" height="52" alt="Salowtech" decoding="async" />
+  <h1>Set your admin password</h1>
+  <p class="sub">This link works once. Choose a password you will use only for the Salowtech admin.</p>
+  <form id="setup-form">
+    <label class="sr" for="setup-password">New admin password</label>
+    <div class="field"><input id="setup-password" name="new-password" type="password" autocomplete="new-password" required minlength="12" maxlength="72" placeholder="New password" /><button id="toggle-setup-password" class="peek" type="button" aria-label="Show password" aria-pressed="false">Show</button></div>
+    <p class="hint">12 to 72 characters. Use your password manager, or a long phrase only you know.</p>
+    <button type="submit" id="setup-submit">Save password</button>
+  </form>
+  <p class="status" id="setup-status" role="status" aria-live="polite" data-state="info"></p>
+  <p id="setup-done" hidden>Password saved. <a class="back" href="/admin">Continue to admin sign-in</a> to finish setup on this device.</p>
+</main>
+<main class="card" id="setup-unavailable" hidden>
+  <img src="/assets/salowtech_logo_square.png" width="52" height="52" alt="Salowtech" decoding="async" />
+  <h1>Link unavailable</h1>
+  <p class="sub">This setup link is missing, invalid, or not part of this site's current sign-in. Ask for a fresh link.</p>
+</main>
+<script is:inline src={assets['admin-setup']}></script>
+</body>
+</html>

@@ -1,9 +1,15 @@
 ---
+/**
+ * Terms and Conditions Page
+ * Purpose: Publishes official client engagement terms, intellectual property, and service agreements.
+ * Consumers: Astro route (/terms-and-conditions).
+ * Backend/API: None (Static Legal Text).
+ */
 import Layout from "../layouts/Layout.astro";
 import { Image } from "astro:assets";
 import ctaIllustration from "../assets/cta_illustration_cream.png";
-import { pagesSEO } from "../data/seo";
-import { getLegalPageSchema } from "../data/schema";
+import { pagesSEO } from "../lib/seo";
+import { getLegalPageSchema } from "../lib/schema";
 
 const seo = pagesSEO.termsAndConditions;
 const title = seo.title;
@@ -13,7 +19,7 @@ const canonicalPath = seo.canonicalPath;
 const ogTitle = seo.title;
 const ogDescription = seo.description;
 const bodyClass =
-  "selection:bg-neutral-900 selection:text-white min-h-screen bg-[#FAF7F2] font-sans antialiased text-stone-900";
+  "selection:bg-neutral-900 selection:text-white min-h-screen bg-[#FAF7F0] font-sans antialiased text-stone-900";
 const showChatbot = false;
 const schemaJson = getLegalPageSchema("Terms & Conditions", seo.canonicalPath, seo.description);
 ---
@@ -32,7 +38,7 @@ const schemaJson = getLegalPageSchema("Terms & Conditions", seo.canonicalPath, s
   <!-- END: SiteHeader / Navigation -->
 
   <!-- Hero Header -->
-  <main class="pt-36 sm:pt-44 pb-20">
+  <main id="main-content" class="pt-36 sm:pt-44 pb-20">
     <div class="max-w-[1340px] mx-auto px-5 sm:px-8 lg:px-12">
       <!-- Breadcrumbs -->
       <nav class="flex items-center gap-2 text-xs font-sans text-stone-500 mb-6">
@@ -57,7 +63,7 @@ const schemaJson = getLegalPageSchema("Terms & Conditions", seo.canonicalPath, s
           Technologies (&ldquo;Salowtech&rdquo;).
         </p>
         <p class="mt-4 text-xs font-medium text-stone-500 font-sans flex items-center gap-2 flex-wrap">
-          <span>Last updated: October 31, 2026</span>
+          <span>Last updated: November 21, 2026</span>
           <span class="text-stone-300">&bull;</span>
           <span>Salow Technologies</span>
           <span class="text-stone-300">&bull;</span>
@@ -70,134 +76,92 @@ const schemaJson = getLegalPageSchema("Terms & Conditions", seo.canonicalPath, s
         <!-- Sticky Sidebar Navigation (Desktop) -->
         <aside class="hidden lg:block lg:col-span-4">
           <div class="sticky top-28 bg-white border border-[#E8E1D3] rounded-2xl p-5 shadow-[0_4px_20px_-4px_rgba(43,35,26,0.04)] font-sans">
-            <h3 class="text-xs font-bold uppercase tracking-wider text-[#5C2017] mb-3.5 px-2.5">Table of Contents</h3>
+            <h2 class="text-xs font-bold uppercase tracking-wider text-[#5C2017] mb-3.5 px-2.5">Table of Contents</h2>
             <nav class="space-y-1 text-xs max-h-[70vh] overflow-y-auto pr-1">
               <a
                 href="#sec-1"
                 class="block px-2.5 py-1.5 rounded-lg text-stone-600 hover:text-neutral-950 hover:bg-[#FAF7F2] transition-colors font-medium"
-              >
-                1. Acceptance of Terms
-              </a>
+              >1. Website and project terms</a>
               <a
                 href="#sec-2"
                 class="block px-2.5 py-1.5 rounded-lg text-stone-600 hover:text-neutral-950 hover:bg-[#FAF7F2] transition-colors font-medium"
-              >
-                2. Scope of Services
-              </a>
+              >2. Scope of services</a>
               <a
                 href="#sec-3"
                 class="block px-2.5 py-1.5 rounded-lg text-stone-600 hover:text-neutral-950 hover:bg-[#FAF7F2] transition-colors font-medium"
-              >
-                3. User Accounts &amp; Security
-              </a>
+              >3. Account and access security</a>
               <a
                 href="#sec-4"
                 class="block px-2.5 py-1.5 rounded-lg text-stone-600 hover:text-neutral-950 hover:bg-[#FAF7F2] transition-colors font-medium"
-              >
-                4. Eligibility &amp; Authority
-              </a>
+              >4. Authority</a>
               <a
                 href="#sec-5"
                 class="block px-2.5 py-1.5 rounded-lg text-stone-600 hover:text-neutral-950 hover:bg-[#FAF7F2] transition-colors font-medium"
-              >
-                5. Acceptable Use Policy
-              </a>
+              >5. Acceptable use</a>
               <a
                 href="#sec-6"
                 class="block px-2.5 py-1.5 rounded-lg text-stone-600 hover:text-neutral-950 hover:bg-[#FAF7F2] transition-colors font-medium"
-              >
-                6. AI Voice &amp; Synthetic Content
-              </a>
+              >6. AI and calling requirements</a>
               <a
                 href="#sec-7"
                 class="block px-2.5 py-1.5 rounded-lg text-stone-600 hover:text-neutral-950 hover:bg-[#FAF7F2] transition-colors font-medium"
-              >
-                7. Orders, Quotations &amp; SOWs
-              </a>
+              >7. Proposals and agreements</a>
               <a
                 href="#sec-8"
                 class="block px-2.5 py-1.5 rounded-lg text-stone-600 hover:text-neutral-950 hover:bg-[#FAF7F2] transition-colors font-medium"
-              >
-                8. Fees, Invoicing &amp; Taxes
-              </a>
+              >8. Fees and third-party costs</a>
               <a
                 href="#sec-9"
                 class="block px-2.5 py-1.5 rounded-lg text-stone-600 hover:text-neutral-950 hover:bg-[#FAF7F2] transition-colors font-medium"
-              >
-                9. Subscriptions &amp; SLA
-              </a>
+              >9. Support and availability</a>
               <a
                 href="#sec-10"
                 class="block px-2.5 py-1.5 rounded-lg text-stone-600 hover:text-neutral-950 hover:bg-[#FAF7F2] transition-colors font-medium"
-              >
-                10. Refunds &amp; Cancellations
-              </a>
+              >10. Cancellation and refunds</a>
               <a
                 href="#sec-11"
                 class="block px-2.5 py-1.5 rounded-lg text-stone-600 hover:text-neutral-950 hover:bg-[#FAF7F2] transition-colors font-medium"
-              >
-                11. Intellectual Property Sovereignty
-              </a>
+              >11. Code, data and intellectual property</a>
               <a
                 href="#sec-12"
                 class="block px-2.5 py-1.5 rounded-lg text-stone-600 hover:text-neutral-950 hover:bg-[#FAF7F2] transition-colors font-medium"
-              >
-                12. AI &amp; Automated Systems
-              </a>
+              >12. AI limitations</a>
               <a
                 href="#sec-13"
                 class="block px-2.5 py-1.5 rounded-lg text-stone-600 hover:text-neutral-950 hover:bg-[#FAF7F2] transition-colors font-medium"
-              >
-                13. Third-Party Integrations
-              </a>
+              >13. Third-party services</a>
               <a
                 href="#sec-14"
                 class="block px-2.5 py-1.5 rounded-lg text-stone-600 hover:text-neutral-950 hover:bg-[#FAF7F2] transition-colors font-medium"
-              >
-                14. Confidentiality &amp; NDA
-              </a>
+              >14. Confidentiality</a>
               <a
                 href="#sec-15"
                 class="block px-2.5 py-1.5 rounded-lg text-stone-600 hover:text-neutral-950 hover:bg-[#FAF7F2] transition-colors font-medium"
-              >
-                15. Data Protection (DPDP Act)
-              </a>
+              >15. Data protection</a>
               <a
                 href="#sec-16"
                 class="block px-2.5 py-1.5 rounded-lg text-stone-600 hover:text-neutral-950 hover:bg-[#FAF7F2] transition-colors font-medium"
-              >
-                16. Representations &amp; Warranties
-              </a>
+              >16. Testing and acceptance</a>
               <a
                 href="#sec-17"
                 class="block px-2.5 py-1.5 rounded-lg text-stone-600 hover:text-neutral-950 hover:bg-[#FAF7F2] transition-colors font-medium"
-              >
-                17. Limitation of Liability
-              </a>
+              >17. No guaranteed outcomes</a>
               <a
                 href="#sec-18"
                 class="block px-2.5 py-1.5 rounded-lg text-stone-600 hover:text-neutral-950 hover:bg-[#FAF7F2] transition-colors font-medium"
-              >
-                18. Indemnification
-              </a>
+              >18. Responsibilities</a>
               <a
                 href="#sec-19"
                 class="block px-2.5 py-1.5 rounded-lg text-stone-600 hover:text-neutral-950 hover:bg-[#FAF7F2] transition-colors font-medium"
-              >
-                19. Suspension &amp; Termination
-              </a>
+              >19. Ending or pausing work</a>
               <a
                 href="#sec-20"
                 class="block px-2.5 py-1.5 rounded-lg text-stone-600 hover:text-neutral-950 hover:bg-[#FAF7F2] transition-colors font-medium"
-              >
-                20. Arbitration (Surat Seat)
-              </a>
+              >20. Disputes and applicable law</a>
               <a
                 href="#sec-21"
                 class="block px-2.5 py-1.5 rounded-lg text-stone-600 hover:text-neutral-950 hover:bg-[#FAF7F2] transition-colors font-medium"
-              >
-                21. Grievance Redressal
-              </a>
+              >21. Contact</a>
             </nav>
 
             <div class="mt-5 pt-4 border-t border-[#EFEAE1] text-xs">
@@ -224,463 +188,135 @@ const schemaJson = getLegalPageSchema("Terms & Conditions", seo.canonicalPath, s
         <div class="lg:col-span-8 space-y-6">
           <!-- Section 1 -->
           <article id="sec-1" class="legal-card">
-            <h2 class="text-xl sm:text-2xl font-sans font-bold text-neutral-950 mb-3 flex items-center gap-2.5 tracking-tight">
-              <span class="text-[#5C2017] font-semibold text-base font-sans">01.</span> Acceptance of Terms
-            </h2>
-            <div class="prose prose-stone text-sm leading-relaxed space-y-3 text-stone-700">
-              <p>
-                By accessing our website (
-                <a href="/" class="text-[#7D3024] font-semibold underline">
-                  salowtech.com
-                </a>
-                ), engaging Salow Technologies for development services, signing a Statement of Work
-                (&ldquo;SOW&rdquo;), or using any proprietary software artifacts, you confirm that you have read,
-                understood, and agreed to be legally bound by these Terms of Service.
-              </p>
-              <p>
-                If you are entering into this agreement on behalf of a corporate entity, partnership, or limited
-                liability company, you represent and warrant that you possess the full legal authority to bind that
-                entity to these Terms. If you do not agree with any provision of these Terms, you must discontinue all
-                access and use of our services immediately.
-              </p>
-            </div>
-          </article>
+<h2 class="text-xl sm:text-2xl font-sans font-bold text-neutral-950 mb-3 flex items-center gap-2.5 tracking-tight"><span class="shrink-0 whitespace-nowrap text-[#5C2017] font-semibold text-base font-sans">01.</span> Website and project terms</h2>
+<div class="prose prose-stone text-sm leading-relaxed space-y-3 text-stone-700"><p>This website describes services available to discuss. It is not a signed project scope or a guarantee of any result. A project starts only after the parties agree its terms in the appropriate written agreement.</p></div>
+</article>
 
           <!-- Section 2 -->
           <article id="sec-2" class="legal-card">
-            <h2 class="text-xl sm:text-2xl font-sans font-bold text-neutral-950 mb-3 flex items-center gap-2.5 tracking-tight">
-              <span class="text-[#5C2017] font-semibold text-base font-sans">02.</span> Scope of Services
-            </h2>
-            <div class="prose prose-stone text-sm leading-relaxed space-y-3 text-stone-700">
-              <p>
-                Salowtech provides enterprise engineering, custom software development, digital automation, and
-                consulting solutions, including without limitation:
-              </p>
-              <ul class="list-disc pl-5 space-y-1.5">
-                <li>
-                  <strong>Custom ERP Platforms:</strong> Modular supply chain, inventory bin tracking, manufacturing
-                  BOM, and double-entry accounting engines.
-                </li>
-                <li>
-                  <strong>Omnichannel CRM Systems:</strong> Lead routing, WhatsApp Business API sync, automated
-                  telephony logging, and predictive deal scoring.
-                </li>
-                <li>
-                  <strong>HRM &amp; Statutory Payroll:</strong> Biometric facial/fingerprint attendance integration, GPS
-                  geofencing, and automated PF/ESIC/TDS compliance.
-                </li>
-                <li>
-                  <strong>Autonomous AI Voice Assistants:</strong> Low-latency streaming speech-to-text, domain-tuned
-                  LLMs, and neural voice synthesis.
-                </li>
-                <li>
-                  <strong>Web &amp; Mobile Engineering:</strong> High-performance web applications, native iOS/Android,
-                  and cross-platform Flutter mobile solutions.
-                </li>
-                <li>
-                  <strong>Search Optimization &amp; GEO:</strong> Generative Engine Optimization, Core Web Vitals
-                  remediation, and high-intent schema architectures.
-                </li>
-              </ul>
-              <p>
-                All project-specific features, schedules, deliverables, milestone payments, and acceptance criteria
-                shall be specified in binding Statements of Work executed between the Client and Salowtech.
-              </p>
-            </div>
-          </article>
+<h2 class="text-xl sm:text-2xl font-sans font-bold text-neutral-950 mb-3 flex items-center gap-2.5 tracking-tight"><span class="shrink-0 whitespace-nowrap text-[#5C2017] font-semibold text-base font-sans">02.</span> Scope of services</h2>
+<div class="prose prose-stone text-sm leading-relaxed space-y-3 text-stone-700"><p>Salowtech offers discussions about web and mobile development, CRM, ERP, HRM/payroll, AI voice assistants and search optimization. Exact features, deliverables, exclusions and acceptance criteria must be set out for the project.</p></div>
+</article>
 
           <!-- Section 3 -->
           <article id="sec-3" class="legal-card">
-            <h2 class="text-xl sm:text-2xl font-sans font-bold text-neutral-950 mb-3 flex items-center gap-2.5 tracking-tight">
-              <span class="text-[#5C2017] font-semibold text-base font-sans">03.</span> User Accounts &amp; Security
-            </h2>
-            <div class="prose prose-stone text-sm leading-relaxed space-y-3 text-stone-700">
-              <p>
-                Certain services and staging environments require user authentication. You agree to maintain the
-                absolute confidentiality of your credentials and accept sole responsibility for all actions executed
-                under your credentials.
-              </p>
-              <p>
-                You must notify Salowtech immediately at{" "}
-                <a href="mailto:contact@salowtech.com" class="text-[#7D3024] font-semibold underline">
-                  contact@salowtech.com
-                </a>{" "}
-                upon suspecting any unauthorized breach, credential compromise, or security incident. Salowtech reserves
-                the right to suspend any credential that presents an active risk to infrastructure security.
-              </p>
-            </div>
-          </article>
+<h2 class="text-xl sm:text-2xl font-sans font-bold text-neutral-950 mb-3 flex items-center gap-2.5 tracking-tight"><span class="shrink-0 whitespace-nowrap text-[#5C2017] font-semibold text-base font-sans">03.</span> Account and access security</h2>
+<div class="prose prose-stone text-sm leading-relaxed space-y-3 text-stone-700"><p>Keep credentials private and use only access you are authorized to use. Do not enter secrets into the public AI chat or contact form. Report suspected account or website misuse to the team.</p></div>
+</article>
 
           <!-- Section 4 -->
           <article id="sec-4" class="legal-card">
-            <h2 class="text-xl sm:text-2xl font-sans font-bold text-neutral-950 mb-3 flex items-center gap-2.5 tracking-tight">
-              <span class="text-[#5C2017] font-semibold text-base font-sans">04.</span> Eligibility &amp; Authority
-            </h2>
-            <div class="prose prose-stone text-sm leading-relaxed space-y-3 text-stone-700">
-              <p>
-                Our services are provided strictly to commercial entities, registered companies, entrepreneurs, and
-                individuals of legal age (at least 18 years under the Indian Contract Act, 1872, or the applicable age
-                of majority in your jurisdiction) capable of entering into legally enforceable contracts.
-              </p>
-            </div>
-          </article>
+<h2 class="text-xl sm:text-2xl font-sans font-bold text-neutral-950 mb-3 flex items-center gap-2.5 tracking-tight"><span class="shrink-0 whitespace-nowrap text-[#5C2017] font-semibold text-base font-sans">04.</span> Authority</h2>
+<div class="prose prose-stone text-sm leading-relaxed space-y-3 text-stone-700"><p>Only request work or provide information you are entitled to share. A person approving work for an organization must have the relevant authority. Eligibility and contracting requirements should be confirmed before an engagement.</p></div>
+</article>
 
           <!-- Section 5 -->
           <article id="sec-5" class="legal-card">
-            <h2 class="text-xl sm:text-2xl font-sans font-bold text-neutral-950 mb-3 flex items-center gap-2.5 tracking-tight">
-              <span class="text-[#5C2017] font-semibold text-base font-sans">05.</span> Acceptable Use Policy
-            </h2>
-            <div class="prose prose-stone text-sm leading-relaxed space-y-3 text-stone-700">
-              <p>You agree not to use our systems or deliverables to:</p>
-              <ul class="list-disc pl-5 space-y-1">
-                <li>
-                  Violate any federal, state, local, or international statute, including the Information Technology Act,
-                  2000, and DPDP Act, 2023.
-                </li>
-                <li>
-                  Engage in unauthorized penetration testing, vulnerability fuzzing, denial-of-service, or automated
-                  scraping without prior written consent.
-                </li>
-                <li>
-                  Transmit malicious payload code, Trojan horses, spyware, ransomware, or illicit keylogger components.
-                </li>
-                <li>
-                  Circumvent licensing checks, copy proprietary pre-existing architectural templates, or misrepresent
-                  Salowtech's trademarks.
-                </li>
-              </ul>
-            </div>
-          </article>
+<h2 class="text-xl sm:text-2xl font-sans font-bold text-neutral-950 mb-3 flex items-center gap-2.5 tracking-tight"><span class="shrink-0 whitespace-nowrap text-[#5C2017] font-semibold text-base font-sans">05.</span> Acceptable use</h2>
+<div class="prose prose-stone text-sm leading-relaxed space-y-3 text-stone-700"><p>Do not use the website to send malicious code, attack services, obtain another person&#x27;s records or impersonate anyone. Security testing requires appropriate prior permission and an agreed scope.</p></div>
+</article>
 
           <!-- Section 6 -->
           <article id="sec-6" class="legal-card">
-            <h2 class="text-xl sm:text-2xl font-sans font-bold text-neutral-950 mb-3 flex items-center gap-2.5 tracking-tight">
-              <span class="text-[#5C2017] font-semibold text-base font-sans">06.</span> AI Voice &amp; Synthetic Content
-              Restrictions
-            </h2>
-            <div class="prose prose-stone text-sm leading-relaxed space-y-3 text-stone-700">
-              <p>
-                For deployments utilizing Salowtech AI Voice Assistant engines, the Client represents and warrants that:
-              </p>
-              <ul class="list-disc pl-5 space-y-1.5">
-                <li>
-                  Synthetic voice models shall never be configured to impersonate any individual, government entity,
-                  financial institution, or public official without documented explicit legal consent.
-                </li>
-                <li>
-                  All automated calls placed through the voice assistant comply with statutory Telecommunications
-                  Commercial Communications Customer Preference Regulations (TCCCPR) and applicable national
-                  Do-Not-Disturb (DND) registries.
-                </li>
-                <li>
-                  Inbound and outbound callers are explicitly informed at the inception of the interaction that they are
-                  communicating with an automated artificial intelligence assistant.
-                </li>
-              </ul>
-            </div>
-          </article>
+<h2 class="text-xl sm:text-2xl font-sans font-bold text-neutral-950 mb-3 flex items-center gap-2.5 tracking-tight"><span class="shrink-0 whitespace-nowrap text-[#5C2017] font-semibold text-base font-sans">06.</span> AI and calling requirements</h2>
+<div class="prose prose-stone text-sm leading-relaxed space-y-3 text-stone-700"><p>AI is fallible. Voice, messaging and automated actions need appropriate consent, disclosures, provider eligibility and applicable legal review. Do not deploy impersonation or unsolicited calling workflows on the strength of a website description.</p></div>
+</article>
 
           <!-- Section 7 -->
           <article id="sec-7" class="legal-card">
-            <h2 class="text-xl sm:text-2xl font-sans font-bold text-neutral-950 mb-3 flex items-center gap-2.5 tracking-tight">
-              <span class="text-[#5C2017] font-semibold text-base font-sans">07.</span> Orders, Quotations &amp;
-              Statements of Work
-            </h2>
-            <div class="prose prose-stone text-sm leading-relaxed space-y-3 text-stone-700">
-              <p>
-                Formal engagements begin with an executed Statement of Work. Each SOW details architectural specs,
-                milestone deliverables, delivery schedules, fee breakdowns, and acceptance test procedures. In the event
-                of a conflict between these Terms and an executed SOW, the terms of the specific SOW shall govern for
-                that engagement.
-              </p>
-            </div>
-          </article>
+<h2 class="text-xl sm:text-2xl font-sans font-bold text-neutral-950 mb-3 flex items-center gap-2.5 tracking-tight"><span class="shrink-0 whitespace-nowrap text-[#5C2017] font-semibold text-base font-sans">07.</span> Proposals and agreements</h2>
+<div class="prose prose-stone text-sm leading-relaxed space-y-3 text-stone-700"><p>Project proposals should identify scope, assumptions, responsibilities, milestones, fees, third-party services and acceptance checks. Important changes should be agreed in writing. The signed agreement governs the commissioned work, subject to applicable law.</p></div>
+</article>
 
           <!-- Section 8 -->
           <article id="sec-8" class="legal-card">
-            <h2 class="text-xl sm:text-2xl font-sans font-bold text-neutral-950 mb-3 flex items-center gap-2.5 tracking-tight">
-              <span class="text-[#5C2017] font-semibold text-base font-sans">08.</span> Fees, Invoicing &amp; Taxes
-            </h2>
-            <div class="prose prose-stone text-sm leading-relaxed space-y-3 text-stone-700">
-              <p>
-                Fees are quoted in Indian Rupees (INR) or United States Dollars (USD) as specified in the SOW. Milestone
-                invoices are payable within the net terms stated on each invoice (default 15 calendar days from
-                issuance).
-              </p>
-              <p>
-                All prices are exclusive of statutory taxes. Indian clients are subject to Goods and Services Tax (GST)
-                at statutory rates. Late payments are subject to a commercial interest surcharge of 1.5% per month or
-                the maximum rate permissible by law on overdue balances.
-              </p>
-            </div>
-          </article>
+<h2 class="text-xl sm:text-2xl font-sans font-bold text-neutral-950 mb-3 flex items-center gap-2.5 tracking-tight"><span class="shrink-0 whitespace-nowrap text-[#5C2017] font-semibold text-base font-sans">08.</span> Fees and third-party costs</h2>
+<div class="prose prose-stone text-sm leading-relaxed space-y-3 text-stone-700"><p>Fees, currency, taxes, payment dates and additional costs must be specified in the project agreement. Hosting, models, messaging, domains, stores and other providers can have separate ongoing charges. No default fee or late-payment rate is created by this page.</p></div>
+</article>
 
           <!-- Section 9 -->
           <article id="sec-9" class="legal-card">
-            <h2 class="text-xl sm:text-2xl font-sans font-bold text-neutral-950 mb-3 flex items-center gap-2.5 tracking-tight">
-              <span class="text-[#5C2017] font-semibold text-base font-sans">09.</span> Subscriptions &amp; SLA
-              Commitments
-            </h2>
-            <div class="prose prose-stone text-sm leading-relaxed space-y-3 text-stone-700">
-              <p>
-                Ongoing infrastructure stewardship, maintenance, and telephony routing are governed by Service Level
-                Agreements (SLAs). Our standard enterprise SLA commits to 99.9% core uptime excluding scheduled
-                maintenance windows notified at least 48 hours in advance. Critical Priority-1 incidents receive
-                engineering acknowledgement within 60 minutes.
-              </p>
-            </div>
-          </article>
+<h2 class="text-xl sm:text-2xl font-sans font-bold text-neutral-950 mb-3 flex items-center gap-2.5 tracking-tight"><span class="shrink-0 whitespace-nowrap text-[#5C2017] font-semibold text-base font-sans">09.</span> Support and availability</h2>
+<div class="prose prose-stone text-sm leading-relaxed space-y-3 text-stone-700"><p>Support hours, incident priorities, response targets, maintenance windows and availability commitments must be agreed for the project. There is no universal uptime or response-time SLA stated by this website.</p></div>
+</article>
 
           <!-- Section 10 -->
           <article id="sec-10" class="legal-card">
-            <h2 class="text-xl sm:text-2xl font-sans font-bold text-neutral-950 mb-3 flex items-center gap-2.5 tracking-tight">
-              <span class="text-[#5C2017] font-semibold text-base font-sans">10.</span> Refund &amp; Cancellation Policy
-            </h2>
-            <div class="prose prose-stone text-sm leading-relaxed space-y-3 text-stone-700">
-              <p>
-                Because custom enterprise software development involves dedicated engineering time, sprint resources,
-                and bespoke architecture, advance milestone payments are non-refundable once engineering sprints have
-                commenced.
-              </p>
-              <p>
-                If a Client requests project cancellation before milestone delivery, the Client remains liable for work
-                completed up to the cancellation notice date, and Salowtech shall deliver all intermediate source code
-                artifacts created up to that point upon settlement of accrued fees.
-              </p>
-            </div>
-          </article>
+<h2 class="text-xl sm:text-2xl font-sans font-bold text-neutral-950 mb-3 flex items-center gap-2.5 tracking-tight"><span class="shrink-0 whitespace-nowrap text-[#5C2017] font-semibold text-base font-sans">10.</span> Cancellation and refunds</h2>
+<div class="prose prose-stone text-sm leading-relaxed space-y-3 text-stone-700"><p>Cancellation, refunds, completed-work charges and handover should be addressed in the project agreement. This page does not impose a blanket non-refundable-payment policy or replace rights provided by applicable law.</p></div>
+</article>
 
           <!-- Section 11 -->
           <article id="sec-11" class="legal-card">
-            <h2 class="text-xl sm:text-2xl font-sans font-bold text-neutral-950 mb-3 flex items-center gap-2.5 tracking-tight">
-              <span class="text-[#5C2017] font-semibold text-base font-sans">11.</span> Intellectual Property &amp;
-              Sovereign Code Ownership
-            </h2>
-            <div class="prose prose-stone text-sm leading-relaxed space-y-3 text-stone-700">
-              <p class="font-semibold text-slate-900">The Salowtech Sovereign Software Doctrine:</p>
-              <p>
-                Upon final settlement of milestone invoices for custom deliverables specified in an SOW,{" "}
-                <strong>
-                  100% full, perpetual, irrevocable source code ownership and intellectual property rights in the
-                  bespoke deliverables transfer to the Client
-                </strong>
-                . You are never subject to recurring per-seat user taxes or vendor lock-in.
-              </p>
-              <p>
-                Salowtech retains ownership of its pre-existing core libraries, foundational utility frameworks, design
-                systems, and know-how developed independently of the Client engagement, and grants the Client a
-                perpetual, royalty-free license to use and modify such embedded core libraries in conjunction with the
-                deliverables.
-              </p>
-            </div>
-          </article>
+<h2 class="text-xl sm:text-2xl font-sans font-bold text-neutral-950 mb-3 flex items-center gap-2.5 tracking-tight"><span class="shrink-0 whitespace-nowrap text-[#5C2017] font-semibold text-base font-sans">11.</span> Code, data and intellectual property</h2>
+<div class="prose prose-stone text-sm leading-relaxed space-y-3 text-stone-700"><p>The signed agreement should define rights to custom deliverables, pre-existing materials, third-party components, data access and handover. Open-source and provider licenses can continue to apply. Do not assume every dependency or intellectual-property right can be transferred.</p></div>
+</article>
 
           <!-- Section 12 -->
           <article id="sec-12" class="legal-card">
-            <h2 class="text-xl sm:text-2xl font-sans font-bold text-neutral-950 mb-3 flex items-center gap-2.5 tracking-tight">
-              <span class="text-[#5C2017] font-semibold text-base font-sans">12.</span> AI &amp; Automated Services
-              Disclaimers
-            </h2>
-            <div class="prose prose-stone text-sm leading-relaxed space-y-3 text-stone-700">
-              <p>
-                Artificial intelligence and machine learning technologies are probabilistic by nature. While Salowtech
-                configures domain-specific guardrails, retrieval-augmented grounding, and verification loops, Salowtech
-                does not warrant that AI model outputs will be 100% free of hallucination or inaccuracy. Clients must
-                implement human-in-the-loop review for high-stakes regulatory or clinical actions.
-              </p>
-            </div>
-          </article>
+<h2 class="text-xl sm:text-2xl font-sans font-bold text-neutral-950 mb-3 flex items-center gap-2.5 tracking-tight"><span class="shrink-0 whitespace-nowrap text-[#5C2017] font-semibold text-base font-sans">12.</span> AI limitations</h2>
+<div class="prose prose-stone text-sm leading-relaxed space-y-3 text-stone-700"><p>AI outputs can be inaccurate, incomplete or inappropriate even with retrieval and guardrails. Important legal, financial, medical, security and operational decisions need qualified human review. Website AI cannot save an enquiry, send a message or make a commitment.</p></div>
+</article>
 
           <!-- Section 13 -->
           <article id="sec-13" class="legal-card">
-            <h2 class="text-xl sm:text-2xl font-sans font-bold text-neutral-950 mb-3 flex items-center gap-2.5 tracking-tight">
-              <span class="text-[#5C2017] font-semibold text-base font-sans">13.</span> Third-Party Integrations &amp;
-              Telephony APIs
-            </h2>
-            <div class="prose prose-stone text-sm leading-relaxed space-y-3 text-stone-700">
-              <p>
-                Our platforms frequently interface with third-party service providers (e.g., WhatsApp Business API,
-                Twilio, OpenAI, AWS, Google Cloud, Razorpay). Salowtech is not responsible for outages, rate limits, or
-                unilateral policy changes implemented by third-party platforms outside Salowtech's direct control.
-              </p>
-            </div>
-          </article>
+<h2 class="text-xl sm:text-2xl font-sans font-bold text-neutral-950 mb-3 flex items-center gap-2.5 tracking-tight"><span class="shrink-0 whitespace-nowrap text-[#5C2017] font-semibold text-base font-sans">13.</span> Third-party services</h2>
+<div class="prose prose-stone text-sm leading-relaxed space-y-3 text-stone-700"><p>Integrations depend on provider APIs, access, quotas, pricing and policies. Providers can change or become unavailable. Confirm compatibility and responsibilities before relying on an integration.</p></div>
+</article>
 
           <!-- Section 14 -->
           <article id="sec-14" class="legal-card">
-            <h2 class="text-xl sm:text-2xl font-sans font-bold text-neutral-950 mb-3 flex items-center gap-2.5 tracking-tight">
-              <span class="text-[#5C2017] font-semibold text-base font-sans">14.</span> Confidentiality &amp;
-              Non-Disclosure
-            </h2>
-            <div class="prose prose-stone text-sm leading-relaxed space-y-3 text-stone-700">
-              <p>
-                Each party agrees to hold all proprietary trade secrets, business logic, customer databases, and
-                software architectures disclosed during the engagement in strict confidence. Neither party shall
-                disclose Confidential Information to any third party without prior written consent, except to employees,
-                subcontractors, and legal counsel with a need to know.
-              </p>
-            </div>
-          </article>
+<h2 class="text-xl sm:text-2xl font-sans font-bold text-neutral-950 mb-3 flex items-center gap-2.5 tracking-tight"><span class="shrink-0 whitespace-nowrap text-[#5C2017] font-semibold text-base font-sans">14.</span> Confidentiality</h2>
+<div class="prose prose-stone text-sm leading-relaxed space-y-3 text-stone-700"><p>An enquiry does not by itself create a signed NDA. Do not submit trade secrets or confidential records through the website. Confidentiality obligations and any NDA must be expressly agreed by the parties at the relevant stage.</p></div>
+</article>
 
           <!-- Section 15 -->
           <article id="sec-15" class="legal-card">
-            <h2 class="text-xl sm:text-2xl font-sans font-bold text-neutral-950 mb-3 flex items-center gap-2.5 tracking-tight">
-              <span class="text-[#5C2017] font-semibold text-base font-sans">15.</span> Data Protection &amp; DPDP Act,
-              2023 Compliance
-            </h2>
-            <div class="prose prose-stone text-sm leading-relaxed space-y-3 text-stone-700">
-              <p>
-                Both parties acknowledge their statutory duties under the Digital Personal Data Protection Act, 2023
-                (DPDP Act) and the DPDP Rules, 2025. Where Salowtech processes personal data on behalf of the Client,
-                Salowtech acts strictly as a <strong>Data Processor</strong>, processing personal data solely pursuant
-                to documented client instructions.
-              </p>
-              <p>
-                Our full data handling practices are detailed in our{" "}
-                <a href="/privacy-policy" class="text-[#7D3024] font-semibold underline">
-                  Privacy Policy
-                </a>
-                , which is incorporated by reference into these Terms.
-              </p>
-            </div>
-          </article>
+<h2 class="text-xl sm:text-2xl font-sans font-bold text-neutral-950 mb-3 flex items-center gap-2.5 tracking-tight"><span class="shrink-0 whitespace-nowrap text-[#5C2017] font-semibold text-base font-sans">15.</span> Data protection</h2>
+<div class="prose prose-stone text-sm leading-relaxed space-y-3 text-stone-700"><p>A commissioned system needs appropriate data-processing terms, notices, roles, safeguards and legal review for its use case. A website description is not DPDP, GDPR, SOC 2 or other compliance certification. The privacy page explains the current website handling.</p></div>
+</article>
 
           <!-- Section 16 -->
           <article id="sec-16" class="legal-card">
-            <h2 class="text-xl sm:text-2xl font-sans font-bold text-neutral-950 mb-3 flex items-center gap-2.5 tracking-tight">
-              <span class="text-[#5C2017] font-semibold text-base font-sans">16.</span> Representations &amp; Warranties
-            </h2>
-            <div class="prose prose-stone text-sm leading-relaxed space-y-3 text-stone-700">
-              <p>
-                Salowtech warrants that custom software deliverables shall substantially conform to the specifications
-                set forth in the applicable SOW for a warranty period of thirty (30) days following commercial
-                acceptance. Salowtech shall make reasonable commercial efforts to remediate reproducible code defects
-                reported during this warranty period at no additional charge.
-              </p>
-            </div>
-          </article>
+<h2 class="text-xl sm:text-2xl font-sans font-bold text-neutral-950 mb-3 flex items-center gap-2.5 tracking-tight"><span class="shrink-0 whitespace-nowrap text-[#5C2017] font-semibold text-base font-sans">16.</span> Testing and acceptance</h2>
+<div class="prose prose-stone text-sm leading-relaxed space-y-3 text-stone-700"><p>Agree the test scope, supported devices, acceptance criteria and defect-handling process before delivery. Demonstrations and limited lab tests do not prove universal compatibility, error-free operation or a security certification.</p></div>
+</article>
 
           <!-- Section 17 -->
           <article id="sec-17" class="legal-card">
-            <h2 class="text-xl sm:text-2xl font-sans font-bold text-neutral-950 mb-3 flex items-center gap-2.5 tracking-tight">
-              <span class="text-[#5C2017] font-semibold text-base font-sans">17.</span> Limitation of Liability
-            </h2>
-            <div class="prose prose-stone text-sm leading-relaxed space-y-3 text-stone-700">
-              <p>
-                To the maximum extent permissible by law, in no event shall Salowtech, its directors, engineers, or
-                affiliates be liable for any indirect, incidental, special, punitive, exemplary, or consequential
-                damages (including loss of profits, data corruption, or business interruption) arising out of or in
-                connection with the deliverables.
-              </p>
-              <p>
-                Salowtech's aggregate liability for all claims arising out of an engagement shall in no event exceed the
-                total fees actually received by Salowtech from the Client under the specific SOW giving rise to the
-                claim during the six (6) months preceding the event.
-              </p>
-            </div>
-          </article>
+<h2 class="text-xl sm:text-2xl font-sans font-bold text-neutral-950 mb-3 flex items-center gap-2.5 tracking-tight"><span class="shrink-0 whitespace-nowrap text-[#5C2017] font-semibold text-base font-sans">17.</span> No guaranteed outcomes</h2>
+<div class="prose prose-stone text-sm leading-relaxed space-y-3 text-stone-700"><p>No search ranking, AI citation, lead volume, revenue, response latency, score, app-store approval or uninterrupted availability is guaranteed by this website. Statutory rights and any properly agreed contractual obligations remain unaffected.</p></div>
+</article>
 
           <!-- Section 18 -->
           <article id="sec-18" class="legal-card">
-            <h2 class="text-xl sm:text-2xl font-sans font-bold text-neutral-950 mb-3 flex items-center gap-2.5 tracking-tight">
-              <span class="text-[#5C2017] font-semibold text-base font-sans">18.</span> Indemnification
-            </h2>
-            <div class="prose prose-stone text-sm leading-relaxed space-y-3 text-stone-700">
-              <p>
-                The Client agrees to defend, indemnify, and hold harmless Salowtech and its personnel from and against
-                any third-party claims, liabilities, damages, and expenses (including reasonable attorneys&rsquo; fees)
-                arising from: (a) Client data provided to Salowtech; (b) Client&rsquo;s violation of applicable law; or
-                (c) Client&rsquo;s deployment of AI voice assistants in violation of consumer telemarketing regulations.
-              </p>
-            </div>
-          </article>
+<h2 class="text-xl sm:text-2xl font-sans font-bold text-neutral-950 mb-3 flex items-center gap-2.5 tracking-tight"><span class="shrink-0 whitespace-nowrap text-[#5C2017] font-semibold text-base font-sans">18.</span> Responsibilities</h2>
+<div class="prose prose-stone text-sm leading-relaxed space-y-3 text-stone-700"><p>Each party&#x27;s duties, approvals, access permissions and handling of third-party claims should be set out in the signed agreement with suitable legal advice. This page does not invent indemnities or waive non-excludable rights.</p></div>
+</article>
 
           <!-- Section 19 -->
           <article id="sec-19" class="legal-card">
-            <h2 class="text-xl sm:text-2xl font-sans font-bold text-neutral-950 mb-3 flex items-center gap-2.5 tracking-tight">
-              <span class="text-[#5C2017] font-semibold text-base font-sans">19.</span> Term, Suspension &amp;
-              Termination
-            </h2>
-            <div class="prose prose-stone text-sm leading-relaxed space-y-3 text-stone-700">
-              <p>
-                Either party may terminate an engagement for material breach upon thirty (30) days written notice if the
-                breaching party fails to cure the breach within that notice period. Salowtech may immediately suspend
-                services if Client accounts are overdue by more than thirty (30) calendar days or if an active security
-                hazard is detected.
-              </p>
-            </div>
-          </article>
+<h2 class="text-xl sm:text-2xl font-sans font-bold text-neutral-950 mb-3 flex items-center gap-2.5 tracking-tight"><span class="shrink-0 whitespace-nowrap text-[#5C2017] font-semibold text-base font-sans">19.</span> Ending or pausing work</h2>
+<div class="prose prose-stone text-sm leading-relaxed space-y-3 text-stone-700"><p>Project suspension, termination, notice periods, data return and handover need to be agreed for the engagement. If a security concern arises, contact the team rather than attempting unauthorized changes.</p></div>
+</article>
 
           <!-- Section 20 -->
           <article id="sec-20" class="legal-card">
-            <h2 class="text-xl sm:text-2xl font-sans font-bold text-neutral-950 mb-3 flex items-center gap-2.5 tracking-tight">
-              <span class="text-[#5C2017] font-semibold text-base font-sans">20.</span> Dispute Resolution, Governing
-              Law &amp; Arbitration
-            </h2>
-            <div class="prose prose-stone text-sm leading-relaxed space-y-3 text-stone-700">
-              <p>
-                These Terms shall be governed by and construed in accordance with the substantive laws of India, without
-                regard to its conflict of law principles.
-              </p>
-              <p>
-                Any dispute, controversy, or claim arising out of or relating to this contract shall be referred to and
-                finally resolved by binding arbitration in accordance with the{" "}
-                <strong>Arbitration and Conciliation Act, 1996</strong> of India. The seat and legal place of
-                arbitration shall be <strong>Surat, Gujarat, India</strong>. The arbitration proceedings shall be
-                conducted in the English language before a sole arbitrator mutually appointed by the parties.
-              </p>
-              <p>
-                Subject to arbitration, the civil courts situated in Surat, Gujarat, India shall exercise exclusive
-                jurisdiction over any auxiliary legal proceedings.
-              </p>
-            </div>
-          </article>
+<h2 class="text-xl sm:text-2xl font-sans font-bold text-neutral-950 mb-3 flex items-center gap-2.5 tracking-tight"><span class="shrink-0 whitespace-nowrap text-[#5C2017] font-semibold text-base font-sans">20.</span> Disputes and applicable law</h2>
+<div class="prose prose-stone text-sm leading-relaxed space-y-3 text-stone-700"><p>The project agreement should address applicable law, dispute handling and venue after appropriate legal review. This website does not impose an unverified arbitration clause or exclusive court location.</p></div>
+</article>
 
           <!-- Section 21 -->
           <article id="sec-21" class="legal-card bg-[#FAF7F2] border-[#5C2017]/30">
-            <h2 class="text-xl sm:text-2xl font-sans font-bold text-neutral-950 mb-3 flex items-center gap-2.5 tracking-tight">
-              <span class="text-[#5C2017] font-semibold text-base font-sans">21.</span> Grievance Redressal &amp; Formal
-              Notices
-            </h2>
-            <div class="prose prose-stone text-sm leading-relaxed space-y-3 text-stone-700">
-              <p>
-                All legal notices, questions, or grievance redressal communications under these Terms must be addressed
-                to the designated officer of Salow Technologies:
-              </p>
-              <div class="bg-white p-6 rounded-2xl border border-[#E8E1D3] space-y-2.5 text-sm font-sans text-stone-700">
-                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between py-1.5 border-b border-[#EFEAE1] gap-1">
-                  <span class="font-semibold text-neutral-900">Entity:</span>
-                  <span class="text-neutral-700">Salow Technologies (Salowtech)</span>
-                </div>
-                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between py-1.5 border-b border-[#EFEAE1] gap-1">
-                  <span class="font-semibold text-neutral-900">Attention:</span>
-                  <span class="text-neutral-700">Grievance Redressal &amp; Legal Officer</span>
-                </div>
-                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between py-1.5 border-b border-[#EFEAE1] gap-1">
-                  <span class="font-semibold text-neutral-900">Registered Location:</span>
-                  <span class="text-neutral-700">Surat, Gujarat, India</span>
-                </div>
-                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between py-1.5 border-b border-[#EFEAE1] gap-1">
-                  <span class="font-semibold text-neutral-900">Email:</span>
-                  <a href="mailto:contact@salowtech.com" class="text-[#5C2017] font-bold hover:underline">
-                    contact@salowtech.com
-                  </a>
-                </div>
-                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between py-1.5 gap-1 text-xs text-stone-500 pt-1">
-                  <span class="font-medium">Corporate Web:</span>
-                  <a href="/" class="text-stone-700 hover:text-black underline">
-                    salowtech.com
-                  </a>
-                </div>
-              </div>
-            </div>
-          </article>
+<h2 class="text-xl sm:text-2xl font-sans font-bold text-neutral-950 mb-3 flex items-center gap-2.5 tracking-tight"><span class="shrink-0 whitespace-nowrap text-[#5C2017] font-semibold text-base font-sans">21.</span> Contact</h2>
+<div class="prose prose-stone text-sm leading-relaxed space-y-3 text-stone-700"><p>For service, project or website questions, contact contact@salowtech.com or use the contact page. This general information is not legal advice; obtain qualified advice for an agreement or compliance decision.</p></div>
+</article>
         </div>
       </div>
     </div>
   </main>
 
-  <!-- BEGIN: SalowTechCTA -->
+  <!-- BEGIN: SalowtechCTA -->
   <section class="cta-wrap">
     <div class="cta-card">
       <div class="cta-text">
@@ -704,7 +340,7 @@ const schemaJson = getLegalPageSchema("Terms & Conditions", seo.canonicalPath, s
             >
               <path d="M4 12l5 5L20 6" />
             </svg>
-            100% perpetual source code ownership
+            Contract-defined source code rights
           </li>
           <li>
             <svg
@@ -717,7 +353,7 @@ const schemaJson = getLegalPageSchema("Terms & Conditions", seo.canonicalPath, s
             >
               <path d="M4 12l5 5L20 6" />
             </svg>
-            Zero per-seat licensing tax
+            Project-defined licensing costs
           </li>
           <li>
             <svg
@@ -750,7 +386,7 @@ const schemaJson = getLegalPageSchema("Terms & Conditions", seo.canonicalPath, s
       </div>
     </div>
   </section>
-  <!-- END: SalowTechCTA -->
+  <!-- END: SalowtechCTA -->
 
   <!-- BEGIN: Footer Section -->
 </Layout>

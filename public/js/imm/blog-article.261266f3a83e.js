@@ -1,0 +1,3 @@
+(function(){const a=document.getElementById("article-summary-data"),n=document.getElementById("copy-article-summary");if(!a||!n)return;let e;try{e=JSON.parse(a.textContent)}catch{return}n.addEventListener("click",async()=>{const r=[e.title,e.summary,...(e.takeaways||[]).map(t=>"\u2022 "+t),e.url].filter(Boolean).join(`
+
+`),c=document.getElementById("article-summary-status");try{if(!navigator.clipboard?.writeText)throw Error("Clipboard unavailable");await navigator.clipboard.writeText(r),c.textContent="Summary copied. Nothing was sent to an AI service."}catch{const t=document.getElementById("article-summary-fallback");t.value=r,t.classList.remove("hidden"),t.focus(),t.select(),c.textContent="Select and copy the summary below. Nothing was sent."}})})();

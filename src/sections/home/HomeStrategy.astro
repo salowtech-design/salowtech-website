@@ -1,0 +1,837 @@
+---
+/**
+ * Homepage Strategy & Pillars Section
+ * Purpose: Presents core business engineering pillars, architecture standards, and reliability.
+ * Consumers: src/pages/index.astro.
+ * Backend/API: None.
+ */
+import { Image } from "astro:assets";
+import sketchWeb from "../../assets/personas/sketch_web.png";
+import sketchMobile from "../../assets/personas/sketch_mobile.png";
+import sketchCrm from "../../assets/personas/sketch_crm.png";
+import sketchErp from "../../assets/personas/sketch_erp.png";
+import sketchAi from "../../assets/personas/sketch_ai.png";
+---
+
+<div id="digital-solutions" class="relative -top-20 invisible pointer-events-none"></div>
+<section class="sec" id="strat" aria-labelledby="st-title">
+  <div class="panel">
+    <div class="head">
+      <span class="eyebrow">Our services: Web, Mobile, CRM, ERP and AI</span>
+      <h2 id="st-title">
+        Smart Strategies For <em>Business Expansion</em>
+      </h2>
+      <svg class="mk" viewBox="0 0 260 16" preserveAspectRatio="none" aria-hidden="true">
+        <path pathLength="1" d="M4 10C60 3 130 4 170 8s60 2 86-3" />
+      </svg>
+    </div>
+
+    <div class="am-personas-wrapper">
+      <div class="am-personas-content">
+        <div class="am-personas-content-wrapper">
+          <div class="hide w-embed">
+            <style>
+              /* TABS HEIGHT: every panel sits in the same grid cell, so the area is always as tall as the tallest
+                 tab and the content below never moves. Inactive panels are invisible, not clickable and skipped by
+                 screen readers. Webflow's fade-in on the new panel still works.
+                 opacity: 0 on the inactive panel matters: the Explore buttons (am-nav-btn) have "transition: all 500ms",
+                 which also animates visibility, so a button would stay visible for half a second after its tab closes.
+                 A parent's opacity can't be undone by its children, so the old button disappears at once. */
+              .am-personas-tabs-body {
+                display: grid;
+              }
+              .am-personas-tabs-body > .am-personas-tabs-content-wrapper {
+                display: block; /* overrides Webflow's display: none on inactive tabs */
+                grid-area: 1 / 1; /* all panels in the same cell */
+              }
+              .am-personas-tabs-body > .am-personas-tabs-content-wrapper:not(.w--tab-active) {
+                opacity: 0 !important;
+                transition: none !important;
+              }
+              .am-personas-tabs-body > .am-personas-tabs-content-wrapper:not(.w--tab-active),
+              .am-personas-tabs-body > .am-personas-tabs-content-wrapper:not(.w--tab-active) * {
+                visibility: hidden !important;
+                pointer-events: none !important;
+              }
+
+              /* MOBILE CARDS: the gradient (a WebGL canvas) always sits IN FRONT of the illustration, like on desktop.
+                 Safari paints the canvas on top while the cards slide and used to drop it behind when the slide ended.
+                 Both get their own layer, and the gradient a higher z-index and a nearer 3D depth, so the order never changes. */
+              .am-pm__art {
+                isolation: isolate;
+                transform-style: preserve-3d;
+              }
+              .am-pm__img {
+                position: absolute;
+                z-index: 1;
+                transform: translate3d(0, 0, 0);
+              }
+              .am-pm__beam {
+                z-index: 2;
+                transform: translate3d(0, 0, 1px);
+              }
+
+              /* GENERAL */
+              .am-personas-tab:hover .am-personas-hero-illustration {
+                opacity: 100%;
+              }
+
+              /* SELLERS */
+              .am-personas-tab.is-sellers.w--current .am-personas-hero-illustration {
+                opacity: 100%;
+                transform: translate3d(0, 0, 0);
+              }
+              .am-personas-tab.is-sellers.w--current .am-personas-gradient {
+                opacity: 100%;
+                transform: translate3d(0, 0, 0);
+              }
+
+              /* SALES LEADERS */
+              .am-personas-tab.is-leaders .am-personas-hero-illustration,
+              .am-personas-tab.is-leaders .am-personas-gradient {
+                transform: translate3d(0, 0, 0);
+              }
+              .am-personas-tab.is-leaders.w--current .am-personas-hero-illustration {
+                opacity: 100%;
+                transform: translate3d(0, 0, 0);
+              }
+              .am-personas-tab.is-leaders.w--current .am-personas-gradient {
+                opacity: 100%;
+                transform: translate3d(0, 0, 0);
+              }
+
+              /* FOUNDERS */
+              .am-personas-tab.is-founders.w--current .am-personas-hero-illustration {
+                opacity: 100%;
+                transform: translate3d(0, 0, 0);
+              }
+              .am-personas-tab.is-founders .am-personas-gradient {
+                transform: translate3d(0, 0, 0);
+              }
+              .am-personas-tab.is-founders.w--current .am-personas-gradient {
+                opacity: 100%;
+                transform: translate3d(0, 0, 0);
+              }
+
+              /* REVOPS */
+              .am-personas-tab.is-revops.w--current .am-personas-hero-illustration {
+                opacity: 100%;
+                transform: translate3d(0, 0, 0);
+              }
+              .am-personas-tab.is-revops .am-personas-gradient {
+                transform: translate3d(0, 0, 0);
+              }
+              .am-personas-tab.is-revops.w--current .am-personas-gradient {
+                opacity: 100%;
+                transform: translate3d(0, 0, 0);
+              }
+
+              /* MARKETERS */
+              .am-personas-tab.is-marketers.w--current .am-personas-hero-illustration {
+                opacity: 100%;
+                transform: translate3d(0, 0, 0);
+              }
+              .am-personas-tab.is-marketers .am-personas-gradient {
+                transform: translate3d(0, 0, 0);
+              }
+              .am-personas-tab.is-marketers.w--current .am-personas-gradient {
+                opacity: 100%;
+                transform: translate3d(0, 0, 0);
+              }
+
+              @media only screen and (max-width: 991px) {
+                /* SELLERS */
+                .am-personas-tab.is-sellers.w--current .am-personas-hero-illustration {
+                  transform: translate3d(-0.75rem, 0.75rem, 0);
+                }
+                .am-personas-tab.is-sellers.w--current .am-personas-gradient {
+                  transform: translate3d(-0.75rem, 1.5rem, 0);
+                }
+
+                /* SALES LEADERS */
+                .am-personas-tab.is-leaders .am-personas-hero-illustration,
+                .am-personas-gradient {
+                  transform: translate3d(0.75rem, -0.375rem, 0);
+                }
+
+                /* FOUNDERS */
+                .am-personas-tab.is-founders.w--current .am-personas-hero-illustration {
+                  transform: translate3d(-0.375rem, 0.375rem, 0);
+                }
+                .am-personas-tab.is-founders.w--current .am-personas-gradient {
+                  transform: translate3d(-0.375rem, 0.375rem, 0);
+                }
+
+                /* REVOPS */
+                .am-personas-tab.is-revops.w--current .am-personas-hero-illustration {
+                  transform: translate3d(0, 0.75rem, 0);
+                }
+                .am-personas-tab.is-revops .am-personas-gradient {
+                  transform: translate3d(0, 0rem, 0);
+                }
+                .am-personas-tab.is-revops.w--current .am-personas-gradient {
+                  transform: translate3d(0, 0.75rem, 0);
+                }
+
+                /* MARKETERS */
+                .am-personas-tab.is-marketers.w--current .am-personas-hero-illustration {
+                  transform: translate3d(-0.375rem, 0.375rem, 0);
+                }
+                .am-personas-tab.is-marketers.w--current .am-personas-gradient {
+                  transform: translate3d(-0.375rem, 0.375rem, 0);
+                }
+              }
+            </style>
+          </div>
+          <div
+            data-current="Tab 1"
+            data-easing="ease"
+            data-duration-in="300"
+            data-duration-out="100"
+            class="tabs-2 w-tabs"
+          >
+            <div class="am-personas-tabs-wrapper w-tab-menu" role="tablist">
+              <!-- TAB 1: WEB & PLATFORMS -->
+              <button
+                type="button"
+                data-w-tab="Tab 1"
+                class="am-personas-tab is-sellers w-inline-block w-tab-link w--current"
+                id="w-tabs-1-data-w-tab-0"
+                role="tab"
+                aria-controls="w-tabs-1-data-w-pane-0"
+                aria-selected="true"
+              >
+                <div>Web &amp; Platforms</div>
+                <div class="am-personas-gradient is-sellers">
+                  <div
+                    data-bg-color="#E8400D"
+                    data-color-1="232,64,13"
+                    data-color-2="255,238,216"
+                    data-color-3="208,178,255"
+                    class="am-personas-code w-embed"
+                  >
+                    <style>
+                      .seller-canvas {
+                        width: 100%;
+                        height: 100%;
+                        display: block;
+                        background-color: black;
+                        -webkit-mask-image: url(#seller-button-mask);
+                        mask-image: url(#seller-button-mask);
+                        -webkit-mask-size: contain;
+                        mask-size: contain;
+                        -webkit-mask-repeat: no-repeat;
+                        mask-repeat: no-repeat;
+                      }
+
+                      .seller-mask {
+                        position: absolute;
+                        top: 0;
+                        left: 0;
+                        width: 100%;
+                        height: 100%;
+                        pointer-events: none;
+                      }
+                    </style>
+                    <canvas
+                      class="seller-canvas"
+                      width="177"
+                      height="107"
+                      style='background-color: rgb(232, 64, 13); mask-image: url("#seller-button-mask"); mask-size: 100% 100%; mask-repeat: no-repeat;'
+                    ></canvas>
+                    <svg class="seller-mask" xmlns="http://www.w3.org/2000/svg" width="0" height="0">
+                      <defs>
+                        <filter id="seller-blur-canvas" x="-10%" y="-20%" width="140%" height="140%">
+                          <feGaussianBlur id="seller-deviation" stdDeviation="4"></feGaussianBlur>
+                        </filter>
+                        <mask id="seller-button-mask" maskUnits="userSpaceOnUse" maskContentUnits="userSpaceOnUse">
+                          <path
+                            id="seller-dynamic-path"
+                            fill="white"
+                            filter="url(#seller-blur-canvas)"
+                            d="M149.39599609375,80.78761578481132 L26.188542905061144,85.49369049072266 L23.44187993588655,70.5911205886701 L5,69.02242902003297 L149.39599609375,0 Z"
+                          ></path>
+                        </mask>
+                      </defs>
+                    </svg>
+                  </div>
+                </div>
+                <Image
+                  src={sketchWeb}
+                  alt="Web & Platforms Architectural Blueprint"
+                  loading="lazy"
+                  decoding="async"
+                  format="webp"
+                  quality={85}
+                  widths={[100, 160, 240, 320]}
+                  sizes="(max-width: 767px) 80px, 140px"
+                  class="am-personas-hero-illustration"
+                />
+              </button>
+
+              <!-- TAB 2: MOBILE APPS -->
+              <button
+                type="button"
+                data-w-tab="Tab 2"
+                class="am-personas-tab is-leaders w-inline-block w-tab-link"
+                tabindex="-1"
+                id="w-tabs-1-data-w-tab-1"
+                role="tab"
+                aria-controls="w-tabs-1-data-w-pane-1"
+                aria-selected="false"
+              >
+                <div>Mobile Apps</div>
+                <Image
+                  src={sketchMobile}
+                  alt="Mobile Apps Architectural Blueprint"
+                  loading="lazy"
+                  decoding="async"
+                  format="webp"
+                  quality={85}
+                  widths={[100, 160, 240, 320]}
+                  sizes="(max-width: 767px) 80px, 140px"
+                  class="am-personas-hero-illustration"
+                />
+                <div class="am-personas-gradient is-leaders">
+                  <div
+                    data-bg-color="#FFD7F0"
+                    data-color-1="255,238,216"
+                    data-color-2="255,215,240"
+                    data-color-3="208,178,255"
+                    class="am-personas-code w-embed"
+                  >
+                    <style>
+                      .leader-canvas {
+                        width: 100%;
+                        height: 100%;
+                        display: block;
+                        background-color: black;
+                        -webkit-mask-image: url(#leader-button-mask);
+                        mask-image: url(#leader-button-mask);
+                        -webkit-mask-size: contain;
+                        mask-size: contain;
+                        -webkit-mask-repeat: no-repeat;
+                        mask-repeat: no-repeat;
+                      }
+
+                      .leader-mask {
+                        position: absolute;
+                        top: 0;
+                        left: 0;
+                        width: 100%;
+                        height: 100%;
+                        pointer-events: none;
+                      }
+                    </style>
+                    <canvas
+                      class="leader-canvas"
+                      style='background-color: rgb(255, 215, 240); mask-image: url("#leader-button-mask"); mask-size: 100% 100%; mask-repeat: no-repeat;'
+                    ></canvas>
+                    <svg class="leader-mask" xmlns="http://www.w3.org/2000/svg" width="0" height="0">
+                      <defs>
+                        <filter id="leader-blur-canvas" x="-10%" y="-10%" width="140%" height="140%">
+                          <feGaussianBlur id="leader-deviation" stdDeviation="4"></feGaussianBlur>
+                        </filter>
+                        <mask id="leader-button-mask" maskUnits="userSpaceOnUse" maskContentUnits="userSpaceOnUse">
+                          <path
+                            id="leader-dynamic-path"
+                            fill="white"
+                            filter="url(#leader-blur-canvas)"
+                            d="M78.1906967163086,5 L14.070120819091798,68.59807157897949 C-4.773837089538574,92.35699620056153 10.066757147216798,106.46531677246094 19.840594236755372,106.46531677246094 H78.1906967163086 V106.46531677246094 Z"
+                          ></path>
+                        </mask>
+                      </defs>
+                    </svg>
+                  </div>
+                </div>
+              </button>
+
+              <!-- TAB 3: CRM & REVENUE -->
+              <button
+                type="button"
+                data-w-tab="Tab 3"
+                class="am-personas-tab is-founders w-inline-block w-tab-link"
+                tabindex="-1"
+                id="w-tabs-1-data-w-tab-2"
+                role="tab"
+                aria-controls="w-tabs-1-data-w-pane-2"
+                aria-selected="false"
+              >
+                <div>CRM &amp; Revenue</div>
+                <div class="am-personas-gradient is-founders">
+                  <div
+                    data-bg-color="#99FFF9"
+                    data-color-1="153,255,249"
+                    data-color-2="198,236,233"
+                    data-color-3="208,178,255"
+                    class="am-personas-code w-embed"
+                  >
+                    <style>
+                      .founder-canvas {
+                        width: 100%;
+                        height: 100%;
+                        display: block;
+                        background-color: black;
+                        -webkit-mask-image: url(#founder-button-mask);
+                        mask-image: url(#founder-button-mask);
+                        -webkit-mask-size: contain;
+                        mask-size: contain;
+                        -webkit-mask-repeat: no-repeat;
+                        mask-repeat: no-repeat;
+                      }
+
+                      .founder-mask {
+                        position: absolute;
+                        top: 0;
+                        left: 0;
+                        width: 100%;
+                        height: 100%;
+                        pointer-events: none;
+                      }
+                    </style>
+                    <canvas
+                      class="founder-canvas"
+                      style='background-color: rgb(153, 255, 249); mask-image: url("#founder-button-mask"); mask-size: 100% 100%; mask-repeat: no-repeat;'
+                    ></canvas>
+                    <svg class="founder-mask" xmlns="http://www.w3.org/2000/svg" width="0" height="0">
+                      <defs>
+                        <filter id="founder-blur-canvas" x="-10%" y="-10%" width="140%" height="140%">
+                          <feGaussianBlur id="founder-deviation" stdDeviation="4"></feGaussianBlur>
+                        </filter>
+                        <mask id="founder-button-mask" maskUnits="userSpaceOnUse" maskContentUnits="userSpaceOnUse">
+                          <path
+                            id="founder-dynamic-path"
+                            fill="white"
+                            filter="url(#founder-blur-canvas)"
+                            d="M62.23739242553711,218.975830078125 V5 C49.83114272689819,43.22733520507813 24.500524009704588,68.76057983398438 5,73.91202392578126 C35.47531368255615,111.9879150390625 62.23739242553711,169.3257275390625 62.23739242553711,218.975830078125 Z"
+                          ></path>
+                        </mask>
+                      </defs>
+                    </svg>
+                  </div>
+                </div>
+                <Image
+                  src={sketchCrm}
+                  alt="CRM & Revenue Architectural Blueprint"
+                  loading="lazy"
+                  decoding="async"
+                  format="webp"
+                  quality={85}
+                  widths={[100, 160, 240, 320]}
+                  sizes="(max-width: 767px) 80px, 140px"
+                  class="am-personas-hero-illustration"
+                />
+              </button>
+
+              <!-- TAB 4: ENTERPRISE ERP -->
+              <button
+                type="button"
+                data-w-tab="Tab 4"
+                class="am-personas-tab is-revops w-inline-block w-tab-link"
+                id="w-tabs-1-data-w-tab-3"
+                role="tab"
+                aria-controls="w-tabs-1-data-w-pane-3"
+                aria-selected="false"
+                tabindex="-1"
+              >
+                <div>Enterprise ERP</div>
+                <Image
+                  src={sketchErp}
+                  alt="Enterprise ERP Architectural Blueprint"
+                  loading="lazy"
+                  decoding="async"
+                  format="webp"
+                  quality={85}
+                  widths={[100, 160, 240, 320]}
+                  sizes="(max-width: 767px) 80px, 140px"
+                  class="am-personas-hero-illustration"
+                />
+                <div class="am-personas-gradient is-revops">
+                  <div
+                    data-bg-color="#B7EFB2"
+                    data-color-1="183,239,178"
+                    data-color-2="255,239,153"
+                    data-color-3="153,255,249"
+                    class="am-personas-code w-embed"
+                  >
+                    <style>
+                      .revops-canvas {
+                        width: 100%;
+                        height: 100%;
+                        display: block;
+                        background-color: black;
+                        -webkit-mask-image: url(#revops-button-mask);
+                        mask-image: url(#revops-button-mask);
+                        -webkit-mask-size: contain;
+                        mask-size: contain;
+                        -webkit-mask-repeat: no-repeat;
+                        mask-repeat: no-repeat;
+                      }
+
+                      .revops-mask {
+                        position: absolute;
+                        top: 0;
+                        left: 0;
+                        width: 100%;
+                        height: 100%;
+                        pointer-events: none;
+                      }
+                    </style>
+                    <canvas
+                      class="revops-canvas"
+                      style='background-color: rgb(183, 239, 178); mask-image: url("#revops-button-mask"); mask-size: 100% 100%; mask-repeat: no-repeat;'
+                      width="58"
+                      height="164"
+                    ></canvas>
+                    <svg class="revops-mask" xmlns="http://www.w3.org/2000/svg" width="0" height="0">
+                      <defs>
+                        <filter id="revops-blur-canvas" x="-10%" y="-10%" width="140%" height="140%">
+                          <feGaussianBlur id="revops-deviation" stdDeviation="4"></feGaussianBlur>
+                        </filter>
+                        <mask id="revops-button-mask" maskUnits="userSpaceOnUse" maskContentUnits="userSpaceOnUse">
+                          <path
+                            id="revops-dynamic-path"
+                            fill="white"
+                            filter="url(#revops-blur-canvas)"
+                            d="M5,132.97961007177304 L31.833267836137253,132.97961007177304 C37.420034298928,126.70493274141835 43.18045605923739,121.20673846584083 49.05461883544922,116.40163486587389 L49.05461883544922,0 L31.830624559007124,0 C18.642674162347966,70.46590565747286 7.181712883622603,104.19477576439782 5,132.97961007177304 Z"
+                          ></path>
+                        </mask>
+                      </defs>
+                    </svg>
+                  </div>
+                </div>
+              </button>
+
+              <!-- TAB 5: AI & VOICE AGENTS -->
+              <button
+                type="button"
+                data-w-tab="Tab 5"
+                class="am-personas-tab is-marketers w-inline-block w-tab-link"
+                tabindex="-1"
+                id="w-tabs-1-data-w-tab-4"
+                role="tab"
+                aria-controls="w-tabs-1-data-w-pane-4"
+                aria-selected="false"
+              >
+                <div>AI &amp; Voice Agents</div>
+                <Image
+                  src={sketchAi}
+                  alt="AI & Voice Agents Architectural Blueprint"
+                  loading="lazy"
+                  decoding="async"
+                  format="webp"
+                  quality={85}
+                  widths={[100, 160, 240, 320]}
+                  sizes="(max-width: 767px) 80px, 140px"
+                  class="am-personas-hero-illustration"
+                />
+                <div class="am-personas-gradient is-marketers">
+                  <div
+                    data-bg-color="#E8400D"
+                    data-color-1="232,64,13"
+                    data-color-2="255,238,216"
+                    data-color-3="153,255,249"
+                    class="am-personas-code w-embed"
+                  >
+                    <style>
+                      .mkt-canvas {
+                        width: 100%;
+                        height: 100%;
+                        display: block;
+                        background-color: black;
+                        -webkit-mask-image: url(#mkt-button-mask);
+                        mask-image: url(#mkt-button-mask);
+                        -webkit-mask-size: contain;
+                        mask-size: contain;
+                        -webkit-mask-repeat: no-repeat;
+                        mask-repeat: no-repeat;
+                      }
+
+                      .mkt-mask {
+                        position: absolute;
+                        top: 0;
+                        left: 0;
+                        width: 100%;
+                        height: 100%;
+                        pointer-events: none;
+                      }
+                    </style>
+                    <canvas
+                      class="mkt-canvas"
+                      style='background-color: rgb(232, 64, 13); mask-image: url("#mkt-button-mask"); mask-size: 100% 100%; mask-repeat: no-repeat;'
+                    ></canvas>
+                    <svg class="mkt-mask" xmlns="http://www.w3.org/2000/svg" width="0" height="0">
+                      <defs>
+                        <filter id="mkt-blur-canvas" x="-10%" y="-10%" width="140%" height="140%">
+                          <feGaussianBlur id="mkt-deviation" stdDeviation="4"></feGaussianBlur>
+                        </filter>
+                        <mask id="mkt-button-mask" maskUnits="userSpaceOnUse" maskContentUnits="userSpaceOnUse">
+                          <path
+                            id="mkt-dynamic-path"
+                            fill="white"
+                            filter="url(#mkt-blur-canvas)"
+                            d="M22.106435750732423,50.38939118385315 C11.495403747558594,52.02120122795105 8.511029052734376,59.507317925643925 11.495403747558594,68.52957201004028 C-2.0220581054687505,83.21478743324279 8.761716527099608,93.30234043312073 15.82169374633789,96.36386546974181 C22.092391634521483,101.92118196716308 29.2008210546875,98.65863685264587 31.872011958007814,93.85887937774659 C30.696224802246093,93.0045727241516 39.49907684326172,88.0134699344635 46.3329437915039,98.76320672035217 C53.1668107397461,104.51294350624084 70.2205810546875,101.92118196716308 70.2205810546875,93.76320672035217 V0 H43.88786315917969 C48.46484063232422,6.71858549118042 49.02871189819336,19.771990870285034 37.3671800024414,19.771990870285034 C25.705648106689452,19.771990870285034 25.45496063232422,29.94554176445007 26.959787684326173,35.129064842605594 C28.89085366333008,42.327088594436646 27.96253758178711,48.853253797149655 22.106435750732423,50.38939118385315 Z"
+                          ></path>
+                        </mask>
+                      </defs>
+                    </svg>
+                  </div>
+                </div>
+              </button>
+            </div>
+            <div class="am-personas-tabs-body w-tab-content">
+              <div
+                data-w-tab="Tab 1"
+                class="am-personas-tabs-content-wrapper w-tab-pane w--tab-active"
+                id="w-tabs-1-data-w-pane-0"
+                role="tabpanel"
+                aria-labelledby="w-tabs-1-data-w-tab-0"
+                style="opacity: 1; transition: all, opacity 300ms;"
+              >
+                <div class="am-personas-tabs-content">
+                  <div class="am-horizontal-divider am-hide-mobile"></div>
+                  <div class="am-personas-tabs-content-parent">
+                    <div class="am-personas-tabs-title">
+                      <h3
+                        class="am-heading-36 am-text-wrap-balance"
+                        aria-label="High-performance web platforms engineered for scale"
+                      >
+                        High-performance web platforms engineered for <em>scale</em>
+                      </h3>
+                      <a
+                        href="/web-development"
+                        class="am-nav-btn is-secondary w-button"
+                        aria-label="Explore Web Solutions"
+                      >
+                        Explore Web Solutions &rarr;
+                      </a>
+                    </div>
+                    <div class="am-personas-tabs-content-text max-width-370">
+                      <div class="div-block-40">
+                        <h4 class="am-heading-20" aria-label="Sub-second load speed">
+                          Sub-second load speed
+                        </h4>
+                        <p class="am-paragraph-16 am-opacity-60">
+                          We engineer bespoke web applications with zero bloated templates. Every route is pre-rendered
+                          for instant interaction, driving lower bounce rates and higher enterprise conversions.
+                        </p>
+                      </div>
+                      <div class="am-horizontal-divider"></div>
+                      <div class="div-block-40">
+                        <h4 class="am-heading-20" aria-label="Conversion-tuned funnels">
+                          Conversion-tuned funnels
+                        </h4>
+                        <p class="am-paragraph-16 am-opacity-60">
+                          Frictionless multi-step quote flows, interactive ROI calculators, and native Messaging routing
+                          that turn casual traffic into qualified sales meetings.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div
+                data-w-tab="Tab 2"
+                class="am-personas-tabs-content-wrapper w-tab-pane"
+                id="w-tabs-1-data-w-pane-1"
+                role="tabpanel"
+                aria-labelledby="w-tabs-1-data-w-tab-1"
+              >
+                <div class="am-personas-tabs-content">
+                  <div class="am-horizontal-divider"></div>
+                  <div class="am-personas-tabs-content-parent">
+                    <div class="am-personas-tabs-title">
+                      <h3
+                        class="am-heading-36 am-text-wrap-balance"
+                        aria-label="Bespoke iOS & Android apps with zero lock-in"
+                      >
+                        Bespoke iOS &amp; Android apps with <em>zero lock-in</em>
+                      </h3>
+                      <a
+                        href="/mobile-app-development"
+                        class="am-nav-btn is-secondary w-button"
+                        aria-label="Explore Mobile Solutions"
+                      >
+                        Explore Mobile Solutions &rarr;
+                      </a>
+                    </div>
+                    <div class="am-personas-tabs-content-text max-width-370">
+                      <div class="div-block-40">
+                        <h4 class="am-heading-20" aria-label="Device-tested performance">
+                          Device-tested performance
+                        </h4>
+                        <p class="am-paragraph-16 am-opacity-60">
+                          Enable field squads, logistics dispatchers, and customers to transact smoothly anywhere — even
+                          in low-connectivity environments with automatic background reconciliation.
+                        </p>
+                      </div>
+                      <div class="am-horizontal-divider"></div>
+                      <div class="div-block-40">
+                        <h4 class="am-heading-20" aria-label="Push & biometrics">
+                          Push &amp; biometrics
+                        </h4>
+                        <p class="am-paragraph-16 am-opacity-60">
+                          Hardware-isolated FaceID/TouchID protection, sub-100ms cold starts, and automated order
+                          tracking that keep your highest-value customers engaged daily.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div
+                data-w-tab="Tab 3"
+                class="am-personas-tabs-content-wrapper w-tab-pane"
+                id="w-tabs-1-data-w-pane-2"
+                role="tabpanel"
+                aria-labelledby="w-tabs-1-data-w-tab-2"
+                style=""
+              >
+                <div class="am-personas-tabs-content">
+                  <div class="am-horizontal-divider"></div>
+                  <div class="am-personas-tabs-content-parent">
+                    <div class="am-personas-tabs-title">
+                      <h3
+                        class="am-heading-36 am-text-wrap-balance"
+                        aria-label="Turn inbound inquiries into signed deals on autopilot"
+                      >
+                        Turn inbound inquiries into signed deals on <em>autopilot</em>
+                      </h3>
+                      <a
+                        href="/crm-development"
+                        class="am-nav-btn is-secondary w-button"
+                        aria-label="Explore CRM Solutions"
+                      >
+                        Explore CRM Solutions &rarr;
+                      </a>
+                    </div>
+                    <div class="am-personas-tabs-content-text max-width-370">
+                      <div class="div-block-40">
+                        <h4 class="am-heading-20" aria-label="Instant lead routing">
+                          Instant lead routing
+                        </h4>
+                        <p class="am-paragraph-16 am-opacity-60">
+                          Eliminate lost leads. Inbound inquiries trigger instant automated Messaging qualification
+                          sequences and sync directly with account executive calendars.
+                        </p>
+                      </div>
+                      <div class="am-horizontal-divider"></div>
+                      <div class="div-block-40">
+                        <h4 class="am-heading-20" aria-label="Predictive pipeline analytics">
+                          Predictive pipeline analytics
+                        </h4>
+                        <p class="am-paragraph-16 am-opacity-60">
+                          Real-time visibility over deal velocity, follow-up SLAs, and agent performance without forcing
+                          reps to waste hours on tedious manual form entries.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div
+                data-w-tab="Tab 4"
+                class="am-personas-tabs-content-wrapper w-tab-pane"
+                id="w-tabs-1-data-w-pane-3"
+                role="tabpanel"
+                aria-labelledby="w-tabs-1-data-w-tab-3"
+              >
+                <div class="am-personas-tabs-content">
+                  <div class="am-horizontal-divider"></div>
+                  <div class="am-personas-tabs-content-parent">
+                    <div class="am-personas-tabs-title">
+                      <h3
+                        class="am-heading-36 am-text-wrap-balance"
+                        aria-label="Unified enterprise operations: inventory, ledgers & payroll"
+                      >
+                        Unified enterprise operations: <em>inventory, ledgers &amp; payroll</em>
+                      </h3>
+                      <a
+                        href="/erp-development"
+                        class="am-nav-btn is-secondary w-button"
+                        aria-label="Explore ERP Solutions"
+                      >
+                        Explore ERP Solutions &rarr;
+                      </a>
+                    </div>
+                    <div class="am-personas-tabs-content-text max-width-370">
+                      <div class="div-block-40">
+                        <h4 class="am-heading-20" aria-label="Real-time ledger sync">
+                          Real-time ledger sync
+                        </h4>
+                        <p class="am-paragraph-16 am-opacity-60">
+                          Replace fragmented spreadsheets with an immutable PostgreSQL backbone that ties multi-location
+                          warehouse stock, purchase orders, and tax compliance together.
+                        </p>
+                      </div>
+                      <div class="am-horizontal-divider"></div>
+                      <div class="div-block-40">
+                        <h4 class="am-heading-20" aria-label="1-click automated payroll">
+                          1-click automated payroll
+                        </h4>
+                        <p class="am-paragraph-16 am-opacity-60">
+                          Facial recognition punch-in, automated PF/ESIC statutory tax calculations, and 1-click banking
+                          batch payouts with licensing and provider costs agreed per project.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div
+                data-w-tab="Tab 5"
+                class="am-personas-tabs-content-wrapper w-tab-pane"
+                id="w-tabs-1-data-w-pane-4"
+                role="tabpanel"
+                aria-labelledby="w-tabs-1-data-w-tab-4"
+                style=""
+              >
+                <div class="am-personas-tabs-content">
+                  <div class="am-horizontal-divider"></div>
+                  <div class="am-personas-tabs-content-parent">
+                    <div class="am-personas-tabs-title">
+                      <h3
+                        class="am-heading-36 am-max-width-270 am-text-wrap-balance"
+                        aria-label="24x7 intelligent voice agents & neural automation"
+                      >
+                        24x7 intelligent voice agents &amp; <em>neural automation</em>
+                      </h3>
+                      <a
+                        href="/ai-voice-assistant"
+                        class="am-nav-btn is-secondary w-button"
+                        aria-label="Explore AI Solutions"
+                      >
+                        Explore AI Solutions &rarr;
+                      </a>
+                    </div>
+                    <div class="am-personas-tabs-content-text max-width-370">
+                      <div class="div-block-40">
+                        <h4 class="am-heading-20" aria-label="Conversational AI voice">
+                          Conversational AI voice
+                        </h4>
+                        <p class="am-paragraph-16 am-opacity-60">
+                          Deploy autonomous voice agents that handle thousands of simultaneous inbound calls, qualify
+                          inquiries, book calendar appointments, and escalate complex cases.
+                        </p>
+                      </div>
+                      <div class="am-horizontal-divider"></div>
+                      <div class="div-block-40">
+                        <h4 class="am-heading-20" aria-label="Document task automation">
+                          Document task automation
+                        </h4>
+                        <p class="am-paragraph-16 am-opacity-60">
+                          Automate invoice OCR extraction, contract analysis, and repetitive internal back-office
+                          workflows with privacy-first sovereign LLM infrastructure.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

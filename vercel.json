@@ -5,6 +5,15 @@
   "trailingSlash": false,
   "headers": [
     {
+      "source": "/api/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        }
+      ]
+    },
+    {
       "source": "/(.*)",
       "headers": [
         {
@@ -16,20 +25,16 @@
           "value": "SAMEORIGIN"
         },
         {
-          "key": "X-XSS-Protection",
-          "value": "1; mode=block"
-        },
-        {
           "key": "Referrer-Policy",
           "value": "strict-origin-when-cross-origin"
         },
         {
           "key": "Strict-Transport-Security",
-          "value": "max-age=63072000; includeSubDomains; preload"
+          "value": "max-age=31536000; includeSubDomains"
         },
         {
           "key": "Cross-Origin-Opener-Policy",
-          "value": "same-origin"
+          "value": "same-origin-allow-popups"
         },
         {
           "key": "Permissions-Policy",
@@ -37,7 +42,7 @@
         },
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.google.com https://www.gstatic.com; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; img-src 'self' data: https: blob:; media-src 'self' https: blob:; font-src 'self' data: https://cdnjs.cloudflare.com; connect-src 'self' https://*.supabase.co https://www.google.com; frame-src 'self' https://www.google.com; frame-ancestors 'self';"
+          "value": "default-src 'self'; script-src 'self' 'sha256-ZnYJX5ypMaaAhxxWhSEjbMkhO2A9yPmbzEQH3LFaITA=' 'sha256-VsBGmPQwnis/hektYtrSK1e10DBtGLqhHsa1w9f0t1c=' https://challenges.cloudflare.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' data: https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data: blob: https:; media-src 'self' data: blob:; connect-src 'self' https://challenges.cloudflare.com https://wa.me https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; frame-src 'self' https://challenges.cloudflare.com; object-src 'none'; base-uri 'self'; frame-ancestors 'self'; form-action 'self';"
         }
       ]
     },
@@ -46,7 +51,7 @@
       "headers": [
         {
           "key": "Cache-Control",
-          "value": "public, max-age=31536000, immutable"
+          "value": "public, max-age=0, must-revalidate"
         }
       ]
     },
@@ -64,7 +69,7 @@
       "headers": [
         {
           "key": "Cache-Control",
-          "value": "public, max-age=31536000, immutable"
+          "value": "public, max-age=0, must-revalidate"
         }
       ]
     },
@@ -73,7 +78,7 @@
       "headers": [
         {
           "key": "Cache-Control",
-          "value": "public, max-age=31536000, immutable"
+          "value": "public, max-age=0, must-revalidate"
         }
       ]
     },
@@ -82,7 +87,7 @@
       "headers": [
         {
           "key": "Cache-Control",
-          "value": "public, max-age=0, s-maxage=86400, stale-while-revalidate=604800"
+          "value": "public, max-age=0, s-maxage=3600, stale-while-revalidate=86400"
         }
       ]
     }
@@ -106,17 +111,17 @@
     },
     {
       "source": "/pricing",
-      "destination": "/services",
+      "destination": "/#enterprise-security",
       "permanent": true
     },
     {
       "source": "/pricing.html",
-      "destination": "/services",
+      "destination": "/#enterprise-security",
       "permanent": true
     },
     {
       "source": "/saas-development-cost",
-      "destination": "/services",
+      "destination": "/#enterprise-security",
       "permanent": true
     },
     {
@@ -131,12 +136,12 @@
     },
     {
       "source": "/portfolio",
-      "destination": "/services",
+      "destination": "/#enterprise-security",
       "permanent": true
     },
     {
       "source": "/portfolio.html",
-      "destination": "/services",
+      "destination": "/#enterprise-security",
       "permanent": true
     },
     {
@@ -196,7 +201,7 @@
     },
     {
       "source": "/services.html",
-      "destination": "/services",
+      "destination": "/#enterprise-security",
       "permanent": true
     },
     {
@@ -324,5 +329,11 @@
       "destination": "/privacy-policy",
       "permanent": true
     }
-  ]
+  ],
+  "functions": {
+    "api/**/*.js": {
+      "includeFiles": "tools/**",
+      "maxDuration": 30
+    }
+  }
 }

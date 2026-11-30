@@ -1,0 +1,831 @@
+---
+/**
+ * Lead Preview Sheet Modal Component (.nx-sheet-panel & .nx-dialog-backdrop)
+ * Purpose: Interactive slide-out lead generation and inquiry modal with Messaging & email routing.
+ * Consumers: src/layouts/Layout.astro.
+ * Backend/API: POST /api/leads, Messaging direct API.
+ */
+import { siteConfig } from "../lib/site";
+import assets from '../generated/assets.json';
+---
+
+<!-- Modal Overlay & Sheet Container -->
+<div
+  id="nx-sheet-modal"
+  data-lenis-prevent="true"
+  class="nx-modal-container fixed inset-0 z-[9999] hidden items-end sm:items-center justify-center p-0 sm:p-4 transition-all duration-300"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="enquiry-title"
+>
+  <!-- Authoritative .nx-dialog-backdrop Button Element -->
+  <button
+    type="button"
+    id="nx-backdrop-btn"
+    aria-label="Close"
+    class="nx-dialog-backdrop absolute inset-0 w-full h-full cursor-pointer bg-black/40 backdrop-blur-[3px] border-0 p-0 m-0 z-0"
+  ></button>
+
+  <!-- Authoritative .nx-sheet-panel Element -->
+  <div
+    tabindex="-1"
+    id="nx-sheet-panel-el"
+    data-lenis-prevent="true"
+    class="nx-sheet-panel outline-none relative z-10 w-full max-w-[608px] overflow-y-auto overscroll-contain bg-white px-5 pb-8 pt-6 sm:px-9 sm:pb-10 sm:pt-8"
+  >
+    <!-- Header -->
+    <div class="flex items-start justify-between gap-6">
+      <div>
+        <h2
+          id="enquiry-title"
+          class="nx-enquiry-heading text-[1.75rem] font-bold leading-[1.05] tracking-[-0.035em] text-[#0a0a0a] sm:text-[2rem]"
+        >
+          Get your free homepage preview
+        </h2>
+        <p class="mt-1.5 text-[0.9375rem] leading-snug text-[#666666]">
+          Takes 30 seconds. We design your homepage first — you decide after you've seen it.
+        </p>
+      </div>
+      <!-- Close Button -->
+      <button
+        type="button"
+        id="nx-sheet-close-btn"
+        aria-label="Close the form"
+        class="nx-close-btn flex shrink-0 items-center justify-center rounded-full border border-neutral-200 bg-white text-neutral-800 transition-all hover:bg-neutral-100 hover:rotate-90 cursor-pointer"
+      >
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+          <path d="M2 2l10 10M12 2L2 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Form Container -->
+    <div class="mt-6" id="nx-form-container">
+      <form id="nx-sheet-form" novalidate="" aria-labelledby="enquiry-title" class="grid gap-5">
+        <!-- Enquiry Type Fieldset -->
+        <fieldset class="border-0 p-0 m-0">
+          <legend class="text-xs font-mono uppercase tracking-wider text-neutral-500 font-medium">I’m enquiring</legend>
+          <div class="mt-3 grid grid-cols-2 gap-2.5 sm:gap-3" id="nx-enquiry-types">
+            <!-- For my business (selected by default) -->
+            <label
+              for="nx-type-client"
+              class="nx-type-card relative flex cursor-pointer flex-col rounded-2xl border p-4 transition-all sm:p-5 is-selected"
+              data-value="client"
+            >
+              <input id="nx-type-client" class="sr-only" type="radio" value="client" checked="" name="type" />
+              <span class="pr-4 text-[1rem] font-medium leading-tight tracking-[-0.015em] sm:text-[1.125rem]">
+                For my business
+              </span>
+              <span class="mt-1 text-[0.8125rem] leading-snug opacity-80">A website, online store or app</span>
+              <span
+                aria-hidden="true"
+                class="nx-dot absolute right-3.5 top-3.5 size-2.5 rounded-full bg-[#7D3024] ring-4 ring-[#7D3024]/25"
+              ></span>
+            </label>
+
+            <!-- For an agency -->
+            <label
+              for="nx-type-agency"
+              class="nx-type-card relative flex cursor-pointer flex-col rounded-2xl border p-4 transition-all sm:p-5"
+              data-value="agency"
+            >
+              <input id="nx-type-agency" class="sr-only" type="radio" value="agency" name="type" />
+              <span class="pr-4 text-[1rem] font-medium leading-tight tracking-[-0.015em] sm:text-[1.125rem]">
+                For an agency
+              </span>
+              <span class="mt-1 text-[0.8125rem] leading-snug text-neutral-500">White label, under your brand</span>
+              <span
+                aria-hidden="true"
+                class="nx-dot absolute right-3.5 top-3.5 size-2.5 rounded-full border border-neutral-300"
+              ></span>
+            </label>
+          </div>
+        </fieldset>
+
+        <!-- Name & Email Inputs -->
+        <div class="grid gap-4 sm:grid-cols-2">
+          <div>
+            <label for="nx-input-name" class="block text-[0.875rem] font-medium text-[#0a0a0a]">
+              Name
+            </label>
+            <input
+              id="nx-input-name"
+              name="name"
+              autocomplete="name"
+              required=""
+              placeholder="Your name"
+              class="nx-field mt-1.5"
+            />
+            <p id="nx-error-name" class="hidden text-xs text-red-600 mt-1 font-medium">
+              Please enter your name.
+            </p>
+          </div>
+          <div>
+            <label for="nx-input-email" class="block text-[0.875rem] font-medium text-[#0a0a0a]">
+              Email
+            </label>
+            <input
+              id="nx-input-email"
+              name="email"
+              type="email"
+              autocomplete="email"
+              inputmode="email"
+              required=""
+              placeholder="name@company.com"
+              class="nx-field mt-1.5"
+            />
+            <p id="nx-error-email" class="hidden text-xs text-red-600 mt-1 font-medium">
+              Please enter a valid email address.
+            </p>
+          </div>
+        </div>
+
+        <!-- What do you need? Pills -->
+        <fieldset class="border-0 p-0 m-0">
+          <legend class="block text-[0.875rem] font-medium text-[#0a0a0a]">
+            What do you need?
+            <span class="font-normal text-neutral-400 text-xs">(optional)</span>
+          </legend>
+          <div role="radiogroup" aria-label="What do you need?" class="mt-2 flex flex-wrap gap-2" id="nx-need-pills">
+            <button type="button" role="radio" aria-checked="false" class="nx-need-pill" data-need="Website">
+              Website
+            </button>
+            <button type="button" role="radio" aria-checked="false" class="nx-need-pill" data-need="Online store">
+              Online store
+            </button>
+            <button type="button" role="radio" aria-checked="false" class="nx-need-pill" data-need="Web app">
+              Web app
+            </button>
+            <button type="button" role="radio" aria-checked="false" class="nx-need-pill" data-need="Redesign">
+              Redesign
+            </button>
+            <button type="button" role="radio" aria-checked="false" class="nx-need-pill" data-need="Other">
+              Other
+            </button>
+          </div>
+        </fieldset>
+
+        <!-- Message Field -->
+        <div>
+          <label for="nx-input-message" class="block text-[0.875rem] font-medium text-[#0a0a0a]">
+            Tell us briefly what you need
+            <span class="font-normal text-neutral-400 text-xs">(optional)</span>
+          </label>
+          <textarea
+            id="nx-input-message"
+            name="message"
+            rows="3"
+            placeholder="A line about your business, if you like — or just send and we'll ask."
+            class="nx-field mt-1.5 resize-y"
+          ></textarea>
+        </div>
+
+        <!-- Messaging Phone Field with India Flag -->
+        <div>
+          <label for="nx-input-phone" class="block text-[0.875rem] font-medium text-[#0a0a0a]">
+            Messaging
+            <span class="font-normal text-neutral-400 text-xs">(optional)</span>
+          </label>
+          <div class="relative mt-1.5">
+            <input type="hidden" id="nx-phone-combined" value="" name="phone" />
+            <div class="nx-phone-container flex items-stretch">
+              <!-- Country Code Selector (India Selected by default) -->
+              <div class="nx-country-btn flex shrink-0 items-center gap-1.5 pl-3.5 pr-1.5">
+                <span class="nx-flag-box block overflow-hidden rounded-full ring-1 ring-black/10">
+                  <svg
+                    viewBox="0 0 30 30"
+                    width="20"
+                    height="20"
+                    style="display: block; width: 20px; height: 20px;"
+                    aria-hidden="true"
+                  >
+                    <rect width="30" height="10" fill="#FF9933"></rect>
+                    <rect y="10" width="30" height="10" fill="#fff"></rect>
+                    <rect y="20" width="30" height="10" fill="#138808"></rect>
+                    <g stroke="#000080" fill="none">
+                      <circle cx="15" cy="15" r="4.2" stroke-width="0.7"></circle>
+                      <line x1="15" y1="15" x2="19.00" y2="15.00" stroke-width="0.3"></line>
+                      <line x1="15" y1="15" x2="18.86" y2="16.04" stroke-width="0.3"></line>
+                      <line x1="15" y1="15" x2="18.46" y2="17.00" stroke-width="0.3"></line>
+                      <line x1="15" y1="15" x2="17.83" y2="17.83" stroke-width="0.3"></line>
+                      <line x1="15" y1="15" x2="17.00" y2="18.46" stroke-width="0.3"></line>
+                      <line x1="15" y1="15" x2="16.04" y2="18.86" stroke-width="0.3"></line>
+                      <line x1="15" y1="15" x2="15.00" y2="19.00" stroke-width="0.3"></line>
+                      <line x1="15" y1="15" x2="13.96" y2="18.86" stroke-width="0.3"></line>
+                      <line x1="15" y1="15" x2="13.00" y2="18.46" stroke-width="0.3"></line>
+                      <line x1="15" y1="15" x2="12.17" y2="17.83" stroke-width="0.3"></line>
+                      <line x1="15" y1="15" x2="11.54" y2="17.00" stroke-width="0.3"></line>
+                      <line x1="15" y1="15" x2="11.14" y2="16.04" stroke-width="0.3"></line>
+                      <line x1="15" y1="15" x2="11.00" y2="15.00" stroke-width="0.3"></line>
+                      <line x1="15" y1="15" x2="11.14" y2="13.96" stroke-width="0.3"></line>
+                      <line x1="15" y1="15" x2="11.54" y2="13.00" stroke-width="0.3"></line>
+                      <line x1="15" y1="15" x2="12.17" y2="12.17" stroke-width="0.3"></line>
+                      <line x1="15" y1="15" x2="13.00" y2="11.54" stroke-width="0.3"></line>
+                      <line x1="15" y1="15" x2="13.96" y2="11.14" stroke-width="0.3"></line>
+                      <line x1="15" y1="15" x2="15.00" y2="11.00" stroke-width="0.3"></line>
+                      <line x1="15" y1="15" x2="16.04" y2="11.14" stroke-width="0.3"></line>
+                      <line x1="15" y1="15" x2="17.00" y2="11.54" stroke-width="0.3"></line>
+                      <line x1="15" y1="15" x2="17.83" y2="12.17" stroke-width="0.3"></line>
+                      <line x1="15" y1="15" x2="18.46" y2="13.00" stroke-width="0.3"></line>
+                      <line x1="15" y1="15" x2="18.86" y2="13.96" stroke-width="0.3"></line>
+                    </g>
+                    <circle cx="15" cy="15" r="0.9" fill="#000080"></circle>
+                  </svg>
+                </span>
+                <svg width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true" class="text-neutral-500">
+                  <path
+                    d="M2 3.5l3 3 3-3"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  ></path>
+                </svg>
+              </div>
+
+              <!-- Country code value -->
+              <input
+                id="nx-country-code"
+                inputmode="tel"
+                autocomplete="tel-country-code"
+                aria-label="Country code"
+                placeholder="+00"
+                class="nx-phone-code font-medium"
+                value="+91"
+              />
+              <span aria-hidden="true" class="my-3 w-px shrink-0 bg-neutral-300"></span>
+              <!-- Phone Number Input -->
+              <input
+                id="nx-input-phone"
+                autocomplete="tel-national"
+                placeholder="Your number"
+                class="nx-phone-number"
+                type="tel"
+                value=""
+              />
+            </div>
+          </div>
+        </div>
+
+        <!-- Anti-Spam Honeypot -->
+        <div aria-hidden="true" class="absolute left-[-9999px] top-auto h-px w-px overflow-hidden">
+          <label for="nx-url2">Leave this empty</label>
+          <input id="nx-url2" tabindex="-1" autocomplete="off" name="url2" />
+        </div>
+
+        <!-- Dual Action Buttons: Send on Messaging & Send by email -->
+        <div class="nx-buttons-grid grid gap-3 pt-3 sm:grid-cols-2">
+          <!-- Messaging Pill Button -->
+          <a
+            href="https://wa.me/916351788935?text=Hi+Salowtech%2C+I+would+like+to+get+a+free+homepage+preview"
+            id="nx-whatsapp-btn"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Send preview inquiry on Messaging"
+            class="nx-pill nx-pill-whatsapp group relative"
+          >
+            <span class="flex items-center gap-2.5 font-medium text-[#0a0a0a]">
+              <!-- Messaging SVG -->
+              <svg
+                viewBox="0 0 24 24"
+                width="20"
+                height="20"
+                style="width: 20px; height: 20px; min-width: 20px;"
+                aria-hidden="true"
+                focusable="false"
+                class="shrink-0 fill-current"
+              >
+                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413"></path>
+              </svg>
+              <span>Open messaging app</span>
+            </span>
+            <span class="nx-pill-end nx-pill-end-black">
+              <span class="nx-arrow-swap" aria-hidden="true">
+                <svg viewBox="0 0 12 12" fill="none">
+                  <path
+                    d="M2.5 9.5 9.5 2.5M9.5 2.5H4M9.5 2.5V8"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  ></path>
+                </svg>
+                <svg viewBox="0 0 12 12" fill="none">
+                  <path
+                    d="M2.5 9.5 9.5 2.5M9.5 2.5H4M9.5 2.5V8"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  ></path>
+                </svg>
+              </span>
+            </span>
+          </a>
+
+          <!-- Send by Email Button (Black with Maroon Mail Icon & Maroon Arrow Circle) -->
+          <button type="submit" id="nx-email-btn" class="nx-pill nx-pill-email group">
+            <span class="flex items-center gap-2.5 font-medium text-white" id="nx-email-btn-text">
+              <!-- Maroon outline Mail SVG matching reference -->
+              <svg
+                viewBox="0 0 24 24"
+                width="18"
+                height="18"
+                style="width: 18px; height: 18px; min-width: 18px;"
+                stroke="#7D3024"
+                stroke-width="1.8"
+                fill="none"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+                class="shrink-0 text-[#7D3024]"
+              >
+                <path d="m2 7 8.165 5.715c.661.463.992.695 1.351.784a2 2 0 0 0 .968 0c.36-.09.69-.32 1.351-.784L22 7M6.8 20h10.4c1.68 0 2.52 0 3.162-.327a3 3 0 0 0 1.311-1.311C22 17.72 22 16.88 22 15.2V8.8c0-1.68 0-2.52-.327-3.162a3 3 0 0 0-1.311-1.311C19.72 4 18.88 4 17.2 4H6.8c-1.68 0-2.52 0-3.162.327a3 3 0 0 0-1.311 1.311C2 6.28 2 7.12 2 8.8v6.4c0 1.68 0 2.52.327 3.162a3 3 0 0 0 1.311 1.311C4.28 20 5.12 20 6.8 20Z"></path>
+              </svg>
+              <span>Send by email</span>
+            </span>
+            <span class="nx-pill-end nx-pill-end-maroon">
+              <span class="nx-arrow-swap" aria-hidden="true">
+                <svg viewBox="0 0 12 12" fill="none">
+                  <path
+                    d="M2.5 9.5 9.5 2.5M9.5 2.5H4M9.5 2.5V8"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  ></path>
+                </svg>
+                <svg viewBox="0 0 12 12" fill="none">
+                  <path
+                    d="M2.5 9.5 9.5 2.5M9.5 2.5H4M9.5 2.5V8"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  ></path>
+                </svg>
+              </span>
+            </span>
+          </button>
+        </div>
+
+        <!-- Privacy & SLA Note -->
+        <p class="-mt-1 text-[0.8125rem] leading-snug text-[#666666]">
+          Your messaging app opens with your answers written out — you just press send. Your homepage design is free. We reply
+          within one working day and use your details only to reply —
+          <a
+            href="/privacy-policy"
+            target="_blank"
+            class="underline decoration-neutral-400 underline-offset-2 hover:text-black font-medium"
+          >
+            privacy policy
+          </a>
+          .
+        </p>
+      </form>
+    </div>
+
+    <!-- Success Feedback View (Shown on Submission) -->
+    <div id="nx-success-view" class="hidden text-center py-10 px-4">
+      <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-[#EBF5EE] border border-[#0F6848]/25 flex items-center justify-center text-[#0F6848] shadow-sm">
+        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M5 13l4 4L19 7"></path>
+        </svg>
+      </div>
+      <h3 class="text-2xl font-bold text-[#0a0a0a] tracking-tight mb-2">We've received your request!</h3>
+      <p class="text-[0.9375rem] text-[#666666] max-w-md mx-auto leading-relaxed mb-6">
+        Thank you, <span id="nx-success-name" class="font-semibold text-[#0a0a0a]"></span>! Our engineering team will
+        review your business requirements and design your bespoke homepage preview within 1 working day.
+      </p>
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+        <a
+          id="nx-success-whatsapp-link"
+          href={siteConfig.contact.whatsapp.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#25D366] text-[#0a0a0a] font-medium text-sm hover:bg-[#1FC15C] transition-colors shadow-sm"
+        >
+          <svg viewBox="0 0 24 24" class="w-4 h-4 fill-current">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413"></path>
+          </svg>
+          Message the team
+        </a>
+        <button
+          type="button"
+          id="nx-success-close-btn"
+          class="inline-flex items-center px-6 py-3 rounded-full border border-neutral-300 bg-neutral-100 text-[#0a0a0a] font-medium text-sm hover:bg-neutral-200 transition-colors cursor-pointer"
+        >
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  /* ==========================================================================
+     Authoritative .nx-sheet-panel & .nx-dialog-backdrop CSS
+     ========================================================================== */
+
+  /* Authoritative Backdrop Spec */
+  .nx-dialog-backdrop {
+    display: block;
+    position: absolute;
+    top: 0px;
+    right: 0px;
+    bottom: 0px;
+    left: 0px;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(10, 10, 10, 0.4);
+    cursor: pointer;
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(3px);
+    border: none;
+    outline: none;
+  }
+
+  /* Authoritative Panel Spec */
+  .nx-sheet-panel {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    max-width: 608px;
+    max-height: 90dvh;
+    font-family:
+      "Hanken Grotesk",
+      "Instrument Sans",
+      system-ui,
+      -apple-system,
+      sans-serif;
+    font-size: 16px;
+    line-height: 24px;
+    letter-spacing: -0.192px;
+    color: var(--dm-ink);
+    background-color: var(--dm-surface) !important;
+    border-radius: 40px !important; /* CRITICAL: 40px curved corners on desktop */
+    box-shadow: 0 30px 80px -24px rgba(0, 0, 0, 0.45);
+    overflow-y: auto !important;
+    overscroll-behavior: contain !important;
+    -webkit-overflow-scrolling: touch !important;
+    touch-action: pan-y !important;
+    cursor: default;
+    box-sizing: border-box;
+
+    /* Inset slim scrollbar */
+    scrollbar-width: thin;
+    scrollbar-color: rgba(0, 0, 0, 0.22) transparent;
+  }
+
+  .nx-sheet-panel::-webkit-scrollbar {
+    width: 6px;
+  }
+  .nx-sheet-panel::-webkit-scrollbar-track {
+    background: transparent;
+    margin: 32px 0;
+  }
+  .nx-sheet-panel::-webkit-scrollbar-thumb {
+    background-color: rgba(0, 0, 0, 0.22);
+    border-radius: 9999px;
+  }
+  .nx-sheet-panel::-webkit-scrollbar-thumb:hover {
+    background-color: rgba(0, 0, 0, 0.45);
+  }
+
+  /* Close Button (Matching Screenshot 1 & 3) */
+  .nx-close-btn {
+    width: 42px;
+    height: 42px;
+  }
+
+  /* Form Fields Styling (Warm Cream #F5F3EF from Reference) */
+  .nx-field {
+    width: 100%;
+    background-color: #f5f3ef;
+    border: 1px solid rgba(0, 0, 0, 0.04);
+    border-radius: 16px;
+    padding: 14px 18px;
+    font-size: 15px;
+    color: var(--dm-ink);
+    outline: none;
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    box-sizing: border-box;
+  }
+  .nx-field::placeholder {
+    color: #999999;
+  }
+  .nx-field:focus {
+    background-color: var(--dm-surface);
+    border-color: #0a0a0a;
+    box-shadow: 0 0 0 3px rgba(10, 10, 10, 0.08);
+  }
+
+  /* Phone Container */
+  .nx-phone-container {
+    background-color: #f5f3ef;
+    border: 1px solid rgba(0, 0, 0, 0.04);
+    border-radius: 16px;
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .nx-phone-container:focus-within {
+    background-color: var(--dm-surface);
+    border-color: #0a0a0a;
+    box-shadow: 0 0 0 3px rgba(10, 10, 10, 0.08);
+  }
+  .nx-flag-box {
+    width: 20px;
+    height: 20px;
+  }
+  .nx-phone-code {
+    background: transparent;
+    border: none;
+    outline: none;
+    width: 48px;
+    padding: 14px 4px;
+    font-size: 15px;
+    color: var(--dm-ink);
+  }
+  .nx-phone-number {
+    background: transparent;
+    border: none;
+    outline: none;
+    width: 100%;
+    padding: 14px 12px;
+    font-size: 15px;
+    color: var(--dm-ink);
+  }
+  .nx-phone-number::placeholder {
+    color: #999999;
+  }
+
+  /* Enquiry Cards */
+  .nx-type-card {
+    border: 1px solid rgba(0, 0, 0, 0.12);
+    background-color: var(--dm-surface);
+    color: var(--dm-ink);
+  }
+  .nx-type-card:hover:not(.is-selected) {
+    border-color: rgba(0, 0, 0, 0.35);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+  }
+  .nx-type-card.is-selected {
+    border-color: #7d3024;
+    background-color: #7d3024;
+    color: #ffffff;
+    box-shadow: 0 8px 24px -8px rgba(0, 0, 0, 0.4);
+  }
+
+  /* Need Pills */
+  .nx-need-pill {
+    display: inline-flex;
+    align-items: center;
+    border-radius: 9999px;
+    border: 1px solid rgba(0, 0, 0, 0.12);
+    background-color: var(--dm-surface);
+    color: var(--dm-ink);
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1;
+    padding: 10px 18px;
+    cursor: pointer;
+    transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .nx-need-pill:hover:not(.is-active) {
+    border-color: #0a0a0a;
+    background-color: #fafafa;
+    transform: translateY(-1px);
+  }
+  .nx-need-pill.is-active {
+    background-color: #7d3024;
+    color: #ffffff;
+    border-color: #7d3024;
+    box-shadow: 0 4px 12px -2px rgba(125, 48, 36, 0.35);
+  }
+
+  /* Action Buttons (Exact Match to WebSoln Reference) */
+  .nx-pill {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 52px;
+    border-radius: 9999px;
+    padding: 6px 6px 6px 20px;
+    font-weight: 600;
+    font-size: 15px;
+    text-decoration: none;
+    box-sizing: border-box;
+    transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+    cursor: pointer;
+    border: none;
+  }
+
+  /* Messaging Button: Vibrant Green with Black Circle Arrow */
+  .nx-pill-whatsapp {
+    background-color: #25d366;
+    color: var(--dm-ink);
+  }
+  .nx-pill-whatsapp:hover {
+    background-color: #1fc15c;
+    box-shadow: 0 6px 20px -4px rgba(37, 211, 102, 0.45);
+    transform: translateY(-1px);
+  }
+
+  /* Email action */
+  .nx-pill-email {
+    background-color: #7d3024;
+    color: #ffffff;
+  }
+  .nx-pill-email:hover {
+    background-color: #65251c;
+    box-shadow: 0 6px 20px -4px rgba(0, 0, 0, 0.45);
+    transform: translateY(-1px);
+  }
+
+  .nx-pill-end {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 9999px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .nx-pill-end-black {
+    background-color: #0a0a0a;
+    color: #ffffff;
+  }
+
+  .nx-pill-end-maroon {
+    background-color: #7d3024;
+    color: #ffffff;
+  }
+
+  /* Double Arrow Swap Animation */
+  .nx-arrow-swap {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 14px;
+    height: 14px;
+    position: relative;
+  }
+  .nx-arrow-swap svg {
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    transition:
+      transform 0.24s cubic-bezier(0.16, 1, 0.3, 1),
+      opacity 0.24s ease;
+  }
+  .nx-arrow-swap svg:first-child {
+    transform: translate3d(0, 0, 0);
+    opacity: 1;
+  }
+  .nx-arrow-swap svg:last-child {
+    transform: translate3d(-100%, 100%, 0);
+    opacity: 0;
+  }
+  .nx-pill:hover .nx-arrow-swap svg:first-child {
+    transform: translate3d(100%, -100%, 0);
+    opacity: 0;
+  }
+  .nx-pill:hover .nx-arrow-swap svg:last-child {
+    transform: translate3d(0, 0, 0);
+    opacity: 1;
+  }
+
+  /* ==========================================================================
+     Modal Animations (Authoritative Spec)
+     ========================================================================== */
+  #nx-sheet-modal {
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  #nx-sheet-modal.is-open {
+    display: flex !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+  }
+
+  #nx-sheet-modal.is-open .nx-dialog-backdrop {
+    animation: 0.26s ease-out both nx-backdrop-in;
+  }
+
+  #nx-sheet-modal.is-open .nx-sheet-panel {
+    animation: 0.34s cubic-bezier(0.22, 1, 0.36, 1) both nx-sheet-in;
+  }
+
+  #nx-sheet-modal.is-closing {
+    opacity: 0 !important;
+    pointer-events: none !important;
+    transition: opacity 0.22s cubic-bezier(0.4, 0, 1, 1) !important;
+  }
+
+  #nx-sheet-modal.is-closing .nx-dialog-backdrop {
+    animation: 0.22s ease-in both nx-backdrop-out !important;
+  }
+
+  #nx-sheet-modal.is-closing .nx-sheet-panel {
+    animation: 0.22s cubic-bezier(0.4, 0, 1, 1) both nx-sheet-out !important;
+  }
+
+  @keyframes nx-backdrop-in {
+    0% {
+      opacity: 0;
+    }
+    100% {
+      opacity: 1;
+    }
+  }
+
+  @keyframes nx-backdrop-out {
+    0% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+    }
+  }
+
+  /* Desktop Spring In / Out */
+  @keyframes nx-sheet-in {
+    0% {
+      opacity: 0;
+      transform: translateY(28px) scale(0.97);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  @keyframes nx-sheet-out {
+    0% {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+    100% {
+      opacity: 0;
+      transform: translateY(20px) scale(0.97);
+    }
+  }
+
+  /* ==========================================================================
+     MOBILE VIEW (Exact Match to Image 2 & 3: Bottom Sheet with Top Curved Edges)
+     ========================================================================== */
+  @media (max-width: 639px) {
+    .nx-modal-container {
+      padding: 0 !important;
+      align-items: flex-end !important;
+    }
+
+    .nx-sheet-panel {
+      border-radius: 36px 36px 0 0 !important; /* Top curved corners, flat bottom */
+      max-height: 88dvh !important;
+      max-width: 100% !important;
+      width: 100% !important;
+      padding: 24px 20px 32px !important;
+      margin: 0 !important;
+      overflow-y: auto !important;
+      -webkit-overflow-scrolling: touch !important;
+      touch-action: pan-y !important;
+      overscroll-behavior: contain !important;
+    }
+
+    .nx-buttons-grid {
+      grid-template-columns: 1fr !important;
+      display: flex !important;
+      flex-direction: column !important;
+      gap: 12px !important;
+    }
+
+    /* Mobile Sheet Slide In / Out */
+    @keyframes nx-sheet-in {
+      0% {
+        opacity: 0;
+        transform: translateY(100%);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes nx-sheet-out {
+      0% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      100% {
+        opacity: 0;
+        transform: translateY(100%);
+      }
+    }
+  }
+</style>
+
+<script is:inline src={assets["nx-sheet-modal"]} defer></script>

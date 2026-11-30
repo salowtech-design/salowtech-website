@@ -1,0 +1,450 @@
+{
+ "old": {
+  "/": [
+   {
+    "name": "grokMessageEntrance",
+    "state": "finished",
+    "duration": "340",
+    "delay": "0",
+    "iterations": "1",
+    "target": "DIV.chatbot-msg-row"
+   },
+   {
+    "name": "heroMascotJump",
+    "state": "running",
+    "duration": "2600",
+    "delay": "0",
+    "iterations": "Infinity",
+    "target": "IMG.hero-mascot-badge"
+   },
+   {
+    "name": "heroRise",
+    "state": "finished",
+    "duration": "900",
+    "delay": "150",
+    "iterations": "1",
+    "target": "H1.hero__title.hero-cycler-container"
+   },
+   {
+    "name": "luxuryTextSheen",
+    "state": "paused",
+    "duration": "5000",
+    "delay": "0",
+    "iterations": "Infinity",
+    "target": "SPAN.font-serif.italic"
+   },
+   {
+    "name": "luxuryTextSheen",
+    "state": "paused",
+    "duration": "5000",
+    "delay": "0",
+    "iterations": "Infinity",
+    "target": "SPAN.font-serif.italic"
+   },
+   {
+    "name": "luxuryTextSheen",
+    "state": "paused",
+    "duration": "5000",
+    "delay": "0",
+    "iterations": "Infinity",
+    "target": "SPAN.font-serif.italic"
+   },
+   {
+    "name": "luxuryTextSheen",
+    "state": "running",
+    "duration": "5000",
+    "delay": "0",
+    "iterations": "Infinity",
+    "target": "EM."
+   },
+   {
+    "name": "luxuryTextSheen",
+    "state": "running",
+    "duration": "5000",
+    "delay": "0",
+    "iterations": "Infinity",
+    "target": "EM."
+   },
+   {
+    "name": "mascot3dHop",
+    "state": "running",
+    "duration": "2600",
+    "delay": "0",
+    "iterations": "Infinity",
+    "target": "BUTTON.mascot-jumping-body"
+   },
+   {
+    "name": "mascotShadowSquash",
+    "state": "running",
+    "duration": "2600",
+    "delay": "0",
+    "iterations": "Infinity",
+    "target": "DIV.mascot-ground-shadow"
+   },
+   {
+    "name": "pageEntrance",
+    "state": "finished",
+    "duration": "500",
+    "delay": "0",
+    "iterations": "1",
+    "target": "MAIN.relative.w-full"
+   },
+   {
+    "name": "playRipple",
+    "state": "paused",
+    "duration": "2000",
+    "delay": "0",
+    "iterations": "Infinity",
+    "target": "DIV.absolute.-inset-3"
+   },
+   {
+    "name": "playRipple",
+    "state": "paused",
+    "duration": "2000",
+    "delay": "0",
+    "iterations": "Infinity",
+    "target": "DIV.w-16.h-16"
+   }
+  ],
+  "/web-development/": [
+   {
+    "name": "grokMessageEntrance",
+    "state": "finished",
+    "duration": "340",
+    "delay": "0",
+    "iterations": "1",
+    "target": "DIV.chatbot-msg-row"
+   },
+   {
+    "name": "haloPulseGlow",
+    "state": "paused",
+    "duration": "11000",
+    "delay": "2000",
+    "iterations": "Infinity",
+    "target": "DIV.transmission-halo.transmission-halo-3"
+   },
+   {
+    "name": "haloPulseGlow",
+    "state": "paused",
+    "duration": "7000",
+    "delay": "0",
+    "iterations": "Infinity",
+    "target": "DIV.transmission-halo.transmission-halo-1"
+   },
+   {
+    "name": "haloPulseGlow",
+    "state": "paused",
+    "duration": "9000",
+    "delay": "1000",
+    "iterations": "Infinity",
+    "target": "DIV.transmission-halo.transmission-halo-2"
+   },
+   {
+    "name": "heroSlideLeft",
+    "state": "finished",
+    "duration": "850",
+    "delay": "120",
+    "iterations": "1",
+    "target": "DIV.lg:col-span-5.relative"
+   },
+   {
+    "name": "heroSlideRight",
+    "state": "finished",
+    "duration": "800",
+    "delay": "0",
+    "iterations": "1",
+    "target": "DIV.lg:col-span-7.flex"
+   },
+   {
+    "name": "hubGentleBreath",
+    "state": "paused",
+    "duration": "5000",
+    "delay": "0",
+    "iterations": "Infinity",
+    "target": "DIV.orbit-center-hub.orbit-mascot-hub"
+   },
+   {
+    "name": "mascot3dHop",
+    "state": "running",
+    "duration": "2600",
+    "delay": "0",
+    "iterations": "Infinity",
+    "target": "BUTTON.mascot-jumping-body"
+   },
+   {
+    "name": "mascotLevitate",
+    "state": "paused",
+    "duration": "5000",
+    "delay": "0",
+    "iterations": "Infinity",
+    "target": "IMG.w-full.h-auto"
+   },
+   {
+    "name": "mascotShadowSquash",
+    "state": "running",
+    "duration": "2600",
+    "delay": "0",
+    "iterations": "Infinity",
+    "target": "DIV.mascot-ground-shadow"
+   }
+  ],
+  "/contact-us/": [
+   {
+    "name": "grokMessageEntrance",
+    "state": "finished",
+    "duration": "340",
+    "delay": "0",
+    "iterations": "1",
+    "target": "DIV.chatbot-msg-row"
+   },
+   {
+    "name": "luxuryTextSheen",
+    "state": "running",
+    "duration": "5000",
+    "delay": "0",
+    "iterations": "Infinity",
+    "target": "SPAN.font-serif.italic"
+   },
+   {
+    "name": "mascot3dHop",
+    "state": "running",
+    "duration": "2600",
+    "delay": "0",
+    "iterations": "Infinity",
+    "target": "BUTTON.mascot-jumping-body"
+   },
+   {
+    "name": "mascotShadowSquash",
+    "state": "running",
+    "duration": "2600",
+    "delay": "0",
+    "iterations": "Infinity",
+    "target": "DIV.mascot-ground-shadow"
+   }
+  ]
+ },
+ "new": {
+  "/": [
+   {
+    "name": "grokMessageEntrance",
+    "state": "finished",
+    "duration": "340",
+    "delay": "0",
+    "iterations": "1",
+    "target": "DIV.chatbot-msg-row"
+   },
+   {
+    "name": "heroMascotJump",
+    "state": "running",
+    "duration": "2600",
+    "delay": "0",
+    "iterations": "Infinity",
+    "target": "IMG.hero-mascot-badge"
+   },
+   {
+    "name": "heroRise",
+    "state": "finished",
+    "duration": "900",
+    "delay": "150",
+    "iterations": "1",
+    "target": "H1.hero__title.hero-cycler-container"
+   },
+   {
+    "name": "luxuryTextSheen",
+    "state": "paused",
+    "duration": "5000",
+    "delay": "0",
+    "iterations": "Infinity",
+    "target": "SPAN.font-serif.italic"
+   },
+   {
+    "name": "luxuryTextSheen",
+    "state": "paused",
+    "duration": "5000",
+    "delay": "0",
+    "iterations": "Infinity",
+    "target": "SPAN.font-serif.italic"
+   },
+   {
+    "name": "luxuryTextSheen",
+    "state": "paused",
+    "duration": "5000",
+    "delay": "0",
+    "iterations": "Infinity",
+    "target": "SPAN.font-serif.italic"
+   },
+   {
+    "name": "luxuryTextSheen",
+    "state": "running",
+    "duration": "5000",
+    "delay": "0",
+    "iterations": "Infinity",
+    "target": "EM."
+   },
+   {
+    "name": "luxuryTextSheen",
+    "state": "running",
+    "duration": "5000",
+    "delay": "0",
+    "iterations": "Infinity",
+    "target": "EM."
+   },
+   {
+    "name": "mascot3dHop",
+    "state": "running",
+    "duration": "2600",
+    "delay": "0",
+    "iterations": "Infinity",
+    "target": "BUTTON.mascot-jumping-body"
+   },
+   {
+    "name": "mascotShadowSquash",
+    "state": "running",
+    "duration": "2600",
+    "delay": "0",
+    "iterations": "Infinity",
+    "target": "DIV.mascot-ground-shadow"
+   },
+   {
+    "name": "pageEntrance",
+    "state": "finished",
+    "duration": "500",
+    "delay": "0",
+    "iterations": "1",
+    "target": "MAIN.relative.w-full"
+   },
+   {
+    "name": "playRipple",
+    "state": "paused",
+    "duration": "2000",
+    "delay": "0",
+    "iterations": "Infinity",
+    "target": "DIV.absolute.-inset-3"
+   },
+   {
+    "name": "playRipple",
+    "state": "paused",
+    "duration": "2000",
+    "delay": "0",
+    "iterations": "Infinity",
+    "target": "DIV.w-16.h-16"
+   }
+  ],
+  "/web-development/": [
+   {
+    "name": "grokMessageEntrance",
+    "state": "finished",
+    "duration": "340",
+    "delay": "0",
+    "iterations": "1",
+    "target": "DIV.chatbot-msg-row"
+   },
+   {
+    "name": "haloPulseGlow",
+    "state": "paused",
+    "duration": "11000",
+    "delay": "2000",
+    "iterations": "Infinity",
+    "target": "DIV.transmission-halo.transmission-halo-3"
+   },
+   {
+    "name": "haloPulseGlow",
+    "state": "paused",
+    "duration": "7000",
+    "delay": "0",
+    "iterations": "Infinity",
+    "target": "DIV.transmission-halo.transmission-halo-1"
+   },
+   {
+    "name": "haloPulseGlow",
+    "state": "paused",
+    "duration": "9000",
+    "delay": "1000",
+    "iterations": "Infinity",
+    "target": "DIV.transmission-halo.transmission-halo-2"
+   },
+   {
+    "name": "heroSlideLeft",
+    "state": "finished",
+    "duration": "850",
+    "delay": "120",
+    "iterations": "1",
+    "target": "DIV.lg:col-span-5.relative"
+   },
+   {
+    "name": "heroSlideRight",
+    "state": "finished",
+    "duration": "800",
+    "delay": "0",
+    "iterations": "1",
+    "target": "DIV.lg:col-span-7.flex"
+   },
+   {
+    "name": "hubGentleBreath",
+    "state": "paused",
+    "duration": "5000",
+    "delay": "0",
+    "iterations": "Infinity",
+    "target": "DIV.orbit-center-hub.orbit-mascot-hub"
+   },
+   {
+    "name": "mascot3dHop",
+    "state": "running",
+    "duration": "2600",
+    "delay": "0",
+    "iterations": "Infinity",
+    "target": "BUTTON.mascot-jumping-body"
+   },
+   {
+    "name": "mascotLevitate",
+    "state": "paused",
+    "duration": "5000",
+    "delay": "0",
+    "iterations": "Infinity",
+    "target": "IMG.w-full.h-auto"
+   },
+   {
+    "name": "mascotShadowSquash",
+    "state": "running",
+    "duration": "2600",
+    "delay": "0",
+    "iterations": "Infinity",
+    "target": "DIV.mascot-ground-shadow"
+   }
+  ],
+  "/contact-us/": [
+   {
+    "name": "grokMessageEntrance",
+    "state": "finished",
+    "duration": "340",
+    "delay": "0",
+    "iterations": "1",
+    "target": "DIV.chatbot-msg-row"
+   },
+   {
+    "name": "luxuryTextSheen",
+    "state": "running",
+    "duration": "5000",
+    "delay": "0",
+    "iterations": "Infinity",
+    "target": "SPAN.font-serif.italic"
+   },
+   {
+    "name": "mascot3dHop",
+    "state": "running",
+    "duration": "2600",
+    "delay": "0",
+    "iterations": "Infinity",
+    "target": "BUTTON.mascot-jumping-body"
+   },
+   {
+    "name": "mascotShadowSquash",
+    "state": "running",
+    "duration": "2600",
+    "delay": "0",
+    "iterations": "Infinity",
+    "target": "DIV.mascot-ground-shadow"
+   }
+  ]
+ }
+}

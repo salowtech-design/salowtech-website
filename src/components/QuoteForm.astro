@@ -1,8 +1,9 @@
 ---
 /**
- * QuoteForm Component: Universal lead capture form with reCAPTCHA v3 protection,
- * client validation, CRM logging, and live enterprise consultation details.
- * Props: eyebrow (string), titleHtml (string), description (string)
+ * Quote / Lead Estimation Form
+ * Purpose: Reusable lead submission form with client-side validation, honeypot, and Turnstile.
+ * Consumers: src/sections/contact/ContactSection.astro, src/sections/home/HomeLeadCapture.astro.
+ * Backend/API: POST /api/leads (submits project estimates to backend CRM).
  */
 import { Image } from "astro:assets";
 import salowtechLogo from "../assets/salowtech_logo.png";
@@ -17,7 +18,7 @@ interface Props {
 const {
   eyebrow = "Partner with India's Elite Digital Developers",
   titleHtml = 'Code. <span class="font-serif italic font-normal text-[#612319]">Rank. Convert.</span>',
-  description = "Transform your digital infrastructure with high-performance software, enterprise HRM & ERM solutions, and automated intelligent workflows tailored for the Indian enterprise landscape."
+  description = "High-performance software and enterprise workflows engineered for scale."
 } = Astro.props;
 ---
 
@@ -43,24 +44,35 @@ const {
         <div class="flex items-center justify-between mb-5">
           <div>
             <h3 class="text-xl sm:text-2xl font-bold text-neutral-900 tracking-tight">Request A Quote</h3>
-            <p class="text-xs sm:text-sm text-stone-500 mt-1">Web roadmap &amp; sprint estimate in 24 hours</p>
+            <p class="text-xs sm:text-sm text-stone-500 mt-1">Web scope and timeline discussion</p>
           </div>
-          <div class="w-10 h-10 rounded-full bg-[#FAF7F2] border border-[#7D3024]/20 p-1 flex items-center justify-center shadow-xs overflow-hidden shrink-0" title="Salowtech Mascot">
+          <div
+            class="w-10 h-10 rounded-full bg-[#FAF7F2] border border-[#7D3024]/20 p-1 flex items-center justify-center shadow-xs overflow-hidden shrink-0"
+            title="Salowtech Mascot"
+          >
             <Image
               src={salowtechMascot}
               alt="Salowtech Mascot"
               width={40}
               height={40}
               class="w-full h-full object-contain"
-              loading="eager"
+              loading="lazy"
             />
           </div>
         </div>
 
-        <form id="lead-intake-form" class="space-y-3.5" onsubmit="event.preventDefault(); handleQuoteFormSubmit(this);">
+        <form id="lead-intake-form" class="space-y-3.5" data-salow-lead-form>
           <!-- Honeypot anti-spam trap (invisible to humans and screen-readers) -->
           <div class="hidden" aria-hidden="true" style="display:none !important;">
-            <input type="text" name="_gotcha" id="home-gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" aria-label="Leave this field empty" />
+            <input
+              type="text"
+              name="_gotcha"
+              id="home-gotcha"
+              tabindex="-1"
+              autocomplete="off"
+              aria-hidden="true"
+              aria-label="Leave this field empty"
+            />
           </div>
           <div>
             <label class="sr-only" for="home-name">
@@ -130,11 +142,11 @@ const {
                   d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"
                 />
               </svg>
-              <span class="font-medium">100% Strict Mutual NDA Protected</span>
+              <span class="font-medium">Please avoid sharing secrets</span>
             </span>
-            <span class="font-bold text-neutral-900">Verified</span>
+            <span class="font-bold text-neutral-900">Privacy</span>
           </div>
-          <!-- Google reCAPTCHA v3 Protection Badge -->
+          <!-- a security verification service Protection Badge -->
           <div class="px-3.5 py-2.5 bg-white border border-stone-200 rounded-xl flex items-center justify-between text-xs text-stone-600 shadow-2xs">
             <span class="flex items-center gap-2 font-medium text-stone-700">
               <svg
@@ -150,11 +162,11 @@ const {
                   d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"
                 />
               </svg>
-              <span>Protected by Google reCAPTCHA v3</span>
+              <span>Protected by a security check</span>
             </span>
             <span class="text-[11px] text-stone-400">
               <a
-                href="https://policies.google.com/privacy"
+                href="https://www.cloudflare.com/privacypolicy/"
                 target="_blank"
                 rel="noopener noreferrer"
                 class="hover:underline hover:text-stone-600 transition-colors"
@@ -163,7 +175,7 @@ const {
               </a>
               <span class="mx-1">&bull;</span>
               <a
-                href="https://policies.google.com/terms"
+                href="https://www.cloudflare.com/website-terms/"
                 target="_blank"
                 rel="noopener noreferrer"
                 class="hover:underline hover:text-stone-600 transition-colors"

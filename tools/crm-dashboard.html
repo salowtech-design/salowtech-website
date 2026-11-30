@@ -302,7 +302,7 @@
 
         <div>
           <label class="block font-semibold text-stone-800 mb-1">Verify Token</label>
-          <input readonly id="settings-verify-token" type="text" value="salowtech_crm_token_2026" class="w-full px-3.5 py-2.5 bg-stone-100 border border-stone-300 rounded-xl font-sans text-xs text-stone-600">
+          <input readonly id="settings-verify-token" type="text" value="Configured on server" class="w-full px-3.5 py-2.5 bg-stone-100 border border-stone-300 rounded-xl font-sans text-xs text-stone-600">
         </div>
 
         <div class="p-3 bg-emerald-50 border border-emerald-200 rounded-xl text-emerald-800">
@@ -324,7 +324,8 @@
     let activeLeadId = null;
 
     function getAuthHeaders() {
-      const token = localStorage.getItem("salowtech_admin_token") || "salowtech_crm_token_2026";
+      let token = sessionStorage.getItem("salowtech_admin_token") || "";
+      if (!token) { token = window.prompt("Enter the CRM admin token configured on your server") || ""; if (token) sessionStorage.setItem("salowtech_admin_token", token); }
       return { "x-admin-token": token, "Authorization": "Bearer " + token };
     }
 
@@ -349,6 +350,7 @@
       document.getElementById('stat-rate').innerText = `${stats.conversionRate || '0%'} conversion`;
     }
 
+    const escapeHTML = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
     function renderTable() {
       const tbody = document.getElementById('leads-table-body');
       const emptyState = document.getElementById('empty-state');
@@ -372,7 +374,9 @@
       }
 
       emptyState.classList.add('hidden');
-      tbody.innerHTML = filtered.map(lead => {
+      tbody.innerHTML = filtered.map(record => {
+        const lead=Object.fromEntries(Object.entries(record).map(([key,value])=>[key,typeof value==='string'?escapeHTML(value):value]));
+        lead.id=/^[a-zA-Z0-9_-]+$/.test(record.id||'')?record.id:'';
         const dateObj = new Date(lead.createdAt);
         const formattedDate = dateObj.toLocaleDateString('en-IN', { day: '2-digit', month: 'short' });
         const formattedTime = dateObj.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
@@ -446,7 +450,7 @@
       try {
         await fetch(`/api/leads/${id}`, {
           method: 'PATCH',
-          headers: { 'Content-Type': 'application/json' },
+          headers: { 'Content-Type': 'application/json', ...getAuthHeaders() },
           body: JSON.stringify({ status: newStatus })
         });
         const lead = allLeads.find(l => l.id === id);
@@ -460,7 +464,7 @@
     async function deleteLead(id) {
       if (!confirm('Are you sure you want to remove this lead?')) return;
       try {
-        await fetch(`/api/leads/${id}`, { method: 'DELETE' });
+        await fetch(`/api/leads/${id}`, { method: 'DELETE', headers: getAuthHeaders() });
         allLeads = allLeads.filter(l => l.id !== id);
         fetchLeads();
       } catch (err) {
@@ -495,7 +499,7 @@
       }
       container.innerHTML = notes.map(n => `
         <div class="p-2.5 rounded-lg bg-stone-50 border border-stone-200">
-          <p class="text-stone-800 text-xs">${n.text}</p>
+          <p class="text-stone-800 text-xs">${escapeHTML(n.text)}</p>
           <p class="text-[10px] text-stone-400 mt-0.5">${new Date(n.date).toLocaleString('en-IN')}</p>
         </div>
       `).join('');

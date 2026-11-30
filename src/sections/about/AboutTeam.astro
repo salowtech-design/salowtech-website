@@ -1,0 +1,107 @@
+---
+/**
+ * About Leadership Team Section
+ * Purpose: Founder and leadership profiles with avatars, titles, and backgrounds.
+ * Consumers: src/pages/about-us.astro.
+ * Backend/API: None.
+ */
+import { Image } from "astro:assets";
+import founder1 from "../../assets/founder_1_blacktee.jpg";
+import founder2 from "../../assets/founder_2_blacktee.jpg";
+import founder3 from "../../assets/founder_3_blacktee.jpg";
+---
+
+<section id="swTeam">
+  <div class="sw-head">
+    <h2>
+      <span class="sw-rl">
+        <span>Meet the</span>
+      </span>
+      <span class="sw-rl">
+        <span>
+          <em>founders.</em>
+        </span>
+      </span>
+    </h2>
+    <div class="sw-cap">Surat, Gujarat — Independent team</div>
+  </div>
+  <div id="swFounders">
+    <div class="sw-fcard">
+      <div class="sw-fphw">
+        <span class="sw-fnum">01</span>
+        <div class="sw-fph">
+          <Image
+            src={founder1}
+            alt="Ayush Dubey"
+            width={480}
+            height={530}
+            style="object-position:center 18%"
+            loading="lazy"
+          />
+        </div>
+      </div>
+      <div class="sw-ftext">
+        <div class="sw-fghost">01</div>
+        <div class="sw-fname">Ayush Dubey</div>
+        <div class="sw-frole">Founder — Decision Maker</div>
+        <div class="sw-frule"></div>
+        <div class="sw-fbio">
+          He sets the direction and makes the final call on every big decision. When something big must be decided, it
+          lands on his desk.
+        </div>
+      </div>
+    </div>
+    <div class="sw-fcard">
+      <div class="sw-fphw">
+        <span class="sw-fnum">02</span>
+        <div class="sw-fph">
+          <Image
+            src={founder2}
+            alt="Saladi Siddharth"
+            width={480}
+            height={530}
+            style="object-position:center 15%"
+            loading="lazy"
+          />
+        </div>
+      </div>
+      <div class="sw-ftext">
+        <div class="sw-fghost">02</div>
+        <div class="sw-fname">Saladi Siddharth</div>
+        <div class="sw-frole">Co-Founder — Growth</div>
+        <div class="sw-frule"></div>
+        <div class="sw-fbio">
+          The core brain behind growth — he turns good work into new clients. He finds the people who need us and shows
+          them what we can do.
+        </div>
+      </div>
+    </div>
+    <div class="sw-fcard">
+      <div class="sw-fphw">
+        <span class="sw-fnum">03</span>
+        <div class="sw-fph">
+          <Image
+            src={founder3}
+            alt="Akif Hussain"
+            width={480}
+            height={530}
+            style="object-position:center 12%"
+            loading="lazy"
+          />
+        </div>
+      </div>
+      <div class="sw-ftext">
+        <div class="sw-fghost">03</div>
+        <div class="sw-fname">Akif Hussain</div>
+        <div class="sw-frole">Co-Founder — Support &amp; Management</div>
+        <div class="sw-frule"></div>
+        <div class="sw-fbio">
+          He keeps every project on track and every client looked after. If you work with us, he makes sure nothing
+          slips.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ STATS ═══════════════ -->

@@ -1,7 +1,9 @@
 ---
 /**
- * PreFooterCTA Component: Full-width conversion banner placed before footer across landing & subpages.
- * Props: headingHtml (string), buttonText (string), buttonLink (string), points (string[]), imageSrc (ImageMetadata)
+ * Pre-Footer Call-to-Action
+ * Purpose: Full-width pre-footer banner with conversion copy, mascot illustration, and quick contact link.
+ * Consumers: src/layouts/Layout.astro.
+ * Backend/API: None (Static UI).
  */
 import { Image } from "astro:assets";
 import ctaIllustration from "../assets/cta_illustration_cream.png";
@@ -15,8 +17,8 @@ interface Props {
 }
 
 const {
-  headingHtml = "Choose SalowTech.<br>Accelerate business growth.",
-  buttonText = "Start Your Journey &rarr;",
+  headingHtml = "Choose Salowtech.<br>Accelerate business growth.",
+  buttonText = "Let's Discuss Your Project &rarr;",
   buttonLink = "/contact-us",
   points = ["Custom AI solutions for your business", "Fast setup and delivery", "Dedicated support after launch"],
   imageSrc = ctaIllustration

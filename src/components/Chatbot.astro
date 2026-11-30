@@ -1,12 +1,13 @@
 ---
 /**
- * Chatbot Component: Salow AI enterprise conversational widget with 3D mascot,
- * audio chime, emoji picker, touch action hub, and client-side intent responses.
- * Props: None (self-contained global widget)
+ * Chatbot Interactive AI Widget
+ * Purpose: Floating interactive consultation bot with multi-step lead capture and emoji/file upload.
+ * Consumers: src/layouts/Layout.astro (mounted globally).
+ * Backend/API: POST /api/leads (persists chat inquiries to CRM / the database provider).
  */
 import { Image } from "astro:assets";
 import chatbotAvatar from "../assets/chatbot_avatar.png";
-import { siteConfig } from "../data/site";
+import { siteConfig } from "../lib/site";
 ---
 
 <div class="chatbot-widget-container" id="chatbot-widget">
@@ -26,13 +27,13 @@ import { siteConfig } from "../data/site";
           src={chatbotAvatar}
           width={68}
           height={68}
-          loading="eager"
-          fetchpriority="high"
+          loading="lazy"
+          fetchpriority="low"
           decoding="async"
           alt="Salowtech 3D Jumping Mascot"
           class="mascot-avatar-3d"
           format="webp"
-          quality={92}
+          quality={85}
         />
         <!-- Online Pulse Indicator -->
         <span class="mascot-online-dot" title="Engineering Assistant Online"></span>
@@ -57,14 +58,14 @@ import { siteConfig } from "../data/site";
           <div class="mascot-mini-avatar">
             <Image
               src={chatbotAvatar}
-              width={30}
-              height={30}
+              width={68}
+              height={68}
               alt="Salow Mascot"
-              class="object-contain"
+              class="object-contain w-[30px] h-[30px]"
               loading="lazy"
               decoding="async"
               format="webp"
-              quality={90}
+              quality={85}
             />
           </div>
           <div>
@@ -74,7 +75,13 @@ import { siteConfig } from "../data/site";
             </div>
           </div>
         </div>
-        <button type="button" id="mascot-touch-close" class="mascot-menu-close" aria-label="Close options menu">
+        <button
+          type="button"
+          id="mascot-touch-close"
+          class="mascot-menu-close"
+          aria-label="Close options menu"
+          tabindex="-1"
+        >
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M6 18L18 6M6 6l12 12" />
           </svg>
@@ -84,7 +91,7 @@ import { siteConfig } from "../data/site";
       <!-- Quick Action Touch Items -->
       <div class="mascot-menu-items">
         <!-- Option 1: AI Chat Assistant -->
-        <button type="button" id="touch-opt-chat" class="mascot-menu-btn group" role="menuitem">
+        <button type="button" id="touch-opt-chat" class="mascot-menu-btn group" role="menuitem" tabindex="-1">
           <div class="mascot-btn-icon bg-[#7D3024] text-white">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path
@@ -115,7 +122,8 @@ import { siteConfig } from "../data/site";
           id="touch-opt-quote"
           class="mascot-menu-btn group"
           role="menuitem"
-          aria-label="Request a Quote - Proposal in 24 hours"
+          aria-label="Get Your Project Quote - Discuss project scope"
+          tabindex="-1"
         >
           <div class="mascot-btn-icon bg-neutral-900 text-white">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -128,8 +136,8 @@ import { siteConfig } from "../data/site";
             </svg>
           </div>
           <div class="mascot-btn-content">
-            <span class="mascot-btn-label group-hover:text-[#7D3024] transition-colors">Request a Quote</span>
-            <span class="mascot-btn-desc">Proposal in 24 hours</span>
+            <span class="mascot-btn-label group-hover:text-[#7D3024] transition-colors">Get Your Project Quote</span>
+            <span class="mascot-btn-desc">Discuss project scope</span>
           </div>
           <svg
             class="w-4 h-4 text-neutral-400 group-hover:text-[#7D3024] group-hover:translate-x-0.5 transition-all"
@@ -141,14 +149,15 @@ import { siteConfig } from "../data/site";
           </svg>
         </a>
 
-        <!-- Option 3: WhatsApp Support -->
+        <!-- Option 3: Messaging Support -->
         <a
           href={siteConfig.contact.whatsapp.url}
           target="_blank"
           rel="noopener noreferrer"
           class="mascot-menu-btn group"
           role="menuitem"
-          aria-label="Connect with Salowtech on WhatsApp"
+          aria-label="Connect with Salowtech on Messaging"
+          tabindex="-1"
         >
           <div class="mascot-btn-icon bg-[#25D366] text-white">
             <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
@@ -156,7 +165,7 @@ import { siteConfig } from "../data/site";
             </svg>
           </div>
           <div class="mascot-btn-content">
-            <span class="mascot-btn-label group-hover:text-[#25D366] transition-colors">WhatsApp Live</span>
+            <span class="mascot-btn-label group-hover:text-[#25D366] transition-colors">Messaging support</span>
             <span class="mascot-btn-desc">Connect directly with team</span>
           </div>
           <svg
@@ -170,7 +179,7 @@ import { siteConfig } from "../data/site";
         </a>
 
         <!-- Option 4: Direct Phone Call -->
-        <a href={siteConfig.contact.phoneTel} class="mascot-menu-btn group" role="menuitem">
+        <a href={siteConfig.contact.phoneTel} class="mascot-menu-btn group" role="menuitem" tabindex="-1">
           <div class="mascot-btn-icon bg-amber-500 text-white">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path
@@ -212,17 +221,18 @@ import { siteConfig } from "../data/site";
       <div class="chatbot-header-info">
         <Image
           src={chatbotAvatar}
-          width={36}
-          height={36}
+          width={68}
+          height={68}
           loading="lazy"
           decoding="async"
           alt="Salowtech Mascot"
-          class="chatbot-header-avatar"
+          class="chatbot-header-avatar w-[36px] h-[36px]"
           format="webp"
-          quality={90}
+          quality={85}
         />
         <div class="chatbot-header-text">
           <h3 id="chatbot-heading">Salowtech</h3>
+          <span class="chatbot-ai-label">AI project assistant</span>
         </div>
       </div>
       <div class="chatbot-header-actions">
@@ -262,21 +272,21 @@ import { siteConfig } from "../data/site";
       <div class="chatbot-msg-row">
         <Image
           src={chatbotAvatar}
-          width={48}
-          height={48}
+          width={68}
+          height={68}
           loading="lazy"
           decoding="async"
           alt="Salowtech Assistant"
-          class="chatbot-bot-avatar"
+          class="chatbot-bot-avatar w-[48px] h-[48px]"
           format="webp"
-          quality={90}
+          quality={85}
         />
         <div class="chatbot-msg-content">
           <div class="chatbot-sender-meta">
             <span class="chatbot-sender-name">Salowtech</span>
             <span class="chatbot-timestamp" id="chatbot-init-time"></span>
           </div>
-          <div class="chatbot-bot-bubble">Welcome to Salowtech! How can I help you?</div>
+          <div class="chatbot-bot-bubble">Hi, I’m Salowtech’s AI assistant. What would you like to build or improve?</div>
           <div class="chatbot-options-stack">
             <button type="button" class="chatbot-option-btn" data-query="Website Development">
               Website Development
@@ -303,23 +313,30 @@ import { siteConfig } from "../data/site";
       </div>
 
       <!-- Hidden Photo Input -->
-      <label for="chatbot-file-input" class="sr-only">Upload attachment</label>
+      <label for="chatbot-file-input" class="sr-only">
+        Preview image locally
+      </label>
       <input
         type="file"
         id="chatbot-file-input"
         accept="image/*"
         style="display: none;"
-        aria-label="Upload attachment"
+        aria-label="Preview image locally"
       />
 
+      <button type="button" id="chatbot-enquiry-open" class="chatbot-enquiry-open">Save an enquiry</button>
+      <details class="chatbot-ai-details">
+        <summary>AI &amp; privacy</summary>
+        <p>An external AI service processes your current question outside India. Do not share personal details or secrets in AI messages. Use "Save an enquiry" to review and send contact details directly to Salowtech, with your consent and a security check. AI replies alone do not save enquiries. <a href="/privacy-policy#website-ai" target="_blank" rel="noopener">Providers, locations and data use</a></p>
+      </details>
       <form id="chatbot-form" class="chatbot-input-box">
         <!-- Photo / Attachment Button -->
         <button
           type="button"
           id="chatbot-photo-btn"
           class="chatbot-input-action-btn"
-          title="Send a Photo / Screenshot"
-          aria-label="Send a photo"
+          title="Preview image locally, not uploaded"
+          aria-label="Preview image locally"
         >
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path
@@ -350,12 +367,14 @@ import { siteConfig } from "../data/site";
         </button>
 
         <!-- Input Text Field (Zero Blue Outline) -->
-        <label for="chatbot-input" class="sr-only">Type message</label>
+        <label for="chatbot-input" class="sr-only">
+          Type message
+        </label>
         <input
           type="text"
           id="chatbot-input"
           class="chatbot-input-field"
-          placeholder="Say something or speak..."
+          placeholder="Ask about your project…"
           autocomplete="off"
           aria-label="Type message"
         />

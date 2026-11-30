@@ -1,0 +1,81 @@
+---
+/**
+ * Homepage Final Conversion CTA
+ * Purpose: Bottom conversion section with direct booking and project consultation links.
+ * Consumers: src/pages/index.astro.
+ * Backend/API: None.
+ */
+import { Image } from "astro:assets";
+import ctaIllustration from "../../assets/cta_illustration_cream.png";
+---
+
+<section class="cta-wrap" id="cta-section">
+  <div class="cta-card">
+    <div class="cta-text">
+      <h2>
+        Choose Salowtech.
+        <br />
+        Accelerate business growth.
+      </h2>
+      <a href="/contact-us" class="cta-btn" aria-label="Let's Discuss Your Project with Salowtech">
+        Let's Discuss Your Project &rarr;
+      </a>
+      <ul class="cta-points">
+        <li>
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="3"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M4 12l5 5L20 6" />
+          </svg>
+          Custom AI solutions for your business
+        </li>
+        <li>
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="3"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M4 12l5 5L20 6" />
+          </svg>
+          Fast setup and delivery
+        </li>
+        <li>
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="3"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M4 12l5 5L20 6" />
+          </svg>
+          Dedicated support after launch
+        </li>
+      </ul>
+    </div>
+
+    <div class="cta-art" aria-hidden="true">
+      <Image
+        src={ctaIllustration}
+        alt="Salowtech Growth Illustration"
+        class="cta-img"
+        width={967}
+        height={1024}
+        loading="lazy"
+        decoding="async"
+        format="webp"
+        quality={90}
+      />
+    </div>
+  </div>
+</section>
+<div id="testimonials" class="sr-only" aria-hidden="true"></div>

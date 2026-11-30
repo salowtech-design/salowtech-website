@@ -1,0 +1,156 @@
+---
+/**
+ * Homepage FAQ Section
+ * Purpose: Curated list of frequently asked questions regarding development and delivery.
+ * Consumers: src/pages/index.astro.
+ * Backend/API: None.
+ */
+---
+
+<section class="faq" id="faq-section" aria-labelledby="faq-title">
+  <div class="head">
+    <span class="eyebrow">+ FAQ</span>
+    <h2 id="faq-title">
+      Frequently Asked <em>Questions</em>
+    </h2>
+  </div>
+
+  <div class="list">
+    <div class="q open">
+      <h3>
+        <button type="button" id="b1" aria-expanded="true" aria-controls="p1">
+          What services do you offer?
+          <i class="ic" aria-hidden="true"></i>
+        </button>
+      </h3>
+      <div class="a" id="p1" role="region" aria-labelledby="b1">
+        <div>
+          <p>Websites, mobile apps, CRM/HRM/ERM software, AI chatbots and Voice Assistants, all in one place.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="q">
+      <h3>
+        <button type="button" id="b2" aria-expanded="false" aria-controls="p2">
+          What is the difference between CRM, HRM and ERM?
+          <i class="ic" aria-hidden="true"></i>
+        </button>
+      </h3>
+      <div class="a" id="p2" role="region" aria-labelledby="b2">
+        <div>
+          <p>
+            CRM manages your customers, leads and sales. HRM manages your people: attendance, leave, payroll and hiring.
+            ERM brings day-to-day operations like inventory, accounts and reports into one system. We can build them
+            separately or connected.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="q">
+      <h3>
+        <button type="button" id="faq-btn-3" aria-expanded="false" aria-controls="p3">
+          What will the AI and Voice Assistant do for my business?
+          <i class="ic" aria-hidden="true"></i>
+        </button>
+      </h3>
+      <div class="a" id="p3" role="region" aria-labelledby="faq-btn-3">
+        <div>
+          <p>
+            The AI chatbot answers customer questions on your website and Messaging 24/7, captures leads and books
+            appointments. The Voice Assistant does the same on phone calls and hands over to your team whenever needed.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="q">
+      <h3>
+        <button type="button" id="faq-btn-4" aria-expanded="false" aria-controls="p4">
+          How much time and cost will my project need?
+          <i class="ic" aria-hidden="true"></i>
+        </button>
+      </h3>
+      <div class="a" id="p4" role="region" aria-labelledby="faq-btn-4">
+        <div>
+          <p>
+            It depends on the features and size of your project. After a short discovery call we share a clear scope,
+            timeline and fixed quote, so there are no surprise costs later.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="q">
+      <h3>
+        <button type="button" id="faq-btn-5" aria-expanded="false" aria-controls="p5">
+          Will the mobile app work on both Android and iOS?
+          <i class="ic" aria-hidden="true"></i>
+        </button>
+      </h3>
+      <div class="a" id="p5" role="region" aria-labelledby="faq-btn-5">
+        <div>
+          <p>
+            Yes. We build one app that runs on both Android and iOS, so you manage a single product and can launch on
+            both stores together.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="q">
+      <h3>
+        <button type="button" id="faq-btn-6" aria-expanded="false" aria-controls="p6">
+          Is my data safe?
+          <i class="ic" aria-hidden="true"></i>
+        </button>
+      </h3>
+      <div class="a" id="p6" role="region" aria-labelledby="faq-btn-6">
+        <div>
+          <p>
+            Yes. Your data is encrypted, access is role-based so people only see what they should, and automatic backups
+            run regularly.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="q">
+      <h3>
+        <button type="button" id="faq-btn-7" aria-expanded="false" aria-controls="p7">
+          Do you provide support after launch?
+          <i class="ic" aria-hidden="true"></i>
+        </button>
+      </h3>
+      <div class="a" id="p7" role="region" aria-labelledby="faq-btn-7">
+        <div>
+          <p>
+            Yes. We stay with you after launch with bug fixes, updates, team training and help whenever you want to add
+            new features.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="foot">
+    <p>Something else on your mind? Talk to the team that builds it.</p>
+    <a class="cta" href="/contact-us">
+      Talk to our team
+      <svg
+        width="14"
+        height="14"
+        viewBox="0 0 14 14"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.6"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M2 7h10M8 3l4 4-4 4" />
+      </svg>
+    </a>
+  </div>
+</section>
