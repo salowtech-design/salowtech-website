@@ -12,15 +12,8 @@ export function getOrganizationEntity() {
   return {
     "@type": "Organization",
     "@id": `${siteConfig.siteUrl}/#organization`,
-    name: "Salowtech",
-    legalName: "Salow Technologies",
-    alternateName: ["Salow Technologies", "Salow Tech", "Salow Technologies India"],
-    email: "contact@salowtech.com",
-    founder: [
-      { "@type": "Person", name: "Saladi Siddharth", jobTitle: "Co-Founder" },
-      { "@type": "Person", name: "Ayush Dubey", jobTitle: "Co-Founder" },
-      { "@type": "Person", name: "Akif Hussain", jobTitle: "Co-Founder" }
-    ],
+    name: "Salow Technologies",
+    alternateName: ["Salowtech", "Salow Tech", "Salow Technologies India"],
     brand: {
       "@type": "Brand",
       name: "Salowtech",
@@ -28,18 +21,6 @@ export function getOrganizationEntity() {
       url: `${siteConfig.siteUrl}/`
     },
     url: `${siteConfig.siteUrl}/`,
-    sameAs: [
-      siteConfig.social.linkedin,
-      siteConfig.social.x,
-      siteConfig.social.github,
-      siteConfig.social.instagram,
-      siteConfig.social.youtube,
-      siteConfig.social.clutch,
-      siteConfig.social.trustpilot,
-      siteConfig.social.g2,
-      siteConfig.social.googleMaps,
-      siteConfig.social.sortlist
-    ],
     logo: {
       "@type": "ImageObject",
       "@id": `${siteConfig.siteUrl}/#logo`,
@@ -52,7 +33,7 @@ export function getOrganizationEntity() {
     description: siteConfig.meta.defaultDescription,
     address: {
       "@type": "PostalAddress",
-      addressLocality: `${siteConfig.contact.address.locality}, ${siteConfig.contact.address.city}`,
+      addressLocality: siteConfig.contact.address.city,
       addressRegion: siteConfig.contact.address.state,
       addressCountry: siteConfig.contact.address.countryCode
     },
@@ -322,7 +303,6 @@ export function getAboutSchema() {
   return {
     "@context": "https://schema.org",
     "@graph": [
-      getFAQPageSchema("about-us", url),
       {
         "@type": "AboutPage",
         "@id": `${url}#webpage`,
@@ -347,7 +327,6 @@ export function getContactSchema() {
   return {
     "@context": "https://schema.org",
     "@graph": [
-      getFAQPageSchema("contact-us", url),
       {
         "@type": "ContactPage",
         "@id": `${url}#webpage`,
@@ -483,7 +462,6 @@ export function getBlogIndexSchema(posts?: any[]) {
   return {
     "@context": "https://schema.org",
     "@graph": [
-      getFAQPageSchema("blog", url),
       {
         "@type": "Blog",
         "@id": `${url}#blog`,

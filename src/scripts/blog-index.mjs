@@ -62,18 +62,6 @@
     // Toggle empty state
     if (emptyState) {
       if (visibleCount === 0) {
-        if (!emptyState.dataset.populated) {
-          emptyState.dataset.populated = "1";
-          emptyState.innerHTML = [
-            '<div class="w-12 h-12 mx-auto mb-4 rounded-full bg-[#FAF3F1] flex items-center justify-center text-[#7D3024]">',
-            '<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">',
-            '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />',
-            "</svg>",
-            "</div>",
-            '<h3 class="text-lg font-serif font-bold text-stone-900 mb-1">' + "No articles" + " " + "found" + "</h3>",
-            '<p class="text-xs text-stone-500 max-w-sm mx-auto">Try refining your search keyword or selecting a different category filter.</p>',
-          ].join("");
-        }
         emptyState.classList.remove("hidden");
       } else {
         emptyState.classList.add("hidden");

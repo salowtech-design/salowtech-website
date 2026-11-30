@@ -1,0 +1,8 @@
+# Search and AI crawlers may read the public site. These rules are not access control.
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /crm-dashboard
+Disallow: /am-nav-preview
+Disallow: /Salowtech_promo.html
+Sitemap: https://salowtech.com/sitemap.xml

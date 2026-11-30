@@ -23,7 +23,6 @@ export const siteConfig = {
     phoneRaw: "+916351788935",
     phoneTel: "tel:+916351788935",
     address: {
-      locality: "Varachha",
       city: "Surat",
       state: "Gujarat",
       country: "India",
@@ -42,11 +41,7 @@ export const siteConfig = {
     github: "https://github.com/salowtech-design",
     githubRepo: "https://github.com/salowtech-design/salow-tech",
     instagram: "https://instagram.com/salowtechnologies",
-    clutch: "https://clutch.co/profile/salowtech",
-    trustpilot: "https://www.trustpilot.com/review/salowtech.com",
-    g2: "https://www.g2.com/products/salowtech/reviews",
-    googleMaps: "https://www.google.com/maps?cid=1922943634923138030",
-    sortlist: "https://www.sortlist.com/agency/salowtech"
+    clutch: "https://clutch.co/profile/salowtech"
   },
   meta: {
     defaultTitle: "Salowtech | Salow Technologies - Software Platforms & Enterprise Systems",

@@ -252,82 +252,6 @@ export const faqsData: Record<string, FAQEntry[]> = {
       question: "Do you provide support and SLAs after launch?",
       answer: "Post-launch support can be agreed, including hours, response targets, training and change fees. No universal SLA or quarterly upgrade entitlement applies without a project agreement."
     }
-  ],
-  "about-us": [
-    {
-      question: "Who founded Salowtech?",
-      answer:
-        "Salowtech was founded in Surat, Gujarat by three co-founders: Saladi Siddharth, Ayush Dubey and Akif Hussain. The founding team still leads engineering and client work directly."
-    },
-    {
-      question: "Where is Salowtech based?",
-      answer:
-        "We are based in Varachha, Surat, Gujarat, India, and work with clients remotely across India and abroad."
-    },
-    {
-      question: "What does Salowtech actually build?",
-      answer:
-        "Custom business software: websites, mobile apps, CRM, HRM and ERP systems, AI chatbots and AI voice assistants, plus SEO and search-growth work. Everything is built around your process, not a template."
-    },
-    {
-      question: "Do I own the code you build for me?",
-      answer:
-        "Yes. You receive 100% ownership of the code and designs we deliver, with no per-seat licence fees to us afterwards."
-    },
-    {
-      question: "Do you support the software after launch?",
-      answer:
-        "Yes. We stay with you after launch with bug fixes, updates, team training and help whenever you want to add new features. The exact maintenance scope is fixed in your written project agreement."
-    }
-  ],
-  "contact-us": [
-    {
-      question: "How do I get a project quote?",
-      answer:
-        "Send the quote form on this page, message us on WhatsApp, or email contact@salowtech.com with what you want to build. After a short discovery call we share a clear scope, timeline and fixed quote."
-    },
-    {
-      question: "How fast will you reply?",
-      answer:
-        "We reply to every enquiry, usually within one working day. For urgent issues you can call or WhatsApp us directly at +91 63517 88935."
-    },
-    {
-      question: "What should I prepare before contacting you?",
-      answer:
-        "A short description of your business, the problem you want solved, and any must-have features. Even a rough note is enough - we will shape it together on the call."
-    },
-    {
-      question: "Is my idea and data safe when I contact you?",
-      answer:
-        "Please do not send secrets or confidential records through website forms or chat. An enquiry does not create a signed NDA; ask us and we will sign one before you share sensitive details."
-    },
-    {
-      question: "Do you work with clients outside Surat or India?",
-      answer:
-        "Yes. Most of our work is remote. We run discovery and progress calls online and deliver to clients in India and abroad."
-    }
-  ],
-  "blog": [
-    {
-      question: "Who writes the articles on this blog?",
-      answer:
-        "Articles are written by the Salowtech engineering team - the same people who design and build our client systems. Each post lists its named author and their role."
-    },
-    {
-      question: "Are these guides based on real projects?",
-      answer:
-        "They are practical engineering guides from our day-to-day architecture and build work. They explain approaches and trade-offs; they are not measured client results or delivery guarantees."
-    },
-    {
-      question: "How often do you publish new articles?",
-      answer:
-        "We publish new deep-dive guides regularly. Follow the blog index or contact us if you want a specific topic covered."
-    },
-    {
-      question: "Can I ask a question about an article?",
-      answer:
-        "Yes. Message us on WhatsApp or email contact@salowtech.com with the article title and your question - an engineer will answer you."
-    }
   ]
 };
 
@@ -346,7 +270,7 @@ export function getFAQPageSchema(pageKey: string, pageUrl: string) {
         text: item.answer
       }
     }))
-};
+  };
 }
 
 export default faqsData;

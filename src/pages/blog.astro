@@ -11,8 +11,6 @@ import Layout from "../layouts/Layout.astro";
 import Breadcrumb from "../components/Breadcrumb.astro";
 import { pagesSEO } from "../lib/seo";
 import { getBlogIndexSchema } from "../lib/schema";
-import FAQ from "../components/FAQ.astro";
-import { faqsData } from "../lib/faqs";
 
 const seo = pagesSEO.blog;
 const title = seo.title;
@@ -24,10 +22,8 @@ const ogTitle = seo.title;
 const ogDescription = seo.description;
 const bodyClass = "selection:bg-neutral-900 selection:text-white min-h-screen bg-[#FAF7F0] font-sans antialiased";
 const showChatbot = true;
-// Fetch all posts statically, newest first
-const posts = (await getCollection("blog")).sort(
-  (a, b) => new Date(b.data.date).getTime() - new Date(a.data.date).getTime()
-);
+// Fetch all posts statically
+const posts = await getCollection("blog");
 const schemaJson = getBlogIndexSchema(posts);
 const colorThemes = ["is-pink", "is-yellow", "is-green", "is-violet", "is-peach", "is-cream"];
 
@@ -350,10 +346,24 @@ import assets from '../generated/assets.json';
       </div>
 
       <!-- Empty Results State -->
-      <div id="blog-empty-state" class="hidden text-center py-16"></div>
+      <div id="blog-empty-state" class="hidden text-center py-16">
+        <div class="w-12 h-12 mx-auto mb-4 rounded-full bg-[#FAF3F1] flex items-center justify-center text-[#7D3024]">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+            />
+          </svg>
+        </div>
+        <h3 class="text-lg font-serif font-bold text-stone-900 mb-1">No articles found</h3>
+        <p class="text-xs text-stone-500 max-w-sm mx-auto">
+          Try refining your search keyword or selecting a different category filter.
+        </p>
+      </div>
     </section>
     <!-- END: BlogSection -->
-    <FAQ items={faqsData["blog"].map((f) => ({ q: f.question, a: f.answer }))} />
   </main>
 
   <!-- Client-side Lightweight Interactive Search & Filtering Script -->

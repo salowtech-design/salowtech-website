@@ -56,7 +56,7 @@
   },
   "triggers": {
     "crons": [
-      "15 4 * * SUN"
+      "15 4 * * 0"
     ]
   },
   "routes": [

@@ -152,7 +152,6 @@ export const blogArticlesSEO: Record<string, { seoTitle: string; seoDescription?
     seoDescription:
       "Role-Based Access Control (RBAC), immutable audit logging, and cryptographic database vaults engineered for financial and operational resilience."
   },
-  "custom-software-cost-india-budget-framework": { seoTitle: "Custom Software Cost in India: Budget Framework | Salowtech", seoDescription: "Size a custom software project before asking for quotes: eight cost drivers, a simple scorecard, milestone payments and a one-page brief." },
   "custom-vs-ready-made-mobile-app": {
     seoTitle: "Custom vs Ready-Made Mobile Apps | Salowtech",
     seoDescription:

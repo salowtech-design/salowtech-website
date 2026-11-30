@@ -7,8 +7,6 @@
  */
 import QuoteForm from "../../components/QuoteForm.astro";
 import { siteConfig } from "../../lib/site";
-import FAQ from "../../components/FAQ.astro";
-import { faqsData } from "../../lib/faqs";
 ---
 
 <main class="cu cu-page" id="main-content">
@@ -105,5 +103,4 @@ import { faqsData } from "../../lib/faqs";
       </div>
     </div>
   </div>
-  <FAQ items={faqsData["contact-us"].map((f) => ({ q: f.question, a: f.answer }))} />
 </main>

@@ -16,8 +16,6 @@ import AboutProcess from "../sections/about/AboutProcess.astro";
 import AboutCta from "../sections/about/AboutCta.astro";
 import { pagesSEO } from "../lib/seo";
 import { getAboutSchema } from "../lib/schema";
-import FAQ from "../components/FAQ.astro";
-import { faqsData } from "../lib/faqs";
 
 const seo = pagesSEO.aboutUs;
 const schemaJson = getAboutSchema();
@@ -47,7 +45,6 @@ import assets from '../generated/assets.json';
     <AboutStats />
     <AboutValues />
     <AboutProcess />
-    <FAQ items={faqsData["about-us"].map((f) => ({ q: f.question, a: f.answer }))} />
     <AboutCta />
   </main>
 
