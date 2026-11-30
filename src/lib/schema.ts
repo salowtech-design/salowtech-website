@@ -36,6 +36,7 @@ export function getOrganizationEntity() {
       siteConfig.social.youtube,
       siteConfig.social.clutch,
       siteConfig.social.trustpilot,
+      siteConfig.social.g2,
       siteConfig.social.googleMaps
     ],
     logo: {

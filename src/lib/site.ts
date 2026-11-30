@@ -44,6 +44,7 @@ export const siteConfig = {
     instagram: "https://instagram.com/salowtechnologies",
     clutch: "https://clutch.co/profile/salowtech",
     trustpilot: "https://www.trustpilot.com/review/salowtech.com",
+    g2: "https://www.g2.com/products/salowtech/reviews",
     googleMaps: "https://www.google.com/maps?cid=1922943634923138030"
   },
   meta: {
