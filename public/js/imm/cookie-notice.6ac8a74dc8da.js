@@ -1,1 +1,0 @@
-(()=>{const e=document.getElementById("cookie-notice");let t=!1;try{t=localStorage.getItem("salowtech-cookie-notice-v1")==="seen"}catch{}e&&!t&&(e.hidden=!1);document.getElementById("cookie-notice-dismiss")?.addEventListener("click",()=>{e&&(e.hidden=!0);try{localStorage.setItem("salowtech-cookie-notice-v1","seen")}catch{}});})();

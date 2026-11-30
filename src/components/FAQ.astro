@@ -1,9 +1,7 @@
 ---
 /**
- * FAQ Accordion Component
- * Purpose: Renders expandable FAQ accordion items with question/answer content and microdata.
- * Consumers: src/sections/common/FAQSection.astro, src/sections/home/HomeFaq.astro.
- * Backend/API: None (Static UI).
+ * FAQ Component: Accessible accordion disclosure list with WAI-ARIA expand/collapse states.
+ * Props: eyebrow (string), titleHtml (string), items (FAQItem[]), talkText (string), talkLink (string)
  */
 export interface FAQItem {
   q: string;
@@ -29,7 +27,7 @@ const defaultItems: FAQItem[] = [
   },
   {
     q: "What will the AI and Voice Assistant do for my business?",
-    a: "The AI chatbot answers customer questions on your website and Messaging 24/7, captures leads and books appointments. The Voice Assistant does the same on phone calls and hands over to your team whenever needed."
+    a: "The AI chatbot answers customer questions on your website and WhatsApp 24/7, captures leads and books appointments. The Voice Assistant does the same on phone calls and hands over to your team whenever needed."
   },
   {
     q: "How much time and cost will my project need?",

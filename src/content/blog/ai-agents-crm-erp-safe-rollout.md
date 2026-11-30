@@ -9,7 +9,7 @@ author:
   name: "Salowtech Engineering"
   role: "Business Software & Automation"
   avatar: "/assets/salowtech_mascot_3d.png"
-image: ""
+image: "/assets/salowtech_team_hero.jpg"
 keyTakeaways:
   - "Start with one narrow task, such as drafting a lead summary or answering a question from approved documentation."
   - "Keep access checks in server code. An AI response is not permission to read a customer record or change an invoice."

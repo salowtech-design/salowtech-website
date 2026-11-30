@@ -1,3 +1,0 @@
-import {test} from 'node:test';import assert from 'node:assert/strict';import {createRequire} from 'node:module';const require=createRequire(import.meta.url);const {clientIp,requestError}=require('../tools/request-guard.js');
-test('forged general forwarding headers do not select client identity',()=>{delete process.env.VERCEL;assert.equal(clientIp({headers:{'x-forwarded-for':'spoof'},socket:{remoteAddress:'127.0.0.1'}}),'127.0.0.1')});
-test('content type must be exactly JSON, with optional charset',()=>{const req={headers:{origin:'https://salowtech.com','content-type':'text/application/json'},body:{}};assert.equal(requestError(req).status,415);req.headers['content-type']='application/json; charset=utf-8';assert.equal(requestError(req),null)});

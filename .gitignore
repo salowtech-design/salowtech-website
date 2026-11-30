@@ -37,11 +37,3 @@ GEMINI.md
 *.zip
 *.blend
 *.blend1
-video-originals/
-/video-originals/
-
-# Rebuilt asset manifests and fingerprinted public bundles
-src/generated/
-public/css/site.*.css
-public/js/main.*.js
-public/js/personas-*.*.js

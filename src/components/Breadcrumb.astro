@@ -1,9 +1,7 @@
 ---
 /**
- * Breadcrumb Component
- * Purpose: Renders semantic schema-backed hierarchical navigation breadcrumb links.
- * Consumers: Subpages in src/pages/.
- * Backend/API: None (Static UI).
+ * Breadcrumb Component: Accessible, crawlable visual breadcrumb trail
+ * establishing explicit hierarchical parent-child relationships for Google Sitelinks.
  */
 interface BreadcrumbItem {
   name: string;
@@ -20,13 +18,18 @@ interface Props {
 const { currentPage, parentName = "Home", parentUrl = "/", items } = Astro.props;
 
 const trail: BreadcrumbItem[] =
-  items && items.length > 0 ? items : [{ name: parentName, url: parentUrl }, { name: currentPage || "" }];
+  items && items.length > 0
+    ? items
+    : [
+        { name: parentName, url: parentUrl },
+        { name: currentPage || "" }
+      ];
 ---
 
-<div class="w-full bg-[#FAF7F0]">
-  <nav aria-label="Breadcrumb" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 sm:pt-28 pb-2">
-    <ol class="flex items-center space-x-2 text-xs sm:text-sm text-stone-500 font-medium flex-wrap">
-      {trail.map((crumb, idx) => {
+<nav aria-label="Breadcrumb" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 sm:pt-28 pb-2">
+  <ol class="flex items-center space-x-2 text-xs sm:text-sm text-stone-500 font-medium flex-wrap">
+    {
+      trail.map((crumb, idx) => {
         const isLast = idx === trail.length - 1;
         return (
           <>
@@ -58,7 +61,7 @@ const trail: BreadcrumbItem[] =
             )}
           </>
         );
-      })}
-    </ol>
-  </nav>
-</div>
+      })
+    }
+  </ol>
+</nav>

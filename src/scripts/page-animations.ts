@@ -1,10 +1,8 @@
 // Salowtech Unified Subpage Smooth Animations Engine
-// One-time reveals, counters and reading progress, respecting reduced motion.
-let initialized = false;
+// Reuses homepage cubic-bezier curves for fluid 120fps reveals, card hovers, reading progress, and interactive counters.
 
 export function initPageAnimations(): void {
-  if (typeof window === "undefined" || initialized) return;
-  initialized = true;
+  if (typeof window === "undefined") return;
 
   // Respect user preference for reduced motion
   const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -17,16 +15,17 @@ export function initPageAnimations(): void {
 
   const isMobile = window.innerWidth < 768;
 
-  // 1. Scroll Reveal for Subpages (Below-the-fold Headings, Cards, Grids)
+  // 1. Scroll Reveal for Subpages (Headings, Cards, Grids)
   const revealSelectors = [
-    "main:not(#spa-container) section:not([data-purpose='hero-section']):not(:first-of-type) h2",
+    "main:not(#spa-container) h1",
+    "main:not(#spa-container) h2",
     ".animate-on-scroll",
     ".service-card",
     ".soft-card",
     ".blog-card-item",
     "[data-purpose='feature-grid'] > div",
     "[data-purpose='solutions-grid'] > div",
-    "section:not([data-purpose='hero-section']):not(:first-of-type) [data-purpose='dual-cta-group']"
+    "[data-purpose='dual-cta-group']"
   ];
 
   const elements = document.querySelectorAll<HTMLElement>(revealSelectors.join(", "));
@@ -63,27 +62,6 @@ export function initPageAnimations(): void {
       // Fallback: Show content immediately if IO is unavailable
       elements.forEach((el) => el.classList.add("is-in"));
     }
-  }
-
-  // Native one-time entrances. Content remains visible if animation is unavailable.
-  const accents = document.querySelectorAll<HTMLElement>("footer .soc a, .crm-mobile-flow .crm-flow-group, .crm-mobile-flow .crm-flow-core");
-  if ("IntersectionObserver" in window) {
-    const accentObserver = new IntersectionObserver((entries, observer) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        const el = entry.target as HTMLElement;
-        const index = Number(el.dataset.entranceIndex || 0);
-        el.animate?.([
-          { opacity: 0.55, transform: "translateY(12px)" },
-          { opacity: 1, transform: "translateY(0)" }
-        ], { duration: 480, delay: index * 45, easing: "cubic-bezier(.22,1,.36,1)" });
-        observer.unobserve(el);
-      });
-    }, { threshold: 0.08 });
-    accents.forEach((el, index) => {
-      el.dataset.entranceIndex = String(index % 5);
-      accentObserver.observe(el);
-    });
   }
 
   // 2. Smooth Numerical Counter Animation (e.g. About Us 40+, 2021)
@@ -143,10 +121,8 @@ export function initPageAnimations(): void {
       progressBar = document.createElement("div");
       progressBar.id = "reading-progress";
       progressBar.className =
-        "fixed top-0 left-0 h-[3px] bg-[#7D3024] z-[999] pointer-events-none";
-      progressBar.style.width = "100%";
-      progressBar.style.transformOrigin = "left";
-      progressBar.style.transform = "scaleX(0)";
+        "fixed top-0 left-0 h-[3px] bg-[#7D3024] z-[999] transition-[width] duration-75 ease-out pointer-events-none";
+      progressBar.style.width = "0%";
       document.body.appendChild(progressBar);
     }
 
@@ -156,18 +132,16 @@ export function initPageAnimations(): void {
       const rect = blogArticle.getBoundingClientRect();
       const totalDist = blogArticle.offsetHeight - window.innerHeight;
       if (totalDist <= 0) {
-        progressBar.style.transform = "scaleX(1)";
+        progressBar.style.width = "100%";
         progressTicking = false;
         return;
       }
       const scrolled = Math.max(0, -rect.top);
       const pct = Math.min(100, Math.max(0, (scrolled / totalDist) * 100));
-      progressBar.style.transform = `scaleX(${(pct / 100).toFixed(4)})`;
+      progressBar.style.width = `${pct.toFixed(1)}%`;
       progressTicking = false;
     };
 
-    updateReadingProgress();
-    window.addEventListener("resize", updateReadingProgress, { passive: true });
     window.addEventListener(
       "scroll",
       () => {

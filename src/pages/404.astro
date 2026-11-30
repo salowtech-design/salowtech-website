@@ -1,18 +1,12 @@
 ---
-/**
- * 404 Page (Not Found)
- * Purpose: Renders custom branded 404 error page with animated dog mascot and navigation links.
- * Consumers: Astro routing fallback (/404.html).
- * Backend/API: None (Static HTML).
- */
 import Layout from "../layouts/Layout.astro";
 import { Image } from "astro:assets";
 import dogBody from "../assets/dog_404_body.png";
 import dogTail from "../assets/dog_404_tail.png";
-import { pagesSEO } from "../lib/seo";
+import { pagesSEO } from "../data/seo";
 
 const seo = pagesSEO.notFound;
-const bodyClass = "selection:bg-neutral-900 selection:text-white min-h-screen bg-[#FAF7F0]";
+const bodyClass = "selection:bg-neutral-900 selection:text-white min-h-screen bg-[#f5f3e8]";
 const showChatbot = true;
 const schemaJson = null;
 ---
