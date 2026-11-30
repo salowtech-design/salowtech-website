@@ -4,11 +4,6 @@
 
 **The source behind [salowtech.com](https://salowtech.com) - the Salowtech studio site.**
 
-![Astro](https://img.shields.io/badge/Astro-7.4-7D3024?logo=astro&logoColor=white)
-![Node](https://img.shields.io/badge/Node-22.x-1C1713?logo=nodedotjs&logoColor=white)
-![Cloudflare Workers](https://img.shields.io/badge/API-Cloudflare%20Workers-A4503A?logo=cloudflare&logoColor=white)
-![TypeScript](https://img.shields.io/badge/TypeScript-strict-7D3024?logo=typescript&logoColor=white)
-
 </div>
 
 ---
