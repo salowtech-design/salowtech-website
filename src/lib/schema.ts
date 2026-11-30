@@ -37,7 +37,8 @@ export function getOrganizationEntity() {
       siteConfig.social.clutch,
       siteConfig.social.trustpilot,
       siteConfig.social.g2,
-      siteConfig.social.googleMaps
+      siteConfig.social.googleMaps,
+      siteConfig.social.sortlist
     ],
     logo: {
       "@type": "ImageObject",
