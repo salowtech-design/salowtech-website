@@ -27,9 +27,9 @@ const buddy = await getImage({ src: mascot, width: 96, format: 'webp', quality: 
       </div>
       <span class="sl-lidmark" aria-hidden="true">Salowtech</span>
     </div>
-    <div class="sl-hinge" aria-hidden="true"></div>
+    <div class="sl-hinge" aria-hidden="true"><i></i><i></i></div>
     <div class="sl-base" aria-hidden="true">
-      <div class="sl-keys"></div>
+      <div class="sl-kbd"><div class="sl-krow"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="sl-krow"><i class="k15"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="k15"></i></div><div class="sl-krow"><i class="k18"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="k18"></i></div><div class="sl-krow"><i class="k22"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="k22"></i></div><div class="sl-krow"><i class="k15"></i><i class="k15"></i><i class="k15"></i><i class="k6"></i><i class="k15"></i><i class="k15"></i><i class="k15"></i></div></div>
       <div class="sl-trackpad"></div>
     </div>
     <div class="sl-shadow" aria-hidden="true"></div>
@@ -104,13 +104,14 @@ if (root) {
 .sl-cam{position:absolute;top:.7%;left:50%;transform:translateX(-50%);width:6px;height:6px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#3a4a63,#0b0d12 70%);z-index:2}
 .sl-screen{position:relative;aspect-ratio:16/10;border-radius:6px;overflow:hidden;display:flex;flex-direction:column;background:linear-gradient(150deg,#fdf8f0,#f6ead9);box-shadow:inset 0 0 0 1px #00000055;font-family:Arial,Helvetica,sans-serif}
 .sl-lidmark{position:absolute;bottom:.9%;left:50%;transform:translateX(-50%);font-size:8px;letter-spacing:2.5px;color:#8f8a87;text-transform:uppercase}
-.sl-hinge{width:88%;height:8px;margin:0 auto;background:linear-gradient(#4a4644,#1d1b1a);border-radius:0 0 6px 6px}
-.sl-base{position:relative;width:100%;margin:-2px auto 0;height:64px;background:linear-gradient(#e6e2de,#b9b3ad 55%,#8f8a85);border-radius:4px 4px 18px 18px;transform:rotateX(24deg);transform-origin:top center;box-shadow:0 18px 30px -12px #38211555,inset 0 1px 0 #fff8;border:1px solid #a8a29d}
-.sl-keys{position:absolute;left:12%;right:12%;top:12%;height:44%;border-radius:6px;background:
- repeating-linear-gradient(90deg,#6e6a66 0 4.6%,#8d8880 4.6% 5.4%,transparent 5.4% 7.15%),
- repeating-linear-gradient(#6e6a66 0 16%,#948f88 16% 24%,transparent 24% 34%);
- background-color:#7d7873;box-shadow:inset 0 2px 5px #0006}
-.sl-trackpad{position:absolute;left:50%;transform:translateX(-50%);bottom:9%;width:26%;height:30%;border-radius:6px;background:linear-gradient(#d5d0cb,#bab4ae);box-shadow:inset 0 1px 3px #0004}
+.sl-hinge{width:88%;height:9px;margin:0 auto;background:linear-gradient(#3a3634,#141312);border-radius:0 0 4px 4px;display:flex;justify-content:space-between;padding:0 6%;box-sizing:border-box}
+.sl-hinge i{width:13%;height:100%;background:linear-gradient(90deg,#5a544f,#2b2826 30%,#171514 70%,#4a4541);border-radius:0 0 3px 3px;box-shadow:inset 0 -2px 2px #00000088}
+.sl-base{position:relative;width:100%;margin:-1px auto 0;padding:1.7% 7% 2%;box-sizing:border-box;background:linear-gradient(#efece9,#cfc9c3 55%,#a39c96);border-radius:6px 6px 20px 20px;transform:rotateX(16deg);transform-origin:top center;box-shadow:0 22px 34px -14px #38211566,inset 0 1px 0 #ffffffaa,inset 0 -2px 4px #00000026;border:1px solid #9d968f;border-top-color:#7c7670}
+.sl-kbd{display:flex;flex-direction:column;gap:7%;background:linear-gradient(#454140,#2e2b2a);border-radius:7px;padding:2.4% 2.6%;box-shadow:inset 0 2px 6px #000000aa,0 1px 0 #ffffff44}
+.sl-krow{display:flex;gap:1.4%}
+.sl-krow i{flex:1;aspect-ratio:1/.86;border-radius:2px;background:linear-gradient(#5d5854,#403c3a);box-shadow:0 1px 0 #ffffff14,inset 0 1px 1px #ffffff1f,0 -1px 1px #00000066}
+.sl-krow i.k15{flex:1.5}.sl-krow i.k18{flex:1.8}.sl-krow i.k22{flex:2.2}.sl-krow i.k6{flex:6;aspect-ratio:auto}
+.sl-trackpad{margin:2.1% auto 0;width:30%;aspect-ratio:3/1.3;border-radius:7px;background:linear-gradient(#ddd8d2,#c2bbb4);box-shadow:inset 0 1px 3px #00000033,0 1px 0 #ffffff77}
 .sl-shadow{width:96%;height:26px;margin:2px auto 0;background:radial-gradient(ellipse at center,#38211540,transparent 70%)}
 .sl-topbar{display:flex;align-items:center;gap:3%;padding:1.6% 2.4%;background:#fffdf9;border-bottom:1px solid #e9dccb}
 .sl-brand{display:flex;align-items:center;gap:6px;font-size:12px;letter-spacing:.3px;white-space:nowrap}.sl-brand b{color:#7d3024}
@@ -156,7 +157,6 @@ if (root) {
 .sl-legal{font-size:12px;line-height:1.55;color:#66554a;text-align:center;margin:14px auto 0;max-width:760px}
 @media(max-width:640px){
   .sl-device{perspective:900px}
-  .sl-base{height:34px}
   .sl-brand{font-size:10px}.sl-clock{display:none}
   .sl-side{width:27%}.sl-side button{font-size:10px;padding:5px 7px}
   .sl-view h3{font-size:13px}.sl-view p{font-size:10px}
