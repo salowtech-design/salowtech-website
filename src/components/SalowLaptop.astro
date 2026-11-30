@@ -1,0 +1,154 @@
+---
+import mascot from '../assets/salowtech_mascot_3d.png';
+import { getImage } from 'astro:assets';
+const buddy = await getImage({ src: mascot, width: 96, format: 'webp', quality: 85 });
+---
+<div class="sl" id="salow-laptop">
+  <p class="sl-notice">Salowtech web platform preview · Click around inside the screen · Nothing is sent anywhere</p>
+  <div class="sl-device">
+    <div class="sl-lid">
+      <span class="sl-cam" aria-hidden="true"></span>
+      <div class="sl-screen" id="sl-screen">
+        <header class="sl-topbar">
+          <span class="sl-brand"><img src={buddy.src} alt="" width="20" height="20" /> Salowtech <b>Studio</b></span>
+          <label class="sl-search"><span aria-hidden="true">⌕</span><input id="sl-find" type="search" placeholder="Search sections" maxlength="40" aria-label="Search demo sections" /></label>
+          <span class="sl-clock" id="sl-clock">9:41</span>
+        </header>
+        <div class="sl-body">
+          <nav class="sl-side" aria-label="Demo sections">
+            <button data-sl="dashboard" class="is-on">Dashboard</button>
+            <button data-sl="projects">Projects</button>
+            <button data-sl="analytics">Analytics</button>
+            <button data-sl="clients">Clients</button>
+            <button data-sl="settings">Settings</button>
+          </nav>
+          <main class="sl-view" id="sl-view" tabindex="-1"></main>
+        </div>
+      </div>
+    </div>
+    <div class="sl-lip" aria-hidden="true"><span class="sl-groove"></span></div>
+    <div class="sl-shadow" aria-hidden="true"></div>
+  </div>
+  <p class="sl-legal">Interactive concept demo. All numbers, ratings, people and results shown are illustrative, not Salowtech company claims.</p>
+</div>
+
+<script>
+const root = document.getElementById('salow-laptop');
+if (root) {
+  const view = root.querySelector('#sl-view');
+  const nav = [...root.querySelectorAll('.sl-side button')];
+  const find = root.querySelector('#sl-find');
+  let dark = false, period = '6';
+  const projects = [
+    ['Studio website', 'A focused landing page with a clear contact route.'],
+    ['Storefront concept', 'A responsive product catalogue concept.'],
+    ['Client portal', 'An accessible project workspace concept.']
+  ];
+  const bars = p => (p === '6' ? [25, 42, 38, 65, 76, 91] : [42, 61, 83])
+    .map((v, i) => `<span style="height:${v}%" title="Sample month ${i + 1}: ${v}"></span>`).join('');
+  const views = {
+    dashboard: () => `<h3>Dashboard</h3><p>Build. Launch. Grow. This working website concept stays on your device: no sign-in, no data sent.</p>
+      <div class="sl-cards"><button data-sl="projects"><b>Explore projects</b><span>Concept catalogue</span></button>
+      <button data-sl="analytics"><b>Try the chart</b><span>Sample metrics</span></button>
+      <button data-sl="clients"><b>Client workspace</b><span>Private concept</span></button></div>
+      <div class="sl-strip"><i style="height:35%"></i><i style="height:60%"></i><i style="height:45%"></i><i style="height:78%"></i><i style="height:64%"></i><i style="height:92%"></i></div>`,
+    projects: () => `<h3>Projects</h3><p>Illustrative concepts, not claimed client case studies.</p>
+      <div class="sl-cards">${projects.map(([n, d]) => `<article class="sl-card"><h4>${n}</h4><p>${d}</p></article>`).join('')}</div>`,
+    analytics: () => `<h3>Performance overview</h3><p>Sample data only. Change the range to redraw the chart.</p>
+      <label class="sl-field">Chart range <select id="sl-range"><option value="6" ${period === '6' ? 'selected' : ''}>Last 6 months</option><option value="3" ${period === '3' ? 'selected' : ''}>Last 3 months</option></select></label>
+      <div class="sl-bars" role="img" aria-label="Illustrative chart, not measured traffic">${bars(period)}</div>`,
+    clients: () => `<h3>Clients</h3><p>A private-workspace concept. No real client names, messages or account data are loaded.</p>
+      <div class="sl-cards"><article class="sl-card"><h4>Your future workspace</h4><p>Milestones, feedback and project files in one calm place.</p></article></div>`,
+    settings: () => `<h3>Settings</h3><p>Personalise this local demo. Changes last until you leave the page.</p>
+      <div class="sl-cards"><button id="sl-theme"><b>Toggle light / dark screen</b><span>Instant, local only</span></button>
+      <button id="sl-reset"><b>Reset demo</b><span>Back to Dashboard</span></button></div>
+      <p class="sl-muted">No live account is connected.</p>`
+  };
+  function show(key, focus = true) {
+    if (!views[key]) return;
+    nav.forEach(b => b.classList.toggle('is-on', b.dataset.sl === key));
+    view.innerHTML = views[key]();
+    if (focus) view.focus({ preventScroll: true });
+  }
+  root.addEventListener('click', e => {
+    const t = e.target.closest('button');
+    if (!t) return;
+    if (t.dataset.sl) show(t.dataset.sl);
+    if (t.id === 'sl-theme') { dark = !dark; root.dataset.dark = String(dark); }
+    if (t.id === 'sl-reset') { dark = false; root.dataset.dark = 'false'; period = '6'; show('dashboard'); }
+  });
+  root.addEventListener('change', e => {
+    if (e.target.id === 'sl-range') { period = e.target.value; show('analytics', false); }
+  });
+  find.addEventListener('input', () => {
+    const q = find.value.toLowerCase().trim();
+    nav.forEach(b => { b.style.display = !q || b.dataset.sl.includes(q) ? '' : 'none'; });
+  });
+  const clock = root.querySelector('#sl-clock');
+  const tick = () => { const d = new Date(); clock.textContent = d.getHours() + ':' + String(d.getMinutes()).padStart(2, '0'); };
+  tick(); setInterval(tick, 30000);
+  show('dashboard', false);
+}
+</script>
+
+<style is:global>
+.sl{container-type:inline-size;position:relative;margin-bottom:3.5rem;font-family:inherit;color:#251b16}
+.sl-notice{font-size:12px;color:#66554a;text-align:center;margin:0 0 18px}
+.sl-device{position:relative;max-width:860px;margin:0 auto}
+.sl-lid{position:relative;width:100%;margin:0 auto;background:linear-gradient(#262324,#171517);border-radius:12px 12px 2px 2px;padding:1.1%;box-shadow:0 -2px 6px #0003,inset 0 1px 1px #ffffff22;border:1px solid #0c0b0c}
+.sl-cam{position:absolute;top:.5%;left:50%;transform:translateX(-50%);width:4px;height:4px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#3a4a63,#0b0d12 70%);z-index:2}
+.sl-screen{position:relative;aspect-ratio:16/10;border-radius:6px;overflow:hidden;display:flex;flex-direction:column;background:linear-gradient(150deg,#fdf8f0,#f6ead9);box-shadow:inset 0 0 0 1px #00000055;font-family:Arial,Helvetica,sans-serif}
+.sl-lip{position:relative;width:102%;margin:0 0 0 -1%;height:1.6cqw;min-height:7px;background:linear-gradient(#eae6e2,#b5afa9 60%,#8f8a84);border-radius:3px 3px .9cqw .9cqw;border:1px solid #a09a93;border-top:1px solid #7c7670;box-shadow:0 1.2cqw 2.4cqw -1cqw #38211555,inset 0 1px 0 #ffffff88}
+.sl-groove{position:absolute;top:0;left:50%;transform:translateX(-50%);width:14%;height:.55cqw;min-height:3px;background:linear-gradient(#57524d,#2c2926);border-radius:0 0 .5cqw .5cqw}
+.sl-shadow{width:88%;height:20px;margin:4px auto 0;background:radial-gradient(ellipse at center,#38211533,transparent 70%)}
+.sl-topbar{display:flex;align-items:center;gap:3%;padding:1.6% 2.4%;background:#fffdf9;border-bottom:1px solid #e9dccb}
+.sl-brand{display:flex;align-items:center;gap:6px;font-size:12px;letter-spacing:.3px;white-space:nowrap}.sl-brand b{color:#7d3024}
+.sl-brand img{border-radius:5px}
+.sl-search{flex:1;display:flex;align-items:center;gap:5px;background:#f4ecdf;border:1px solid #e2d4c2;border-radius:20px;padding:3px 10px;font-size:11px;color:#8c7a68}
+.sl-search input{flex:1;border:0;background:transparent;font:inherit;outline:none;color:#251b16;min-width:0}
+.sl-clock{font-size:11px;color:#8c7a68;font-variant-numeric:tabular-nums}
+.sl-body{flex:1;display:flex;min-height:0}
+.sl-side{display:flex;flex-direction:column;gap:2px;width:23%;padding:2.4% 1.6%;background:#faf3e8;border-right:1px solid #eee0cd}
+.sl-side button{text-align:left;font:inherit;font-size:11.5px;padding:7px 10px;border:0;border-radius:8px;background:transparent;color:#5d4c40;cursor:pointer;transition:background .15s}
+.sl-side button:hover{background:#f1e3cf}
+.sl-side button.is-on{background:#7d3024;color:#fdf3e7;font-weight:600}
+.sl-side button:focus-visible,.sl-view button:focus-visible,.sl-search input:focus-visible{outline:2px solid #7d3024;outline-offset:1px}
+.sl-view{flex:1;overflow:auto;padding:3% 3.4%;outline:none}
+.sl-view h3{margin:0 0 6px;font-size:17px;letter-spacing:-.2px;color:#251b16}
+.sl-view p{font-size:11.5px;line-height:1.55;color:#6b5a4d;margin:0 0 12px}
+.sl-muted{font-size:10.5px!important;color:#97826f!important}
+.sl-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.sl-cards>button{text-align:left;border:1px solid #e4d5c6;border-radius:10px;background:#fffaf2;padding:10px 12px;font:inherit;cursor:pointer;transition:box-shadow .15s,border-color .15s}
+.sl-cards>button:hover{border-color:#b7834d;box-shadow:0 3px 10px #7d302418}
+.sl-cards>button b{display:block;font-size:12px;color:#7d3024;margin-bottom:3px}
+.sl-cards>button span{font-size:10.5px;color:#8c7a68}
+.sl-card{border:1px solid #e4d5c6;border-radius:10px;background:#fffaf2;padding:10px 12px}
+.sl-card h4{margin:0 0 4px;font-size:12px;color:#251b16}
+.sl-card p{margin:0!important;font-size:10.5px!important}
+.sl-strip{display:flex;align-items:end;gap:6px;height:54px;padding:8px 10px;border:1px solid #e9dcc9;border-radius:10px;background:#fffdf8}
+.sl-strip i{flex:1;background:linear-gradient(#d9a75e,#7d3024);border-radius:4px 4px 0 0}
+.sl-bars{display:flex;align-items:end;height:96px;gap:8px;padding:10px 12px;border:1px solid #e9dcc9;border-radius:10px;background:#fffdf8}
+.sl-bars span{flex:1;background:linear-gradient(#d9a75e,#7d3024);border-radius:5px 5px 0 0;min-width:8px}
+.sl-field{display:block;font-size:11px;color:#6b5a4d;margin-bottom:10px}
+.sl-field select{margin-left:6px;font:inherit;font-size:11px;padding:4px 8px;border:1px solid #d7c4b4;border-radius:7px;background:#fffaf4;color:#251b16}
+.sl[data-dark=true] .sl-screen{background:linear-gradient(150deg,#241c17,#181210)}
+.sl[data-dark=true] .sl-topbar{background:#201812;border-color:#3a2c22}.sl[data-dark=true] .sl-brand{color:#f3e4d2}
+.sl[data-dark=true] .sl-search{background:#2c211a;border-color:#453426}.sl[data-dark=true] .sl-search input{color:#f3e4d2}
+.sl[data-dark=true] .sl-side{background:#1d1510;border-color:#382a20}.sl[data-dark=true] .sl-side button{color:#cbb49d}
+.sl[data-dark=true] .sl-side button:hover{background:#2c2119}.sl[data-dark=true] .sl-side button.is-on{background:#a84a35;color:#fff5e9}
+.sl[data-dark=true] .sl-view h3{color:#f6e8d7}.sl[data-dark=true] .sl-view p{color:#c3ab94}
+.sl[data-dark=true] .sl-cards>button,.sl[data-dark=true] .sl-card{background:#2a1f17;border-color:#4a382a}
+.sl[data-dark=true] .sl-cards>button b{color:#e0a67e}.sl[data-dark=true] .sl-cards>button span,.sl[data-dark=true] .sl-card h4{color:#cbb49d}
+.sl[data-dark=true] .sl-strip,.sl[data-dark=true] .sl-bars{background:#241a13;border-color:#453425}
+.sl[data-dark=true] .sl-clock,.sl[data-dark=true] .sl-field{color:#a68d73}
+.sl[data-dark=true] .sl-field select{background:#2c2119;border-color:#4a382a;color:#f3e4d2}
+.sl-legal{font-size:12px;line-height:1.55;color:#66554a;text-align:center;margin:14px auto 0;max-width:760px}
+@media(max-width:640px){
+  .sl-brand{font-size:10px}.sl-clock{display:none}
+  .sl-side{width:27%}.sl-side button{font-size:10px;padding:5px 7px}
+  .sl-view h3{font-size:13px}.sl-view p{font-size:10px}
+  .sl-bars{height:60px}.sl-strip{height:38px}
+  .sl-cards{grid-template-columns:1fr 1fr;gap:6px}
+}
+@media(prefers-reduced-motion:reduce){.sl-side button,.sl-cards>button{transition:none}}
+</style>
