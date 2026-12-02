@@ -13,7 +13,7 @@ export function getOrganizationEntity() {
     "@type": "Organization",
     "@id": `${siteConfig.siteUrl}/#organization`,
     name: "Salow Technologies",
-    alternateName: ["Salowtech", "Salow Tech", "Salow Technologies India"],
+    alternateName: ["Salowtech", "Salow Tech", "Salow Technologies India", "Salotech", "Solotech", "Salowtec", "Salo Tech", "Solow Tech"],
     slogan: "Your growth, our engineering",
     email: siteConfig.contact.email,
     knowsAbout: [

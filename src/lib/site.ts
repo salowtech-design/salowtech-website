@@ -51,7 +51,7 @@ export const siteConfig = {
   meta: {
     defaultTitle: "Salowtech | Salow Technologies - Software Platforms & Enterprise Systems",
     defaultDescription:
-      "Salowtech builds custom software, websites, mobile apps, CRM and ERP systems. Available 24/7 for enquiries and support.",
+      "Salowtech (also searched as Salotech, Solotech or Salow Tech) builds custom software, websites, mobile apps, CRM and ERP systems. Available 24/7 for enquiries and support.",
     defaultKeywords:
       "Salow Technologies, Salowtech, Salow Tech, custom software development company India, enterprise ERP software development, custom CRM development, HRM payroll software India, native mobile app development, conversational AI voice assistant, enterprise software architecture, Surat, Bangalore",
     defaultOgImage: "https://salowtech.com/assets/salowtech_logo_square.png"

@@ -13,6 +13,10 @@ export interface FAQEntry {
 export const faqsData: Record<string, FAQEntry[]> = {
   home: [
     {
+      question: "Is Salowtech the same company as Salotech or Solotech?",
+      answer: "Salowtech (Salow Technologies) is our software studio in Surat, India. It is sometimes searched with other spellings such as Salotech, Solotech, Salow Tech, Salo Tech, Solow Tech or Salowtec. Other companies do use the names Salotech and Solotech; we are not affiliated with them."
+    },
+    {
       question: "What services do you offer?",
       answer: "Websites, mobile apps, CRM, HRM and ERP software, AI chat and voice assistants, and search optimization are available to discuss. Features are agreed for each project."
     },
