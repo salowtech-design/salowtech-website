@@ -84,7 +84,18 @@ export async function handle(request,env,fetcher=fetch){
  if(url.pathname==='/api/admin/verification-check')return handleAdminVerification(request,env,fetcher);
  if(url.pathname.startsWith('/api/admin/auth/'))return handleIdentityAuth(request,env,fetcher);
  if(url.pathname.startsWith('/api/admin/'))return handleAdmin(request,env,fetcher);
- if(!url.pathname.startsWith('/api/'))return env.ASSETS.fetch(request);
+ if(!url.pathname.startsWith('/api/')){
+  // Long-cache static assets: /_astro/* files are content-hashed (immutable);
+  // /assets/* and root icons change rarely (one week). HTML keeps must-revalidate.
+  if(url.pathname.startsWith('/_astro/')||url.pathname.startsWith('/assets/')||/^\/(favicon|apple-touch-icon|site\.webmanifest)/.test(url.pathname)){
+   const res=await env.ASSETS.fetch(request);
+   if(res.status!==200)return res;
+   const h=new Headers(res.headers);
+   h.set('Cache-Control',url.pathname.startsWith('/_astro/')?'public, max-age=31536000, immutable':'public, max-age=604800');
+   return new Response(res.body,{status:res.status,headers:h});
+  }
+  return env.ASSETS.fetch(request);
+ }
  if(!['/api/chat','/api/leads','/api/security-session','/api/analytics/beacon'].includes(url.pathname))return fail(404,'Not found');
  const isSession=url.pathname==='/api/security-session',isBeacon=url.pathname==='/api/analytics/beacon';
  if(request.method!==(isSession?'GET':'POST'))return json({error:'Method not allowed'},405,{Allow:isSession?'GET':'POST'});
