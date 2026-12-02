@@ -1,9 +1,11 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import { pagesSEO } from "../lib/seo";
+import { getTestimonialsSchema } from "../lib/schema";
 const seo = pagesSEO.testimonials;
+const schemaJson = getTestimonialsSchema();
 ---
-<Layout title={seo.title} description={seo.description} canonicalPath={seo.canonicalPath}>
+<Layout title={seo.title} description={seo.description} canonicalPath={seo.canonicalPath} schemaJson={schemaJson}>
   <main id="main-content" class="pt-36 sm:pt-44 pb-20 bg-[#FAF7F0] min-h-screen">
     <section class="max-w-4xl mx-auto px-5 text-center py-12 sm:py-20">
       <p class="text-xs uppercase tracking-widest text-[#7D3024] mb-5">Client experiences</p>

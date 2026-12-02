@@ -41,7 +41,12 @@ export const siteConfig = {
     github: "https://github.com/salowtech-design",
     githubRepo: "https://github.com/salowtech-design/salow-tech",
     instagram: "https://instagram.com/salowtechnologies",
-    clutch: "https://clutch.co/profile/salowtech"
+    clutch: "https://clutch.co/profile/salowtech",
+    goodfirms: "https://www.goodfirms.co/company/salow-technologies",
+    themanifest: "https://themanifest.com/company/salowtech",
+    capterra: "https://www.capterra.com/p/10299537/Salowtech/",
+    getapp: "https://www.getapp.com/all-software/a/salowtech/",
+    trustpilot: "https://www.trustpilot.com/review/salowtech.com"
   },
   meta: {
     defaultTitle: "Salowtech | Salow Technologies - Software Platforms & Enterprise Systems",

@@ -14,6 +14,29 @@ export function getOrganizationEntity() {
     "@id": `${siteConfig.siteUrl}/#organization`,
     name: "Salow Technologies",
     alternateName: ["Salowtech", "Salow Tech", "Salow Technologies India"],
+    slogan: "Your growth, our engineering",
+    email: siteConfig.contact.email,
+    knowsAbout: [
+      "Web Application Development",
+      "Mobile App Development",
+      "ERP Development",
+      "CRM Development",
+      "HRM & Payroll Software",
+      "AI Voice Assistants",
+      "Search Engine Optimization"
+    ],
+    sameAs: [
+      siteConfig.social.linkedin,
+      siteConfig.social.x,
+      siteConfig.social.youtube,
+      siteConfig.social.instagram,
+      siteConfig.social.github,
+      siteConfig.social.goodfirms,
+      siteConfig.social.themanifest,
+      siteConfig.social.capterra,
+      siteConfig.social.getapp,
+      siteConfig.social.trustpilot
+    ],
     brand: {
       "@type": "Brand",
       name: "Salowtech",
@@ -129,6 +152,29 @@ export function getOrganizationEntity() {
   };
 }
 
+export function getSiteNavigationElements() {
+  const items: [string, string][] = [
+    ["Home", "/"],
+    ["About Us", "/about-us"],
+    ["Testimonials", "/testimonials"],
+    ["Web Development", "/web-development"],
+    ["Mobile App Development", "/mobile-app-development"],
+    ["ERP Development", "/erp-development"],
+    ["CRM Development", "/crm-development"],
+    ["HRM & Payroll", "/hrm-payroll"],
+    ["AI Voice Assistant", "/ai-voice-assistant"],
+    ["SEO & Growth", "/seo-and-growth"],
+    ["Blog", "/blog"],
+    ["Contact Us", "/contact-us"]
+  ];
+  return items.map(([name, path]) => ({
+    "@type": "SiteNavigationElement",
+    "@id": `${siteConfig.siteUrl}${path === "/" ? "" : path}#nav`,
+    name,
+    url: `${siteConfig.siteUrl}${path}`
+  }));
+}
+
 export function getWebSiteEntity() {
   return {
     "@type": "WebSite",
@@ -173,7 +219,34 @@ export function getHomeSchema() {
     }
   };
 
-  const graph: any[] = [getOrganizationEntity(), getWebSiteEntity(), homeWebPage];
+  const servicesItemList = {
+    "@type": "ItemList",
+    "@id": `${siteConfig.siteUrl}/#services-list`,
+    name: "Salowtech Engineering Services",
+    numberOfItems: 7,
+    itemListElement: [
+      ["Web Development", "/web-development"],
+      ["Mobile App Development", "/mobile-app-development"],
+      ["ERP Development", "/erp-development"],
+      ["CRM Development", "/crm-development"],
+      ["HRM & Payroll", "/hrm-payroll"],
+      ["AI Voice Assistant", "/ai-voice-assistant"],
+      ["SEO & Growth", "/seo-and-growth"]
+    ].map(([name, path], index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name,
+      url: `${siteConfig.siteUrl}${path}`
+    }))
+  };
+
+  const graph: any[] = [
+    getOrganizationEntity(),
+    getWebSiteEntity(),
+    homeWebPage,
+    servicesItemList,
+    ...getSiteNavigationElements()
+  ];
   if (faq) graph.push(faq as any);
 
   return {
@@ -227,7 +300,8 @@ export function getServicesHubSchema() {
       getBreadcrumbList([
         { name: "Home", url: `${siteConfig.siteUrl}/` },
         { name: "Services", url: url }
-      ])
+      ]),
+      ...getSiteNavigationElements()
     ]
   };
 }
@@ -239,6 +313,7 @@ export function getServiceSchema(opts: {
   description: string;
   path: string;
   breadcrumbTitle: string;
+  video?: { src: string; poster: string };
 }) {
   const serviceUrl = `${siteConfig.siteUrl}${opts.path}`;
   const breadcrumb = getBreadcrumbList([
@@ -289,8 +364,23 @@ export function getServiceSchema(opts: {
 
   const graph: any[] = [serviceNode, webPageNode, breadcrumb];
 
+  if (opts.video) {
+    graph.push({
+      "@type": "VideoObject",
+      "@id": `${serviceUrl}#video`,
+      name: `${opts.breadcrumbTitle} - Salowtech service showcase`,
+      description: opts.description,
+      thumbnailUrl: `${siteConfig.siteUrl}${opts.video.poster}`,
+      contentUrl: `${siteConfig.siteUrl}${opts.video.src}`,
+      uploadDate: "2026-11-30",
+      inLanguage: "en"
+    });
+  }
+
   const faq = getFAQPageSchema(opts.serviceKey, serviceUrl);
   if (faq) graph.push(faq);
+
+  graph.push(...getSiteNavigationElements());
 
   return {
     "@context": "https://schema.org",
@@ -317,7 +407,8 @@ export function getAboutSchema() {
       getBreadcrumbList([
         { name: "Home", url: `${siteConfig.siteUrl}/` },
         { name: "About Us", url: url }
-      ])
+      ]),
+      ...getSiteNavigationElements()
     ]
   };
 }
@@ -341,7 +432,8 @@ export function getContactSchema() {
       getBreadcrumbList([
         { name: "Home", url: `${siteConfig.siteUrl}/` },
         { name: "Contact Us", url: url }
-      ])
+      ]),
+      ...getSiteNavigationElements()
     ]
   };
 }
@@ -367,7 +459,8 @@ export function getTestimonialsSchema() {
     getBreadcrumbList([
       { name: "Home", url: `${siteConfig.siteUrl}/` },
       { name: "Testimonials", url: url }
-    ])
+    ]),
+    ...getSiteNavigationElements()
   ];
   if (faq) graph.push(faq);
 
@@ -484,7 +577,8 @@ export function getBlogIndexSchema(posts?: any[]) {
       getBreadcrumbList([
         { name: "Home", url: `${siteConfig.siteUrl}/` },
         { name: "Blog", url: url }
-      ])
+      ]),
+      ...getSiteNavigationElements()
     ]
   };
 }
@@ -538,7 +632,8 @@ export function getBlogPostingSchema(post: any, slug: string) {
         { name: "Home", url: `${siteConfig.siteUrl}/` },
         { name: "Blog", url: `${siteConfig.siteUrl}/blog` },
         { name: post.data.title, url: url }
-      ])
+      ]),
+      ...getSiteNavigationElements()
     ]
   };
 }
@@ -564,7 +659,8 @@ export function getLegalPageSchema(pageName: string, path: string, description: 
       getBreadcrumbList([
         { name: "Home", url: `${siteConfig.siteUrl}/` },
         { name: pageName, url: url }
-      ])
+      ]),
+      ...getSiteNavigationElements()
     ]
   };
 }
