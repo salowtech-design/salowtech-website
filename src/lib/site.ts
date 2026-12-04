@@ -46,7 +46,8 @@ export const siteConfig = {
     themanifest: "https://themanifest.com/company/salowtech",
     capterra: "https://www.capterra.com/p/10299537/Salowtech/",
     getapp: "https://www.getapp.com/all-software/a/salowtech/",
-    trustpilot: "https://www.trustpilot.com/review/salowtech.com"
+    trustpilot: "https://www.trustpilot.com/review/salowtech.com",
+    techbehemoths: "https://techbehemoths.com/company/salowtech"
   },
   meta: {
     defaultTitle: "Salowtech | Salow Technologies - Software Platforms & Enterprise Systems",

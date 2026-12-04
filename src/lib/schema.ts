@@ -35,7 +35,8 @@ export function getOrganizationEntity() {
       siteConfig.social.themanifest,
       siteConfig.social.capterra,
       siteConfig.social.getapp,
-      siteConfig.social.trustpilot
+      siteConfig.social.trustpilot,
+      siteConfig.social.techbehemoths
     ],
     brand: {
       "@type": "Brand",
