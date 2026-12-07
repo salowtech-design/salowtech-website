@@ -6,6 +6,7 @@
  * Backend/API: POST /api/leads (via embedded QuoteForm & Chatbot).
  */
 import Layout from "../layouts/Layout.astro";
+import ServiceBand from "../components/ServiceBand.astro";
 import { Image } from "astro:assets";
 import mascotExplaining from "../assets/mascot_explaining.png";
 import salowtechMascot3d from "../assets/salowtech_mascot_3d.png";
@@ -296,6 +297,9 @@ const schemaJson = getServiceSchema({
         </div>
       </div>
     </section>
+
+    <ServiceBand kind="voice" label="Illustration: an AI voice assistant call with hand-over to a person" />
+
     <!-- END: HeroSection -->
 
     <!-- BEGIN: BrandPropositionSection -->

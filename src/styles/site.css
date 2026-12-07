@@ -9584,3 +9584,7 @@ html:not(.js) #strategic-roadmap .area {
 .blog-content-body h2:nth-of-type(4n+3)::before { background: #C8F0D0; }
 .blog-content-body h2:nth-of-type(4n+4)::before { background: #FFD8EE; }
 main aside[class*="E8F5EE"] { background: #E8F5EE !important; border-color: #C8F0D0 !important; }
+/* Blog index cards use the illustrated SVG heroes */
+.card-thumb-wrap { height: auto; aspect-ratio: 1200 / 560; }
+.card-thumb-wrap svg { width: 100%; height: 100%; display: block; transition: transform 0.4s ease; }
+.blog-editorial-card:hover .card-thumb-wrap svg { transform: scale(1.03); }

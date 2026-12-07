@@ -124,6 +124,46 @@ const scenes: Record<string, string> = {
       }).join(""))
 };
 
+const services: Record<string, string> = {
+  web: wrap("#FFF4BE", "#C8F0D0", "#FFD8EE",
+    box(80, 70, 700, 420, "#FFFFFF") + box(80, 70, 700, 50, "#E8E2D6", 22) + `<circle cx="112" cy="95" r="8" fill="#FFD8EE"/><circle cx="138" cy="95" r="8" fill="#FFF4BE"/><circle cx="164" cy="95" r="8" fill="#C8F0D0"/>` +
+    ["Home", "Services", "Contact"].map((s, i) => pill(420 + i * 120 - 40, 80, 110, s, "#FFFFFF")).join("").replace(/y="80"/g, 'y="75"') +
+    t(120, 210, "A website built to load fast", { size: 34, fill: INK, w: 800 }) + t(120, 252, "Clear pages, simple forms, found on search.", { size: 22 }) + pill(120, 284, 200, "Request a quote", INK, "#FFFFFF") +
+    ["Fast", "Secure", "Searchable"].map((s, i) => box(120 + i * 215, 370, 195, 90, "#FAF5EB", 18) + t(217 + i * 215, 424, s, { size: 25, fill: INK, w: 800, anchor: "middle" })).join("") +
+    box(850, 110, 250, 380, "#FFFFFF", 40, INK) + box(930, 124, 90, 10, "#E8E2D6", 5) + t(975, 190, "Mobile ready", { size: 23, fill: INK, w: 800, anchor: "middle" }) +
+    [0, 1, 2].map((i) => box(872, 220 + i * 78, 206, 60, ["#FFF4BE", "#E2DDFD", "#C8F0D0"][i], 14)).join("")),
+  crm: wrap("#E2DDFD", "#FFF4BE", "#C8F0D0",
+    [["Leads", "Every enquiry saved", "#FFF4BE"], ["Follow-ups", "Next date on each lead", "#FFD8EE"], ["Customers", "History in one place", "#C8F0D0"]]
+      .map(([a, b, f], i) => { const x = 70 + i * 380; return box(x, 120, 320, 250, "#FFFFFF") + box(x + 26, 146, 80, 40, f as string, 20) + t(x + 26, 236, a as string, { size: 32, fill: INK, w: 800 }) + t(x + 26, 280, b as string, { size: 21 }) + (i < 2 ? arrow(x + 328, 245) : ""); }).join("") +
+    ["Pipeline view", "Reminders", "Reports"].map((s, i) => pill(190 + i * 290, 420, 230, s, "#FFFFFF")).join("")),
+  erp: wrap("#C8F0D0", "#FFF4BE", "#E2DDFD",
+    [["Inventory", 120, 90], ["Orders", 850, 90], ["Accounts", 120, 390], ["Reports", 850, 390]].map(([s, x, y]) => `<path d="M${(x as number) + 115} ${(y as number) + 35} L600 280" stroke="${INK}" stroke-width="4" stroke-dasharray="4 12" stroke-linecap="round"/>` + box(x as number, y as number, 230, 80, "#FFFFFF") + t((x as number) + 115, (y as number) + 51, s as string, { size: 27, fill: INK, w: 800, anchor: "middle" })).join("") +
+    `<circle cx="600" cy="280" r="110" fill="#FFFFFF" stroke="${INK}" stroke-width="6"/>` + t(600, 272, "One", { size: 38, fill: INK, w: 800, anchor: "middle" }) + t(600, 316, "system", { size: 38, fill: INK, w: 800, anchor: "middle" })),
+  hrm: wrap("#FFD5C2", "#E2DDFD", "#FFF4BE",
+    box(80, 80, 480, 400, "#FFFFFF") + `<circle cx="160" cy="170" r="44" fill="#E2DDFD" stroke="${INK}" stroke-width="4"/>` + t(230, 165, "Employee profile", { size: 28, fill: INK, w: 800 }) + t(230, 200, "Role, team, documents", { size: 21 }) +
+    list(124, 290, ["Attendance marked", "Leave approved", "Payroll ready"], 62, 24) +
+    box(620, 80, 500, 400, "#FFFFFF") + t(660, 140, "Leave calendar", { size: 28, fill: INK, w: 800 }) +
+    Array.from({ length: 21 }, (_, i) => `<rect x="${660 + (i % 7) * 62}" y="${170 + Math.floor(i / 7) * 80}" width="52" height="62" rx="12" fill="${[4, 5, 12, 16].includes(i) ? "#FFD8EE" : [8, 9].includes(i) ? "#C8F0D0" : "#FAF5EB"}"/>`).join("")),
+  mobile: wrap("#C8F0D0", "#FFF4BE", "#FFD8EE",
+    [["Home", 150, "#FFF4BE"], ["Orders", 440, "#E2DDFD"], ["Profile", 730, "#FFD5C2"]].map(([s, x, f]) => {
+      const X = x as number; return box(X, 40, 250, 490, "#FFFFFF", 40, INK) + box(X + 80, 54, 90, 10, "#E8E2D6", 5) + t(X + 125, 118, s as string, { size: 26, fill: INK, w: 800, anchor: "middle" }) +
+        [0, 1, 2].map((i) => box(X + 22, 150 + i * 90, 206, 72, i === 0 ? (f as string) : "#FAF5EB", 16)).join("") + box(X + 22, 440, 206, 60, INK, 30) + t(X + 125, 478, "Continue", { size: 22, fill: "#FFFFFF", w: 700, anchor: "middle" });
+    }).join("") + pill(1000, 100, 150, "iOS", "#FFFFFF") + pill(1000, 160, 150, "Android", "#FFFFFF")),
+  voice: wrap("#E2DDFD", "#C8F0D0", "#FFF4BE",
+    box(70, 90, 500, 380, "#FFFFFF") + head(70, 90, 500, "Incoming call", GREEN) + box(100, 190, 320, 62, "#FAF5EB", 20) + t(124, 230, "Can I book a visit?", { size: 22 }) +
+    box(170, 272, 370, 62, GREEN, 20) + t(194, 312, "Yes. What day suits you?", { size: 22, fill: "#FFFFFF" }) + pill(170, 372, 280, "Hand over to a person", INK, "#FFFFFF") +
+    Array.from({ length: 22 }, (_, i) => `<rect x="${640 + i * 22}" y="${280 - [30, 70, 40, 110, 60, 90, 130, 50, 100, 35, 120, 75, 55, 105, 45, 85, 125, 40, 95, 65, 30, 60][i] / 2}" width="12" rx="6" height="${[30, 70, 40, 110, 60, 90, 130, 50, 100, 35, 120, 75, 55, 105, 45, 85, 125, 40, 95, 65, 30, 60][i]}" fill="${i % 3 ? INK : GREEN}" opacity="0.85"/>`).join("") + t(880, 440, "Answers common questions", { size: 24, fill: INK, w: 800, anchor: "middle" })),
+  seo: wrap("#FFF4BE", "#E2DDFD", "#C8F0D0",
+    box(90, 60, 1020, 84, "#FFFFFF", 42, INK) + `<circle cx="152" cy="102" r="16" fill="none" stroke="${INK}" stroke-width="5"/><path d="M164 114 l16 16" stroke="${INK}" stroke-width="5" stroke-linecap="round"/>` + t(210, 114, "web development company near me", { size: 28 }) +
+    [["Search", "Clear titles", "#FFD8EE"], ["Answers", "Direct replies", "#C8F0D0"], ["AI search", "Structured facts", "#E2DDFD"]].map(([a, b, f], i) => { const x = 90 + i * 215; return box(x, 190, 195, 150, "#FFFFFF") + box(x + 20, 208, 56, 30, f as string, 15) + t(x + 20, 280, a as string, { size: 26, fill: INK, w: 800 }) + t(x + 20, 314, b as string, { size: 19 }); }).join("") +
+    box(760, 190, 350, 290, "#FFFFFF") + t(790, 235, "Growth over time", { size: 24, fill: INK, w: 800 }) + `<polyline points="790,430 860,390 920,405 990,340 1050,350 1085,285" fill="none" stroke="${GREEN}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>` +
+    t(90, 430, "Work that earns trust: real pages, real answers.", { size: 24, fill: DARK, w: 700 }))
+};
+
+export function getServiceScene(key: string): string | null {
+  return services[key] ?? null;
+}
+
 export function getTopicHero(slug: string): string | null {
   return scenes[slug] ?? null;
 }

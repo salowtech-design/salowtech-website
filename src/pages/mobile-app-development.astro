@@ -6,6 +6,7 @@
  * Backend/API: POST /api/leads (via QuoteForm & Chatbot).
  */
 import Layout from "../layouts/Layout.astro";
+import ServiceBand from "../components/ServiceBand.astro";
 import SalowPhone from "../components/SalowPhone.astro";
 import salowtechLogo from "../assets/salowtech_logo.png";
 import { Image } from "astro:assets";
@@ -261,6 +262,9 @@ const schemaJson = getServiceSchema({
         </div>
       </div>
     </section>
+
+    <ServiceBand kind="mobile" label="Illustration: mobile app screens" />
+
     <!-- END: HeroSection -->
 
     <!-- BEGIN: StrategicTakeawaysSection (Realistic iPhone 16 Pro Flagship Showcase) -->

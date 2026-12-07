@@ -1,0 +1,18 @@
+---
+/**
+ * Illustrated band for service pages (original SVG, site palette).
+ * Consumers: service landing pages, placed after the hero section.
+ */
+import { getServiceScene } from "../lib/blogHeroes";
+const { kind, label } = Astro.props;
+const scene = getServiceScene(kind);
+---
+{scene && (
+  <section class="py-8 sm:py-12 bg-[#FAF7F0]" data-purpose="service-illustration">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="rounded-2xl sm:rounded-3xl overflow-hidden border border-[#E8E2D6] shadow-sm">
+        <svg viewBox="0 0 1200 560" role="img" aria-label={label} class="w-full h-auto block" set:html={scene} />
+      </div>
+    </div>
+  </section>
+)}
