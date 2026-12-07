@@ -5,6 +5,8 @@
  * Consumers: /blog/[slug] template.
  */
 const { slug, title } = Astro.props;
+import { getTopicHero } from "../lib/blogHeroes";
+const topic = getTopicHero(slug);
 const isWhatsapp = slug === "whatsapp-lead-follow-up-small-business-india";
 const palettes = [
   ["#FFF4BE", "#7D3024", "#FFD5C2"],
@@ -16,7 +18,9 @@ let h = 0;
 for (const c of slug) h = (h * 31 + c.charCodeAt(0)) >>> 0;
 const [bg, ink, accent] = palettes[h % palettes.length];
 ---
-{isWhatsapp ? (
+{topic ? (
+  <svg viewBox="0 0 1200 560" role="img" aria-label={`Illustration for: ${title}`} class="w-full h-auto block" set:html={topic} />
+) : isWhatsapp ? (
   <svg viewBox="0 0 1200 560" role="img" aria-label="Illustration: customer chat messages flowing into a simple lead list with status labels and a follow-up date" class="w-full h-auto block">
     <rect width="1200" height="560" fill="#C8F0D0"/>
     <circle cx="1090" cy="70" r="150" fill="#FFF4BE"/>

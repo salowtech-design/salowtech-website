@@ -134,27 +134,13 @@ const relatedServices = getBlogRelatedServices(slug);
       </header>
 
       <!-- Hero Cover Image -->
-      {post.data.image && <div class="rounded-2xl sm:rounded-3xl overflow-hidden border border-[#E8E2D6] shadow-sm mb-12 bg-stone-100">
-        <Image
-          src={post.data.image}
-          alt={post.data.title}
-          width={1200}
-          height={675}
-          class="w-full aspect-[16/9] object-cover"
-          loading="eager" fetchpriority="high"
-          decoding="async"
-        />
-      </div>
-
-      }
-
-      {!post.data.image && <div class="rounded-2xl sm:rounded-3xl overflow-hidden border border-[#E8E2D6] shadow-sm mb-12">
+      {<div class="rounded-2xl sm:rounded-3xl overflow-hidden border border-[#E8E2D6] shadow-sm mb-12">
         <BlogHero slug={slug} title={post.data.title} />
       </div>}
 
       <!-- Key Takeaways Callout Card -->
       {post.data.keyTakeaways && post.data.keyTakeaways.length > 0 && (
-        <aside class="bg-[#F6F2EA] border border-[#E5DFD3] rounded-2xl p-6 sm:p-8 mb-12">
+        <aside class="bg-[#E8F5EE] border border-[#C8F0D0] rounded-2xl p-6 sm:p-8 mb-12">
           <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#7D3024] mb-3">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"></path>
@@ -174,7 +160,7 @@ const relatedServices = getBlogRelatedServices(slug);
 
       <!-- Table of Contents (if H2 headings exist) -->
       {tocHeadings && tocHeadings.length > 0 && (
-        <nav aria-label="Table of Contents" class="bg-[#F8F5EE] border border-[#E5DFD3] rounded-2xl p-6 sm:p-7 mb-12">
+        <nav aria-label="Table of Contents" class="bg-[#FFF8DD] border border-[#F3E6A8] rounded-2xl p-6 sm:p-7 mb-12">
           <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#7D3024] mb-3">
             <svg
               class="w-4 h-4"
