@@ -7,6 +7,7 @@
  */
 import { getCollection, render } from "astro:content";
 import { Image } from "astro:assets";
+import BlogHero from "../../components/BlogHero.astro";
 import salowtechMascot3d from "../../assets/salowtech_mascot_3d.png";
 import Layout from "../../layouts/Layout.astro";
 import assets from '../../generated/assets.json';
@@ -146,6 +147,10 @@ const relatedServices = getBlogRelatedServices(slug);
       </div>
 
       }
+
+      {!post.data.image && <div class="rounded-2xl sm:rounded-3xl overflow-hidden border border-[#E8E2D6] shadow-sm mb-12">
+        <BlogHero slug={slug} title={post.data.title} />
+      </div>}
 
       <!-- Key Takeaways Callout Card -->
       {post.data.keyTakeaways && post.data.keyTakeaways.length > 0 && (

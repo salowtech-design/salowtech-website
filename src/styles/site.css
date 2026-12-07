@@ -9552,3 +9552,19 @@ html:not(.js) #strategic-roadmap .area {
 .group\/services.nav-kbd-closed:focus-within:not(:hover) #services-menu-btn svg {
   transform: none !important;
 }
+
+/* Blog post body styling (template level, content unchanged) */
+.blog-content-body { counter-reset: blogh2 blogstep; }
+.blog-content-body h2 { counter-increment: blogh2; display: flex; align-items: flex-start; gap: 0.75rem; margin-top: 3rem; font-weight: 800; color: #1f1a17; line-height: 1.25; }
+.blog-content-body h2::before { content: counter(blogh2); flex: 0 0 auto; min-width: 2.1rem; height: 2.1rem; border-radius: 0.7rem; background: #FFF4BE; color: #7D3024; font-size: 1rem; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; margin-top: 0.1rem; }
+.blog-content-body ol { list-style: none; padding: 0; counter-reset: blogstep; display: grid; gap: 0.75rem; }
+.blog-content-body ol > li { counter-increment: blogstep; position: relative; background: #FFFFFF; border: 1px solid #E8E2D6; border-left: 5px solid #7D3024; border-radius: 1rem; padding: 0.9rem 1rem 0.9rem 3.4rem; }
+.blog-content-body ol > li::before { content: counter(blogstep); position: absolute; left: 0.9rem; top: 0.85rem; width: 1.7rem; height: 1.7rem; border-radius: 999px; background: #C8F0D0; color: #0F6848; font-weight: 800; font-size: 0.9rem; display: flex; align-items: center; justify-content: center; }
+.blog-content-body ul { list-style: none; padding: 0; display: grid; gap: 0.5rem; }
+.blog-content-body ul > li { position: relative; padding-left: 1.75rem; }
+.blog-content-body ul > li::before { content: ""; position: absolute; left: 0; top: 0.55em; width: 0.9rem; height: 0.9rem; border-radius: 0.3rem; background: #FFD5C2; border: 2px solid #7D3024; }
+.blog-content-body blockquote { background: #E2DDFD; border-left: 5px solid #7D3024; border-radius: 1rem; padding: 1rem 1.25rem; font-style: normal; color: #2b2320; }
+.blog-content-body p:has(> strong:first-child) { background: #FAF5EB; border: 1px solid #E8E2D6; border-radius: 1rem; padding: 0.9rem 1.1rem; }
+.blog-content-body p > strong:first-child { color: #7D3024; }
+.blog-content-body a { color: #7D3024; text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 640px) { .blog-content-body ol > li { padding-left: 3rem; } .blog-content-body h2 { font-size: 1.35rem; } }
