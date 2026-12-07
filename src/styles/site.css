@@ -9578,3 +9578,9 @@ html:not(.js) #strategic-roadmap .area {
 .blog-content-body strong { background: linear-gradient(transparent 62%, #FFF4BE 62%); }
 .blog-content-body p:has(> strong:first-child) > strong:first-child { background: none; }
 @media (max-width: 640px) { .blog-content-body h2 { background-size: 40px; padding-right: 52px; } }
+/* Avoid double numbering: some posts already number their headings */
+.blog-content-body h2::before { content: ""; min-width: 0.9rem; width: 0.9rem; height: 2.1rem; border-radius: 0.45rem; margin-top: 0.05rem; }
+.blog-content-body h2:nth-of-type(4n+2)::before { background: #E2DDFD; }
+.blog-content-body h2:nth-of-type(4n+3)::before { background: #C8F0D0; }
+.blog-content-body h2:nth-of-type(4n+4)::before { background: #FFD8EE; }
+main aside[class*="E8F5EE"] { background: #E8F5EE !important; border-color: #C8F0D0 !important; }
