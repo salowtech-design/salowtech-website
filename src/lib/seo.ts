@@ -19,7 +19,7 @@ export interface PageSEO {
 
 export const pagesSEO: Record<string, PageSEO> = {
   home: {
-    title: "Salowtech | Salow Technologies - Software, CRM & ERP Development",
+    title: "Salowtech: Custom Software, CRM & ERP Development",
     description:
       "Salowtech (Salow Technologies) builds custom software, websites, mobile apps, CRM and ERP systems. Available 24/7 for enquiries and support.",
     canonicalPath: "/",
