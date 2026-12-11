@@ -15,11 +15,11 @@ export function getOrganizationEntity() {
     name: "Salow Technologies",
     alternateName: ["Salowtech", "Salow Tech", "Salow Technologies India"],
     slogan: "Your growth, our engineering",
-    founder: {
-      "@type": "Person",
-      name: "Saladi Siddharth",
-      jobTitle: "Founder"
-    },
+    founder: [
+      { "@type": "Person", name: "Ayush Dubey", jobTitle: "Co-Founder" },
+      { "@type": "Person", name: "Saladi Siddharth", jobTitle: "Co-Founder" },
+      { "@type": "Person", name: "Akif Hussain", jobTitle: "Co-Founder" }
+    ],
     email: siteConfig.contact.email,
     knowsAbout: [
       "Web Application Development",
