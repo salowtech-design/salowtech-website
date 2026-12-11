@@ -27,12 +27,17 @@ const build = {
   edition: "Preview build",
   version: "", // e.g. "3.0 preview 1"
   checkedOn: "11 December 2026", // date of the test pass the two lists come from
-  // PROVISIONAL. Siddharth has not answered whether the launch moves to Friday
-  // 22 January 2027 with built-in Wi-Fi working. If it moves, three things move
-  // together: this date (which also feeds the schema and the pill under the hero),
-  // the "No Wi-Fi and no Bluetooth" row, which becomes what works on which cards,
-  // and the "never run on a real PC" card. Do not change one without the others.
-  releaseDate: "1 January 2027",
+  // PROVISIONAL. Moved to Friday 22 January 2027 on 11 December, so the release can
+  // carry a finished product instead of a preview. Still provisional: this date
+  // (which also feeds the schema and the pill under the hero), the "No Wi-Fi and no
+  // Bluetooth" row and the "never run on a real PC" card move together.
+  //
+  // THE BODY IS NOW BEHIND THE PLAN. The release installs to a disk and built-in Wi-Fi
+  // is in scope (he refused a dongle), so the preview-and-boot-from-a-stick wording,
+  // the USB-only steps and the no-Wi-Fi row all have to be rewritten once the
+  // installer and the Wi-Fi driver have something true to say. Do not promise either
+  // before then.
+  releaseDate: "22 January 2027",
   // Fill these four from the final artifact. While url is empty the page says
   // the build is not out yet instead of showing a dead download button.
   url: "",
