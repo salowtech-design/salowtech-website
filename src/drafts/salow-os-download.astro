@@ -79,10 +79,21 @@ const works = [
       "The test machine has no network card. Boot, desktop, Terminal, writing a file, saving, rebooting and reading it back all happened offline.",
   },
   {
-    name: "Notepad opens and paints",
+    name: "Notepad opens, paints and keeps a saved file",
     checked: "11 December 2026",
     detail:
-      "Seen in the tree owner's frame on a freshly built 39d470d image. The verifier has not run that commit yet.",
+      "Open Notepad, type, save, reboot, reopen: the text is still there. Proven on the fixed build, with the frame and the image hash to point at.",
+  },
+  {
+    name: "Calculator opens and paints",
+    checked: "11 December 2026",
+    detail: "Same fixed build as the rows above.",
+  },
+  {
+    name: "It uses whatever memory the machine gives it",
+    checked: "11 December 2026",
+    detail:
+      "There is no memory cap. The heap grows in 64 MB steps out of whatever the firmware leaves free, so it fits the machine it is running on instead of a fixed figure.",
   },
   {
     name: "The desktop is Salow's own code",
@@ -97,11 +108,6 @@ const notYet = [
     checked: "11 December 2026",
     detail:
       "The OS can read and write raw sectors on a stick, but there is no filesystem driver for the files on one, so a stick's contents never appear in Files. This is missing code, not a bug.",
-  },
-  {
-    name: "On image 7ee2c38, Notepad and Settings did not open",
-    checked: "11 December 2026",
-    detail: "They failed before any save, on that image. The build in the frame above is a different one.",
   },
   {
     name: "The browser is in the tree but did not load",
