@@ -28,11 +28,11 @@ export const pagesSEO: Record<string, PageSEO> = {
       "Salow Technologies, Salowtech, Salow Tech, sovereign software engineering, custom CRM development, enterprise ERP development, Surat software company"
   },
   services: {
-    title: "Sovereign Software Engineering Services | Salowtech",
+    title: "Software Development Services | Salowtech",
     description:
       "Explore sovereign software engineering services by Salowtech. Custom ERP, CRM, native mobile apps, web platforms, AI voice agents, and technical SEO growth.",
     canonicalPath: "/services",
-    h1: "Services"
+    h1: "Software Development Services"
   },
   crmDevelopment: {
     title: "Custom CRM Software Development & Automation | Salowtech",

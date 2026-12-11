@@ -189,7 +189,11 @@ import assets from '../generated/assets.json';
                       />
                     </svg>
                   </div>
-                  <span class="font-bold text-base text-[#1C1A17] tracking-tight">Our Services</span>
+                  <a
+                    href="/services"
+                    class="font-bold text-base text-[#1C1A17] tracking-tight hover:text-[#7D3024] transition-colors"
+                  >Our Services</a>
+                  <span class="ml-auto text-[11px] font-semibold uppercase tracking-wider text-[#7D3024]">All &rarr;</span>
                 </div>
               </div>
 
@@ -542,6 +546,9 @@ import assets from '../generated/assets.json';
           </svg>
         </button>
         <div class="mobile-accordion-panel hidden pb-3.5 pl-2 space-y-1">
+          <a href="/services" class="block py-2 text-[15px] text-[#7D3024] font-semibold transition-colors">
+            All Services
+          </a>
           <a href="/web-development" class="block py-2 text-[15px] text-neutral-700 hover:text-[#7D3024] font-medium transition-colors">
             Web Development
           </a>

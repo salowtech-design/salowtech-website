@@ -1,0 +1,125 @@
+---
+/**
+ * Homepage Services Overview Section
+ * Purpose: Links every core service page from the homepage in-body, giving Google a clear
+ *          parent-child path from / to each service and to the /services hub.
+ * Consumers: src/pages/index.astro.
+ * Backend/API: None.
+ */
+const services = [
+  {
+    title: "CRM Development",
+    path: "/crm-development",
+    cta: "Explore CRM Systems",
+    description:
+      "Tailored CRM software built for multi-channel sales pipelines, lead tracking, automated quotations, and WhatsApp integration."
+  },
+  {
+    title: "ERP Development",
+    path: "/erp-development",
+    cta: "Explore ERP Systems",
+    description:
+      "Sovereign cloud ERP systems integrating multi-warehouse inventory, double-entry accounting, and procurement."
+  },
+  {
+    title: "Web Development",
+    path: "/web-development",
+    cta: "Explore Web Architecture",
+    description:
+      "High-performance web apps, custom SaaS portals, and scalable cloud architectures built for speed and security."
+  },
+  {
+    title: "Mobile App Development",
+    path: "/mobile-app-development",
+    cta: "Explore Mobile Solutions",
+    description:
+      "Engineered native iOS, Android, and Flutter mobile applications with offline sync, clean UX, and planned store submissions."
+  },
+  {
+    title: "HRM & Payroll",
+    path: "/hrm-payroll",
+    cta: "Explore HRM Systems",
+    description:
+      "Automate biometric attendance, statutory tax calculations, leave workflows, and multi-tier salary disbursements."
+  },
+  {
+    title: "AI Voice Assistant",
+    path: "/ai-voice-assistant",
+    cta: "Explore AI Voice Agents",
+    description:
+      "Low-latency conversational voice bots and automated call assistants for 24/7 customer support and inbound routing."
+  },
+
+];
+---
+
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-16" id="services-overview" aria-labelledby="services-overview-title">
+  <div class="text-center max-w-3xl mx-auto mb-10 sm:mb-12">
+    <span class="text-xs sm:text-sm font-semibold uppercase tracking-widest text-[#7D3024] block mb-2">
+      Enterprise Systems &amp; Software
+    </span>
+    <h2
+      id="services-overview-title"
+      class="font-display text-3xl sm:text-4xl lg:text-5xl text-neutral-950 font-normal tracking-tight leading-tight"
+    >
+      Our <span class="font-serif italic font-normal text-[#7D3024]">Services</span>
+    </h2>
+    <p class="text-stone-600 text-sm sm:text-base mt-3 max-w-xl mx-auto leading-relaxed">
+      Custom software built around your workflows, with the code and data belonging to you.
+    </p>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+    {services.map((svc) => (
+      <a
+        href={svc.path}
+        class="group p-6 sm:p-7 rounded-2xl bg-white border border-[#E8E1D3] shadow-[0_4px_20px_-4px_rgba(43,35,26,0.04)] hover:shadow-md hover:border-[#7D3024]/40 transition-all flex flex-col justify-between"
+      >
+        <div>
+          <h3 class="text-lg sm:text-xl font-bold text-neutral-950 group-hover:text-[#7D3024] transition-colors mb-2">
+            {svc.title}
+          </h3>
+          <p class="text-xs sm:text-sm text-stone-600 leading-relaxed">{svc.description}</p>
+        </div>
+        <span class="inline-flex items-center gap-1 text-xs font-semibold text-[#7D3024] mt-4 group-hover:translate-x-1 transition-transform">
+          <span>{svc.cta}</span>
+          <span aria-hidden="true">&rarr;</span>
+        </span>
+      </a>
+    ))}
+
+    <a
+      href="/seo-and-growth"
+      class="group p-6 sm:p-7 rounded-2xl bg-white border border-[#E8E1D3] shadow-[0_4px_20px_-4px_rgba(43,35,26,0.04)] hover:shadow-md hover:border-[#7D3024]/40 transition-all flex flex-col justify-between svc-wide"
+    >
+      <div class="max-w-2xl">
+        <h3 class="text-lg sm:text-xl font-bold text-neutral-950 group-hover:text-[#7D3024] transition-colors mb-2">
+          SEO &amp; Growth
+        </h3>
+        <p class="text-xs sm:text-sm text-stone-600 leading-relaxed">
+          Technical SEO, Core Web Vitals optimisation, and structured search architecture to earn organic rankings and AI discovery.
+        </p>
+      </div>
+      <span class="inline-flex items-center gap-1 text-xs font-semibold text-[#7D3024] mt-4 group-hover:translate-x-1 transition-transform">
+        <span>Explore Search Growth Architecture</span>
+        <span aria-hidden="true">&rarr;</span>
+      </span>
+    </a>
+  </div>
+
+  <div class="mt-10 text-center">
+    <a
+      href="/services"
+      class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-neutral-950 hover:bg-neutral-800 text-white text-xs sm:text-sm font-semibold tracking-tight transition-all shadow-sm hover:scale-[1.02]"
+    >
+      <span>View All Software Engineering Services</span>
+      <span aria-hidden="true">&rarr;</span>
+    </a>
+  </div>
+</section>
+
+<style>
+  .svc-wide {
+    grid-column: 1 / -1;
+  }
+</style>

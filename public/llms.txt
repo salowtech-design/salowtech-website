@@ -4,6 +4,7 @@
 > Name variants: Salowtech is sometimes searched as Salotech, Solotech, Salow Tech, Salo Tech, Solow Tech or Salowtec. Other companies use the names Salotech and Solotech; this studio is not affiliated with them.
 
 ## Services
+- [All services](https://salowtech.com/services)
 - [Web development](https://salowtech.com/web-development)
 - [Mobile app development](https://salowtech.com/mobile-app-development)
 - [CRM development](https://salowtech.com/crm-development)
