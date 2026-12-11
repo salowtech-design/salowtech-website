@@ -40,16 +40,6 @@ const ready = build.url !== "";
 
 const works = [
   {
-    name: "It boots in 256 MB of RAM",
-    detail:
-      "The small edition. That is the laptop in the cupboard that stopped keeping up, running again on hardware someone already owns.",
-  },
-  {
-    name: "78 apps launch and draw, and none of them crash",
-    detail:
-      "38 of them take real typing and clicking: Writer, Notes, Calculator, Files, Settings, Terminal, Expense and Contacts among them.",
-  },
-  {
     name: "It loads real websites in its own engine",
     detail:
       "Wikipedia, BBC, CNN and Apple render in Salow's browser engine. It is not a wrapper around someone else's browser.",
@@ -57,12 +47,12 @@ const works = [
   {
     name: "Eleven Indian scripts render out of the box",
     detail:
-      "Hindi, Marathi, Bengali, Tamil, Telugu, Kannada, Malayalam, Gujarati, Punjabi, Odia and Sinhala, on the 256 MB build. Arabic, Persian, Urdu, Hebrew, Chinese, Japanese, Korean and Thai render too.",
+      "Hindi, Marathi, Bengali, Tamil, Telugu, Kannada, Malayalam, Gujarati, Punjabi, Odia and Sinhala. Arabic, Persian, Urdu, Hebrew, Chinese, Japanese, Korean and Thai render too.",
   },
   {
-    name: "It runs C programs and Linux programs",
+    name: "It runs C programs against its own C library",
     detail:
-      "A C program built against Salow's own C library runs on it, and the Linux program runner works on the 256 MB build.",
+      "A C program built against Salow's own C library runs on it, because the library and the kernel underneath it are ours.",
   },
   {
     name: "The desktop is drawn by Salow's own code",
@@ -70,21 +60,23 @@ const works = [
       "Start menu, dock, window snapping, Alt+Tab, a lock screen and a power menu. The shortcuts sit where Windows put them.",
   },
   {
-    name: "Fourteen accessibility apps ship inside it",
+    name: "Accessibility ships inside it",
     detail:
-      "Narrator, Magnifier, Captions, Contrast Checker, Focus Outline, Sticky Keys and Pointing Assist are among them.",
-  },
-  {
-    name: "The Store and Installer work inside the OS",
-    detail: "They download an app, check its checksum, install it, and remove it again.",
-  },
-  {
-    name: "It boots from a USB stick on a real PC",
-    detail: "Plugged into a real machine, it starts from the stick and finds its own data disk there.",
+      "Narrator, Magnifier, Captions, Contrast Checker, Focus Outline, Sticky Keys and Pointing Assist are part of the build, not add-ons.",
   },
 ];
 
 const notYet = [
+  {
+    name: "It has never run on a real PC",
+    detail:
+      "Every line on this page was checked in a test machine, not on physical hardware. The first real laptop boot has not happened yet. Treat the USB steps below as instructions for a machine that may not work, not as a promise that it will.",
+  },
+  {
+    name: "Apps installed from the Store do not launch",
+    detail:
+      "On the current build the loader is handed the wrong length for a downloaded app, so it never starts. That is being fixed. Until it is, treat the Store as a window you can look at.",
+  },
   {
     name: "Wi-Fi, Bluetooth, sound and camera drivers are not in this build",
     detail:
@@ -92,20 +84,11 @@ const notYet = [
   },
   {
     name: "Windows and Mac programs do not run on it",
-    detail: "Linux programs run through the Linux runner. Windows support is a long way off, and Mac apps further.",
+    detail: "Windows support is a long way off, and Mac apps further.",
   },
   {
     name: "There is no dual boot",
     detail: "There is no boot menu that keeps another system on the same machine. This build boots from the stick.",
-  },
-  {
-    name: "Nobody has used it as a daily machine on real hardware",
-    detail:
-      "Everything on this page was checked in the test machine, and it has booted from a USB stick on a real PC. That is not the same as a week of real work.",
-  },
-  {
-    name: "The 256 MB edition has no browser",
-    detail: "That was a deliberate call. The browser needs 1 GB or more, so it lives in the larger build.",
   },
   {
     name: "Voice Control and Voice Typing cannot transcribe yet",
@@ -119,8 +102,7 @@ const notYet = [
 
 const requirements = [
   "A 64-bit PC that can boot from a USB stick.",
-  "A USB stick bigger than the file below, with nothing on it you want to keep. Writing the image erases it.",
-  "256 MB of RAM for the small edition, and 1 GB or more if you want the browser.",
+  "A USB stick bigger than the file above, with nothing on it you want to keep. Writing the image erases it.",
   "A machine you can afford to experiment on. This build has no dual boot, so it does not sit alongside another system.",
 ];
 
@@ -170,9 +152,8 @@ const schemaJson = {
             engine, built by Salow Technologies in Surat. It is not a Linux distribution with a new face on it.
           </p>
           <p class="text-stone-600 text-sm sm:text-base leading-relaxed mb-8">
-            This is the preview build. It boots, it draws its own desktop, and most of its apps open and respond. It is
-            not ready to be the only system on a machine you depend on, and the two lists below say exactly where the
-            line is.
+            This is the preview build. It is not ready to be the only system on a machine you depend on, and the two
+            lists below say exactly where the line is, including the things that do not work yet.
           </p>
 
           {ready ? (
@@ -250,8 +231,8 @@ const schemaJson = {
           What works, and what does not
         </h2>
         <p class="mt-3 text-sm sm:text-base text-stone-600 leading-relaxed">
-          Both lists were checked in the test machine on {build.checkedOn}. Where a line says something is missing, it
-          is missing from the build you are about to download, not planned for it.
+          Both lists come from the test machine, not from a laptop. Where a line says something is missing, it is
+          missing from the build you are about to download, not planned for it.
         </p>
       </div>
 
@@ -317,7 +298,9 @@ const schemaJson = {
               <p class="font-semibold text-neutral-950 mb-1">Download the file and check it</p>
               <p class="text-sm text-stone-600 leading-relaxed mb-3">
                 Save <span class="font-mono text-[13px] text-stone-800">{build.file}</span> somewhere you can find it,
-                then compare its checksum with the SHA-256 above. If the two do not match, download it again.
+                then compare its checksum with the SHA-256 above. If the two do not match, download it again. That
+                checksum is the only integrity check we offer: there is no signature on this build yet, so the SHA-256
+                is the thing to trust or not trust.
               </p>
               <div class="space-y-2 text-[13px] font-mono text-stone-700">
                 <p class="bg-white border border-[#E8E1D3] rounded-lg px-3 py-2 break-all">certutil -hashfile {build.file} SHA256</p>
@@ -396,7 +379,8 @@ const schemaJson = {
               <p class="font-semibold text-neutral-950 mb-1">Answer setup and you are on the desktop</p>
               <p class="text-sm text-stone-600 leading-relaxed">
                 Setup asks for your language and time zone, then the Salow OS desktop comes up. The Start button sits at
-                the bottom of the screen. Nothing is written to your own disk by this build.
+                the bottom of the screen. If it ever asks you about a disk, stop and read the question before you answer
+                it.
               </p>
             </div>
           </li>
