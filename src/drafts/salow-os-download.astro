@@ -38,6 +38,10 @@ const build = {
 
 const ready = build.url !== "";
 
+// RE-READ THIS CARD ON THE DAY THE PAGE PUBLISHES. "It has never run on a real PC"
+// is true today and will be false the moment the two-laptop test happens. If it has
+// happened, this card becomes the machine and the date, and it is the strongest line
+// on the page. Do not carry it forward unread.
 const lead = {
   name: "It has never run on a real PC",
   checked: "11 December 2026",
@@ -89,12 +93,6 @@ const works = [
 
 const notYet = [
   {
-    name: "Apps loaded from the store break after one saving boot",
-    checked: "11 December 2026",
-    detail:
-      "The loader reads 178,621 bytes for a 111,976 byte file, because it reads the store as text. That is the bug being fixed.",
-  },
-  {
     name: "It cannot read the files on a USB stick",
     checked: "11 December 2026",
     detail:
@@ -135,11 +133,6 @@ const notYet = [
     name: "The file store has one in-place slot and no checksum",
     checked: "11 December 2026",
     detail: "A save overwrites in place, and nothing verifies what was written.",
-  },
-  {
-    name: "Memory at 512 MB and 1 GB is not verified yet",
-    checked: "11 December 2026",
-    detail: "Neither has been measured on this build.",
   },
 ];
 
