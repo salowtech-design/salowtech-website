@@ -7,12 +7,16 @@ import Layout from "../layouts/Layout.astro";
 import Breadcrumb from "../components/Breadcrumb.astro";
 import { pagesSEO } from "../lib/seo";
 import { getServicesHubSchema } from "../lib/schema";
+import { faqsData, getFAQPageSchema } from "../lib/faqs";
 
 const seo = pagesSEO.services;
 const title = seo.title;
 const description = seo.description;
 const canonicalPath = seo.canonicalPath;
+const servicesFaqs = faqsData.services ?? [];
 const schemaJson = getServicesHubSchema();
+const faqSchema = getFAQPageSchema("services", "https://salowtech.com/services");
+if (faqSchema) schemaJson["@graph"].push(faqSchema);
 
 const servicesList = [
   {
@@ -230,5 +234,42 @@ const servicesList = [
       </div>
     </div>
   </section>
+  <!-- Services FAQ (visible answers, matching FAQPage schema) -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20" aria-labelledby="services-faq-title">
+    <div class="max-w-3xl">
+    <div class="mb-8">
+      <span class="text-xs font-semibold uppercase tracking-widest text-[#7D3024] block mb-2">Common questions</span>
+      <h2 id="services-faq-title" class="text-2xl sm:text-3xl font-serif text-neutral-950 font-normal tracking-tight">
+        Questions about working with Salowtech
+      </h2>
+    </div>
+    <div class="svc-faq-list">
+      {servicesFaqs.map((item) => (
+        <div class="svc-faq-item">
+          <h3 class="text-base sm:text-lg font-semibold text-neutral-950 leading-snug">{item.question}</h3>
+          <p class="mt-2 text-sm sm:text-[15px] text-stone-600 leading-relaxed">{item.answer}</p>
+        </div>
+      ))}
+    </div>
+    </div>
+  </section>
 </Layout>
 
+<style>
+  .svc-faq-list {
+    border-top: 1px solid #e8e1d3;
+  }
+  .svc-faq-item {
+    padding: 1.75rem 0;
+    border-bottom: 1px solid #e8e1d3;
+  }
+  .svc-faq-item:last-child {
+    border-bottom: none;
+  }
+  .svc-faq-item h3 {
+    margin: 0;
+  }
+  .svc-faq-item p {
+    margin: 0.5rem 0 0;
+  }
+</style>

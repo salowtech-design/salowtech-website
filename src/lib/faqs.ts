@@ -227,6 +227,38 @@ export const faqsData: Record<string, FAQEntry[]> = {
       answer: "Ownership, handover, pre-existing components, open-source licenses and ongoing costs are set out in the signed project agreement. Do not assume all third-party rights can be transferred."
     }
   ],
+  services: [
+    {
+      question: "What services does Salowtech offer?",
+      answer:
+        "Salowtech works on seven areas: web development, mobile apps, CRM, ERP, HRM and payroll, AI voice assistants, and technical SEO. Each project is scoped separately, so a typical engagement starts with one or two of these and grows from there."
+    },
+    {
+      question: "Where is Salowtech based, and do you work with clients outside Surat?",
+      answer:
+        "Salowtech (Salow Technologies) is based in Varachha, Surat, Gujarat, India. Work is done remotely for businesses across India and overseas, with calls and screen sharing for reviews. On-site visits are arranged separately when a project needs them."
+    },
+    {
+      question: "How much does custom software cost?",
+      answer:
+        "There is no fixed price list, because two projects with the same page count can differ by years of maintenance. After a discovery call you get a written scope, timeline and quote. Hosting, domains, payment gateway fees and app store accounts are usually billed by those providers directly."
+    },
+    {
+      question: "How long does a project take?",
+      answer:
+        "Timelines depend on scope, integrations, content readiness and how quickly feedback comes back. The proposal sets milestones and what each one depends on, so the launch date is tied to agreed work rather than a guess."
+    },
+    {
+      question: "Who owns the code and the data?",
+      answer:
+        "Ownership, handover and any third-party or open-source components are set out in the signed project agreement. Where a service runs on your own accounts, those accounts stay in your name."
+    },
+    {
+      question: "How do I start a project with Salowtech?",
+      answer:
+        "Send a short brief through the contact page or WhatsApp, including what the software should do and any deadline. You get a reply with the questions that matter, then a call, then a written proposal."
+    }
+  ],
   testimonials: [
     {
       question: "What services do you offer?",
