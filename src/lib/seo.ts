@@ -27,6 +27,13 @@ export const pagesSEO: Record<string, PageSEO> = {
     keywords:
       "Salow Technologies, Salowtech, Salow Tech, sovereign software engineering, custom CRM development, enterprise ERP development, Surat software company"
   },
+  surat: {
+    title: "Software Development Company in Surat | Salowtech",
+    description:
+      "Salowtech (Salow Technologies) is a software studio in Varachha, Surat, building custom web platforms, mobile apps, CRM, ERP, HRM and payroll, AI voice assistants and technical SEO for businesses in Surat and across India.",
+    canonicalPath: "/software-development-company-surat",
+    h1: "Software development company in Surat"
+  },
   services: {
     title: "Software Development Services | Salowtech",
     description:

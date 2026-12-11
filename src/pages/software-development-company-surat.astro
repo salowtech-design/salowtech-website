@@ -1,0 +1,265 @@
+---
+/**
+ * Surat landing page
+ * Purpose: Local landing page for "software company in Surat" style searches, linking every
+ *          service page and the /services hub. Facts only: locality, services, how work is run.
+ * Consumers: none (leaf page).
+ * Backend/API: None.
+ */
+import Layout from "../layouts/Layout.astro";
+import Breadcrumb from "../components/Breadcrumb.astro";
+import { pagesSEO } from "../lib/seo";
+import { faqsData, getFAQPageSchema } from "../lib/faqs";
+import { getBreadcrumbList, getServiceSchema, getOrganizationEntity } from "../lib/schema";
+import { siteConfig } from "../lib/site";
+
+const seo = pagesSEO.surat;
+const schemaJson = {
+  "@context": "https://schema.org",
+  "@graph": [
+    getOrganizationEntity(),
+    {
+      "@type": "WebPage",
+      "@id": `${siteConfig.siteUrl}/software-development-company-surat#webpage`,
+      url: `${siteConfig.siteUrl}/software-development-company-surat`,
+      name: seo.title,
+      description: seo.description,
+      isPartOf: { "@id": `${siteConfig.siteUrl}/#website` },
+      about: { "@id": `${siteConfig.siteUrl}/#organization` }
+    },
+    getBreadcrumbList([
+      { name: "Home", url: `${siteConfig.siteUrl}/` },
+      { name: "Software development company in Surat", url: `${siteConfig.siteUrl}/software-development-company-surat` }
+    ]),
+    getFAQPageSchema("surat", `${siteConfig.siteUrl}/software-development-company-surat`)
+  ].filter(Boolean)
+};
+
+const suratFaqs = faqsData.surat ?? [];
+
+const services = [
+  { title: "Web development", path: "/web-development", note: "Sites, portals and web apps" },
+  { title: "Mobile app development", path: "/mobile-app-development", note: "Android and iOS" },
+  { title: "CRM development", path: "/crm-development", note: "Leads, sales and follow-up" },
+  { title: "ERP development", path: "/erp-development", note: "Inventory, accounts, purchase" },
+  { title: "HRM and payroll", path: "/hrm-payroll", note: "Attendance, leave, salary" },
+  { title: "AI voice assistant", path: "/ai-voice-assistant", note: "Calls and enquiry handling" },
+  { title: "SEO and growth", path: "/seo-and-growth", note: "Technical SEO and search content" }
+];
+
+const fit = [
+  {
+    title: "Trading and textile businesses",
+    body: "Order books, party ledgers, job-work tracking and dispatch records usually live across three spreadsheets and a WhatsApp group. One system can hold the order, the rate, the delivery and the payment status in the same place."
+  },
+  {
+    title: "Diamond, jewellery and chemical units",
+    body: "Lot-wise costing, wastage, karigar or batch records and multi-warehouse stock are the parts a generic package handles badly. These are the parts worth building to your process."
+  },
+  {
+    title: "Clinics, coaching and service businesses",
+    body: "Appointment or admission records, fee collection, reminders and follow-up are small enough to fit one system, and the difference between a spreadsheet and a system shows up in week two."
+  },
+  {
+    title: "Exporters and manufacturers",
+    body: "Quotation versions, purchase orders, vendor rates and dispatch documentation need an audit trail. If a buyer asks what changed and when, the answer should take a click, not a search through mail."
+  }
+];
+
+const process = [
+  { step: "1", title: "One call", body: "You describe the workflow that hurts. We ask what the system must record, who touches it, and what happens today." },
+  { step: "2", title: "Written scope", body: "You get scope, milestones, timeline and a quote in writing before any work starts. Third-party costs such as hosting or payment gateways are listed separately." },
+  { step: "3", title: "Build in stages", body: "The first usable version covers the core workflow. You review it on your own data, and the next stage starts from what you found." },
+  { step: "4", title: "Handover", body: "Code, accounts and documentation are handed over as the agreement sets out. Training and support terms are part of the same document." }
+];
+---
+
+<Layout
+  title={seo.title}
+  description={seo.description}
+  canonicalPath={seo.canonicalPath}
+  activePath="/software-development-company-surat"
+  showChatbot={true}
+  showPreFooterCTA={true}
+  schemaJson={schemaJson}
+>
+  <Breadcrumb currentPage="Surat" />
+
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-32 sm:pt-40 pb-14">
+    <div class="max-w-3xl">
+      <span class="text-xs font-semibold uppercase tracking-widest text-[#7D3024] block mb-3">
+        Varachha, Surat, Gujarat
+      </span>
+      <h1 class="text-3xl sm:text-5xl font-serif text-neutral-950 font-normal tracking-tight leading-tight mb-5">
+        Software development company in Surat
+      </h1>
+      <p class="text-stone-600 text-base sm:text-lg leading-relaxed">
+        Salowtech (Salow Technologies) is a software studio based in Varachha, Surat. We build custom software for
+        businesses here and across India: web platforms, mobile apps, CRM, ERP, HRM and payroll, AI voice assistants and
+        technical SEO. Work is done remotely day to day, with calls for reviews and on-site visits when a project needs
+        them.
+      </p>
+      <div class="flex flex-wrap gap-3 mt-8">
+        <a
+          href="/contact-us"
+          class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-neutral-950 hover:bg-neutral-800 text-white text-sm font-semibold tracking-tight transition-all"
+        >
+          <span>Describe your project</span>
+          <span aria-hidden="true">&rarr;</span>
+        </a>
+        <a
+          href="/services"
+          class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white hover:bg-[#F5EFEB] border border-[#E8E1D3] text-neutral-900 text-sm font-semibold tracking-tight transition-all"
+        >
+          <span>All services</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16" aria-labelledby="surat-services-title">
+    <h2 id="surat-services-title" class="text-2xl sm:text-3xl font-serif text-neutral-950 font-normal tracking-tight mb-6">
+      What we build for Surat businesses
+    </h2>
+    <div class="surat-grid">
+      {services.map((svc) => (
+        <a href={svc.path} class="surat-card">
+          <span class="surat-card-title">{svc.title}</span>
+          <span class="surat-card-note">{svc.note}</span>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16" aria-labelledby="surat-fit-title">
+    <h2 id="surat-fit-title" class="text-2xl sm:text-3xl font-serif text-neutral-950 font-normal tracking-tight mb-6">
+      The work local businesses usually bring
+    </h2>
+    <div class="surat-two-col">
+      {fit.map((item) => (
+        <div class="surat-fit">
+          <h3 class="text-base sm:text-lg font-semibold text-neutral-950 mb-2">{item.title}</h3>
+          <p class="text-sm text-stone-600 leading-relaxed">{item.body}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16" aria-labelledby="surat-process-title">
+    <h2 id="surat-process-title" class="text-2xl sm:text-3xl font-serif text-neutral-950 font-normal tracking-tight mb-6">
+      How a project runs
+    </h2>
+    <div class="surat-two-col">
+      {process.map((item) => (
+        <div class="surat-fit">
+          <span class="surat-step">{item.step}</span>
+          <h3 class="text-base sm:text-lg font-semibold text-neutral-950 mb-2">{item.title}</h3>
+          <p class="text-sm text-stone-600 leading-relaxed">{item.body}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20" aria-labelledby="surat-faq-title">
+    <div class="max-w-3xl">
+      <span class="text-xs font-semibold uppercase tracking-widest text-[#7D3024] block mb-2">Common questions</span>
+      <h2 id="surat-faq-title" class="text-2xl sm:text-3xl font-serif text-neutral-950 font-normal tracking-tight mb-2">
+        Working with Salowtech in Surat
+      </h2>
+      <div class="surat-faq-list">
+        {suratFaqs.map((item) => (
+          <div class="surat-faq-item">
+            <h3 class="text-base sm:text-lg font-semibold text-neutral-950 leading-snug">{item.question}</h3>
+            <p class="mt-2 text-sm sm:text-[15px] text-stone-600 leading-relaxed">{item.answer}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .surat-grid {
+    display: grid;
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+    gap: 1rem;
+  }
+  @media (min-width: 640px) {
+    .surat-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 1024px) {
+    .surat-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 640px) {
+    .surat-grid > a:last-child {
+      grid-column: 1 / -1;
+    }
+  }
+  .surat-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    padding: 1.25rem 1.35rem;
+    border: 1px solid #e8e1d3;
+    border-radius: 1rem;
+    background: #fff;
+    text-decoration: none;
+    transition: border-color 150ms ease, box-shadow 150ms ease;
+  }
+  .surat-card:hover {
+    border-color: rgba(125, 48, 36, 0.4);
+    box-shadow: 0 4px 16px -6px rgba(43, 35, 26, 0.18);
+  }
+  .surat-card-title {
+    font-weight: 600;
+    color: #171717;
+    font-size: 0.98rem;
+  }
+  .surat-card:hover .surat-card-title {
+    color: #7d3024;
+  }
+  .surat-card-note {
+    font-size: 0.82rem;
+    color: #78716c;
+  }
+  .surat-two-col {
+    display: grid;
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+    gap: 1.75rem;
+  }
+  @media (min-width: 768px) {
+    .surat-two-col {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  .surat-fit {
+    border-left: 2px solid #e8e1d3;
+    padding-left: 1rem;
+  }
+  .surat-step {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: #7d3024;
+    margin-bottom: 0.4rem;
+  }
+  .surat-faq-list {
+    border-top: 1px solid #e8e1d3;
+    margin-top: 1.5rem;
+  }
+  .surat-faq-item {
+    padding: 1.5rem 0;
+    border-bottom: 1px solid #e8e1d3;
+  }
+  .surat-faq-item h3 {
+    margin: 0;
+  }
+  .surat-faq-item p {
+    margin: 0.5rem 0 0;
+  }
+</style>

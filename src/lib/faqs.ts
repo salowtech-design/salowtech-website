@@ -227,6 +227,28 @@ export const faqsData: Record<string, FAQEntry[]> = {
       answer: "Ownership, handover, pre-existing components, open-source licenses and ongoing costs are set out in the signed project agreement. Do not assume all third-party rights can be transferred."
     }
   ],
+  surat: [
+    {
+      question: "Can we meet in person if our business is in Surat?",
+      answer:
+        "Yes, a meeting in Surat can be arranged by appointment. Day-to-day work runs remotely with calls and screen sharing, which is usually faster than travelling for each review. Visits are agreed per project rather than promised on demand."
+    },
+    {
+      question: "Do you only work with businesses in Surat?",
+      answer:
+        "No. Salowtech is based in Varachha, Surat, and works with businesses across India and overseas. Being in the same city mainly helps with meeting in person and understanding how local trade and manufacturing businesses operate."
+    },
+    {
+      question: "How much does custom software cost for a small business?",
+      answer:
+        "It depends on how much of the workflow the system has to hold. A first version that replaces a few spreadsheets costs far less than a multi-branch ERP. After a call you get a written scope, milestones and a quote, and third-party costs such as hosting or payment gateways are listed separately."
+    },
+    {
+      question: "Can you work with the software and records we already use?",
+      answer:
+        "Usually yes, where the current system can export data or offers an API. Tally exports, Excel sheets, Google Sheets and most accounting or e-commerce platforms can be read. What can and cannot be migrated is checked before the scope is fixed."
+    }
+  ],
   services: [
     {
       question: "What services does Salowtech offer?",
