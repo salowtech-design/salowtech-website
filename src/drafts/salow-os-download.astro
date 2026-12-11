@@ -1,0 +1,439 @@
+---
+/**
+ * Salow OS download page.
+ *
+ * DRAFT. This file lives in src/drafts and is not built or served. It goes to
+ * src/pages/download.astro when the preview build is final.
+ *
+ * Two rules for this page:
+ * 1. Nothing about the build is invented. Every claim in `works` and `notYet`
+ *    was checked in the test machine on the date in `build.checkedOn`, and each
+ *    list must be re-checked against the final build before this page is
+ *    published. When a line stops being true, delete it. Do not soften it.
+ * 2. Every fact that changes with the build (file name, size, checksum, link,
+ *    version, date, and the two lists) lives in the `build` object below. That
+ *    is the only block to edit on release day.
+ */
+import Layout from "../layouts/Layout.astro";
+import desktopFrame from "../drafts/salow-os/hello.png";
+
+const title = "Salow OS preview build: download and put it on a USB stick";
+const description =
+  "The Salow OS preview build, the exact steps to write it to a USB stick and boot it, and a plain list of what works and what does not work on this build yet.";
+const canonicalPath = "/download";
+
+const build = {
+  product: "Salow OS",
+  edition: "Preview build",
+  version: "", // e.g. "3.0 preview 1"
+  checkedOn: "11 December 2026", // date of the test pass the two lists come from
+  releaseDate: "31 December 2026",
+  // Fill these four from the final artifact. While url is empty the page says
+  // the build is not out yet instead of showing a dead download button.
+  url: "",
+  file: "salow-os-preview.iso",
+  size: "",
+  sha256: "",
+};
+
+const ready = build.url !== "";
+
+const works = [
+  {
+    name: "It boots in 256 MB of RAM",
+    detail:
+      "The small edition. That is the laptop in the cupboard that stopped keeping up, running again on hardware someone already owns.",
+  },
+  {
+    name: "78 apps launch and draw, and none of them crash",
+    detail:
+      "38 of them take real typing and clicking: Writer, Notes, Calculator, Files, Settings, Terminal, Expense and Contacts among them.",
+  },
+  {
+    name: "It loads real websites in its own engine",
+    detail:
+      "Wikipedia, BBC, CNN and Apple render in Salow's browser engine. It is not a wrapper around someone else's browser.",
+  },
+  {
+    name: "Eleven Indian scripts render out of the box",
+    detail:
+      "Hindi, Marathi, Bengali, Tamil, Telugu, Kannada, Malayalam, Gujarati, Punjabi, Odia and Sinhala, on the 256 MB build. Arabic, Persian, Urdu, Hebrew, Chinese, Japanese, Korean and Thai render too.",
+  },
+  {
+    name: "It runs C programs and Linux programs",
+    detail:
+      "A C program built against Salow's own C library runs on it, and the Linux program runner works on the 256 MB build.",
+  },
+  {
+    name: "The desktop is drawn by Salow's own code",
+    detail:
+      "Start menu, dock, window snapping, Alt+Tab, a lock screen and a power menu. The shortcuts sit where Windows put them.",
+  },
+  {
+    name: "Fourteen accessibility apps ship inside it",
+    detail:
+      "Narrator, Magnifier, Captions, Contrast Checker, Focus Outline, Sticky Keys and Pointing Assist are among them.",
+  },
+  {
+    name: "The Store and Installer work inside the OS",
+    detail: "They download an app, check its checksum, install it, and remove it again.",
+  },
+  {
+    name: "It boots from a USB stick on a real PC",
+    detail: "Plugged into a real machine, it starts from the stick and finds its own data disk there.",
+  },
+];
+
+const notYet = [
+  {
+    name: "Wi-Fi, Bluetooth, sound and camera drivers are not in this build",
+    detail:
+      "Apps that need a microphone, a speaker or a camera open, but they cannot do their job. Plug in a wired network connection.",
+  },
+  {
+    name: "Windows and Mac programs do not run on it",
+    detail: "Linux programs run through the Linux runner. Windows support is a long way off, and Mac apps further.",
+  },
+  {
+    name: "There is no dual boot",
+    detail: "There is no boot menu that keeps another system on the same machine. This build boots from the stick.",
+  },
+  {
+    name: "Nobody has used it as a daily machine on real hardware",
+    detail:
+      "Everything on this page was checked in the test machine, and it has booted from a USB stick on a real PC. That is not the same as a week of real work.",
+  },
+  {
+    name: "The 256 MB edition has no browser",
+    detail: "That was a deliberate call. The browser needs 1 GB or more, so it lives in the larger build.",
+  },
+  {
+    name: "Voice Control and Voice Typing cannot transcribe yet",
+    detail: "Both apps open. Neither can hear you until the audio driver lands.",
+  },
+  {
+    name: "Large saves were failing in the last check",
+    detail: "Saving a file of about 8 MB or more failed, and that is being fixed. Keep anything you care about somewhere else.",
+  },
+];
+
+const requirements = [
+  "A 64-bit PC that can boot from a USB stick.",
+  "A USB stick bigger than the file below, with nothing on it you want to keep. Writing the image erases it.",
+  "256 MB of RAM for the small edition, and 1 GB or more if you want the browser.",
+  "A machine you can afford to experiment on. This build has no dual boot, so it does not sit alongside another system.",
+];
+
+const schemaJson = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      name: build.product,
+      applicationCategory: "OperatingSystem",
+      operatingSystem: "PC (x86-64)",
+      description:
+        "Salow OS is a desktop operating system with its own kernel, its own C library and its own browser engine, built by Salow Technologies.",
+      ...(build.version ? { softwareVersion: build.version } : {}),
+      ...(build.releaseDate ? { datePublished: build.releaseDate } : {}),
+      publisher: { "@type": "Organization", name: "Salow Technologies", url: "https://salowtech.com" },
+    },
+  ],
+};
+---
+
+<Layout
+  title={title}
+  description={description}
+  canonicalPath={canonicalPath}
+  activePath={canonicalPath}
+  showChatbot={true}
+  showPreFooterCTA={false}
+  schemaJson={schemaJson}
+>
+  <main class="bg-[#FDFBF8]">
+    <!-- Hero -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 sm:pt-36 pb-14">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+        <div class="lg:col-span-7">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FAF3F1] border border-[#E8D2CF] text-[#7D3024] text-xs font-semibold uppercase tracking-wider mb-5">
+            <span class="w-2 h-2 rounded-full bg-[#7D3024]"></span>
+            <span>{build.product} &middot; {build.edition}</span>
+          </div>
+
+          <h1 class="text-3xl sm:text-5xl font-serif text-neutral-950 font-normal tracking-tight mb-5 leading-tight">
+            Get the {build.product} preview build
+          </h1>
+
+          <p class="text-stone-700 text-base sm:text-lg leading-relaxed mb-4">
+            {build.product} is a desktop operating system with its own kernel, its own C library and its own browser
+            engine, built by Salow Technologies in Surat. It is not a Linux distribution with a new face on it.
+          </p>
+          <p class="text-stone-600 text-sm sm:text-base leading-relaxed mb-8">
+            This is the preview build. It boots, it draws its own desktop, and most of its apps open and respond. It is
+            not ready to be the only system on a machine you depend on, and the two lists below say exactly where the
+            line is.
+          </p>
+
+          {ready ? (
+            <div class="mb-6">
+              <a
+                href={build.url}
+                class="inline-flex items-center gap-3 px-7 py-4 rounded-full bg-[#7D3024] hover:bg-[#5C2017] text-white text-base font-semibold tracking-tight transition-all shadow-sm"
+              >
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v11m0 0l-4-4m4 4l4-4M4 19h16" />
+                </svg>
+                <span>Download the ISO</span>
+                {build.size ? <span class="text-white/70 text-sm font-normal">{build.size}</span> : null}
+              </a>
+            </div>
+          ) : (
+            <div class="mb-6">
+              <div class="inline-flex items-center gap-3 px-7 py-4 rounded-full bg-[#EFEAE1] text-stone-500 text-base font-semibold tracking-tight cursor-default">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 2M12 3a9 9 0 100 18 9 9 0 000-18z" />
+                </svg>
+                <span>The build lands on {build.releaseDate}</span>
+              </div>
+            </div>
+          )}
+
+          <dl class="max-w-xl border-y border-[#E8E1D3] divide-y divide-[#EFEAE1] text-sm">
+            <div class="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-4 py-2.5">
+              <dt class="text-[11px] uppercase tracking-wider text-stone-400 sm:w-24 shrink-0">File</dt>
+              <dd class="text-stone-800 font-mono text-[13px] break-all">{build.file}</dd>
+            </div>
+            <div class="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-4 py-2.5">
+              <dt class="text-[11px] uppercase tracking-wider text-stone-400 sm:w-24 shrink-0">Version</dt>
+              <dd class="text-stone-800 font-mono text-[13px]">{build.version || "set on release"}</dd>
+            </div>
+            <div class="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-4 py-2.5">
+              <dt class="text-[11px] uppercase tracking-wider text-stone-400 sm:w-24 shrink-0">Size</dt>
+              <dd class="text-stone-800 font-mono text-[13px]">{build.size || "set on release"}</dd>
+            </div>
+            <div class="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-4 py-2.5">
+              <dt class="text-[11px] uppercase tracking-wider text-stone-400 sm:w-24 shrink-0">SHA-256</dt>
+              <dd class="text-stone-800 font-mono text-[13px] break-all">
+                {build.sha256 || "set on release, then check it after you download"}
+              </dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="lg:col-span-5">
+          <figure class="rounded-3xl overflow-hidden border border-[#E8E1D3] bg-white shadow-[0_20px_50px_-20px_rgba(43,35,26,0.25)]">
+            <img
+              src={desktopFrame.src}
+              width="1280"
+              height="800"
+              alt="The Salow OS desktop in the test machine: app icons down the left of a pastel wallpaper, an open window titled Hello from Salow OS showing processor and memory readings, and the Start button at the bottom"
+              fetchpriority="high"
+              decoding="async"
+              class="w-full h-auto block"
+            />
+            <figcaption class="px-4 py-3 text-xs text-stone-500 border-t border-[#EFEAE1]">
+              The desktop in the test machine, {build.checkedOn}.
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Works / does not work -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+      <div class="mb-8 max-w-3xl">
+        <span class="text-xs font-semibold uppercase tracking-widest text-[#7D3024] block mb-2">
+          Straight answer first
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-serif text-neutral-950 font-normal tracking-tight">
+          What works, and what does not
+        </h2>
+        <p class="mt-3 text-sm sm:text-base text-stone-600 leading-relaxed">
+          Both lists were checked in the test machine on {build.checkedOn}. Where a line says something is missing, it
+          is missing from the build you are about to download, not planned for it.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+        <div class="bg-white rounded-3xl p-7 sm:p-8 border border-[#E8E1D3] shadow-[0_4px_20px_-4px_rgba(43,35,26,0.04)]">
+          <div class="flex items-center gap-2.5 mb-5">
+            <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-[#EDF3EC] text-[#2F6B3A]">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
+              </svg>
+            </span>
+            <h3 class="text-lg sm:text-xl font-bold text-neutral-950">What works on this build</h3>
+          </div>
+          <ul class="space-y-4">
+            {works.map((item) => (
+              <li class="border-t border-stone-100 pt-4 first:border-0 first:pt-0">
+                <p class="text-sm font-semibold text-neutral-950 leading-snug">{item.name}</p>
+                <p class="mt-1 text-sm text-stone-600 leading-relaxed">{item.detail}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="bg-white rounded-3xl p-7 sm:p-8 border border-[#E8E1D3] shadow-[0_4px_20px_-4px_rgba(43,35,26,0.04)]">
+          <div class="flex items-center gap-2.5 mb-5">
+            <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-[#FAF3F1] text-[#7D3024]">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </span>
+            <h3 class="text-lg sm:text-xl font-bold text-neutral-950">What does not work yet</h3>
+          </div>
+          <ul class="space-y-4">
+            {notYet.map((item) => (
+              <li class="border-t border-stone-100 pt-4 first:border-0 first:pt-0">
+                <p class="text-sm font-semibold text-neutral-950 leading-snug">{item.name}</p>
+                <p class="mt-1 text-sm text-stone-600 leading-relaxed">{item.detail}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- USB steps -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+      <div class="rounded-3xl bg-[#FAF7F2] border border-[#E8E1D3] p-7 sm:p-10 lg:p-12">
+        <div class="max-w-3xl mb-8">
+          <span class="text-xs font-semibold uppercase tracking-widest text-[#7D3024] block mb-2">Five steps</span>
+          <h2 class="text-2xl sm:text-3xl font-serif text-neutral-950 font-normal tracking-tight">
+            Put it on a USB stick
+          </h2>
+          <p class="mt-3 text-sm sm:text-base text-stone-600 leading-relaxed">
+            You need a USB stick and a PC. Nothing gets installed over your own system, and nothing on the stick
+            survives the write.
+          </p>
+        </div>
+
+        <ol class="space-y-6 max-w-4xl">
+          <li class="flex gap-4">
+            <span class="shrink-0 w-8 h-8 rounded-full bg-[#7D3024] text-white text-sm font-bold flex items-center justify-center">1</span>
+            <div class="min-w-0">
+              <p class="font-semibold text-neutral-950 mb-1">Download the file and check it</p>
+              <p class="text-sm text-stone-600 leading-relaxed mb-3">
+                Save <span class="font-mono text-[13px] text-stone-800">{build.file}</span> somewhere you can find it,
+                then compare its checksum with the SHA-256 above. If the two do not match, download it again.
+              </p>
+              <div class="space-y-2 text-[13px] font-mono text-stone-700">
+                <p class="bg-white border border-[#E8E1D3] rounded-lg px-3 py-2 break-all">certutil -hashfile {build.file} SHA256</p>
+                <p class="text-xs font-sans text-stone-500 -mt-1">Windows</p>
+                <p class="bg-white border border-[#E8E1D3] rounded-lg px-3 py-2 break-all">shasum -a 256 {build.file}</p>
+                <p class="text-xs font-sans text-stone-500 -mt-1">macOS</p>
+                <p class="bg-white border border-[#E8E1D3] rounded-lg px-3 py-2 break-all">sha256sum {build.file}</p>
+                <p class="text-xs font-sans text-stone-500 -mt-1">Linux</p>
+              </div>
+            </div>
+          </li>
+
+          <li class="flex gap-4">
+            <span class="shrink-0 w-8 h-8 rounded-full bg-[#7D3024] text-white text-sm font-bold flex items-center justify-center">2</span>
+            <div class="min-w-0">
+              <p class="font-semibold text-neutral-950 mb-1">Plug in the USB stick</p>
+              <p class="text-sm text-stone-600 leading-relaxed">
+                Everything on that stick will be erased. Copy anything you want to keep somewhere else first.
+              </p>
+            </div>
+          </li>
+
+          <li class="flex gap-4">
+            <span class="shrink-0 w-8 h-8 rounded-full bg-[#7D3024] text-white text-sm font-bold flex items-center justify-center">3</span>
+            <div class="min-w-0">
+              <p class="font-semibold text-neutral-950 mb-1">Write the image to the stick</p>
+              <div class="mt-3 space-y-4">
+                <div>
+                  <p class="text-sm font-semibold text-neutral-900">Any system: balenaEtcher</p>
+                  <p class="text-sm text-stone-600 leading-relaxed">
+                    Install it from balena.io, click <em>Flash from file</em>, choose the ISO, choose the stick, then
+                    <em>Flash</em>. It verifies the write when it finishes.
+                  </p>
+                </div>
+                <div>
+                  <p class="text-sm font-semibold text-neutral-900">Windows: Rufus</p>
+                  <p class="text-sm text-stone-600 leading-relaxed">
+                    Choose the stick under <em>Device</em>, choose the ISO under <em>Boot selection</em>, leave the
+                    partition scheme on GPT for a UEFI machine, then <em>Start</em>. If it offers to download extra
+                    files, decline.
+                  </p>
+                </div>
+                <div>
+                  <p class="text-sm font-semibold text-neutral-900">Linux or macOS: dd</p>
+                  <p class="text-sm text-stone-600 leading-relaxed mb-2">
+                    Find the stick's device name first with <span class="font-mono text-[13px]">lsblk</span> on Linux or
+                    <span class="font-mono text-[13px]"> diskutil list</span> on macOS. Getting this name wrong erases
+                    the wrong disk, so read it twice.
+                  </p>
+                  <p class="bg-white border border-[#E8E1D3] rounded-lg px-3 py-2 text-[13px] font-mono text-stone-700 break-all">
+                    sudo dd if={build.file} of=/dev/sdX bs=4M status=progress oflag=sync
+                  </p>
+                  <p class="text-xs text-stone-500 mt-1">
+                    On macOS use <span class="font-mono">/dev/rdiskN</span> in place of <span class="font-mono">/dev/sdX</span>.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </li>
+
+          <li class="flex gap-4">
+            <span class="shrink-0 w-8 h-8 rounded-full bg-[#7D3024] text-white text-sm font-bold flex items-center justify-center">4</span>
+            <div class="min-w-0">
+              <p class="font-semibold text-neutral-950 mb-1">Boot the PC from the stick</p>
+              <p class="text-sm text-stone-600 leading-relaxed">
+                Leave the stick plugged in and restart. Open the boot menu as the machine starts: F12 on most, F11, F9
+                or Esc on others, and Del or F2 opens the firmware settings if you need it. Pick the USB stick. If the
+                machine boots straight into your own system, the boot menu key was missed, so restart and try again.
+              </p>
+            </div>
+          </li>
+
+          <li class="flex gap-4">
+            <span class="shrink-0 w-8 h-8 rounded-full bg-[#7D3024] text-white text-sm font-bold flex items-center justify-center">5</span>
+            <div class="min-w-0">
+              <p class="font-semibold text-neutral-950 mb-1">Answer setup and you are on the desktop</p>
+              <p class="text-sm text-stone-600 leading-relaxed">
+                Setup asks for your language and time zone, then the Salow OS desktop comes up. The Start button sits at
+                the bottom of the screen. Nothing is written to your own disk by this build.
+              </p>
+            </div>
+          </li>
+        </ol>
+
+        <div class="mt-10 pt-6 border-t border-[#E8E1D3] max-w-4xl">
+          <h3 class="text-sm font-bold uppercase tracking-wider text-[#7D3024] mb-3">What you need</h3>
+          <ul class="space-y-2.5">
+            {requirements.map((item) => (
+              <li class="flex items-start gap-2.5 text-sm text-stone-700">
+                <span class="w-1.5 h-1.5 rounded-full bg-[#7D3024] shrink-0 mt-2"></span>
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- If it does not boot -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-24">
+      <div class="max-w-3xl">
+        <h2 class="text-xl sm:text-2xl font-serif text-neutral-950 font-normal tracking-tight mb-3">
+          If it does not boot
+        </h2>
+        <p class="text-sm sm:text-base text-stone-600 leading-relaxed mb-5">
+          Tell us what the machine did: the make and model, whether the stick appeared in the boot menu, and the last
+          thing on the screen. That is enough for us to tell you whether it is this build or the machine.
+        </p>
+        <a
+          href="/contact-us"
+          class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-neutral-950 hover:bg-neutral-800 text-white text-sm font-semibold tracking-tight transition-all"
+        >
+          <span>Tell us what happened</span>
+          <span aria-hidden="true">&rarr;</span>
+        </a>
+      </div>
+    </section>
+  </main>
+</Layout>
