@@ -7,7 +7,7 @@ readTime: "6min read"
 date: "July 14, 2026"
 author:
   name: "Saladi Siddharth"
-  role: "Database Systems & High-Throughput Financial Architecture"
+  role: "Founder, Salowtech"
   avatar: "/assets/salowtech_mascot_3d.png"
 image: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1200&q=80"
 keyTakeaways:

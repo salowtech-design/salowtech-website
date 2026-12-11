@@ -7,7 +7,7 @@ readTime: "6min read"
 date: "September 18, 2026"
 author:
   name: "Saladi Siddharth"
-  role: "Sovereign Architecture & Mobile Systems"
+  role: "Founder, Salowtech"
   avatar: "/assets/salowtech_mascot_3d.png"
 image: "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=1200&q=80"
 keyTakeaways:

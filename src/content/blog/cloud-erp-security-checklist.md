@@ -7,7 +7,7 @@ readTime: "6min read"
 date: "July 28, 2026"
 author:
   name: "Saladi Siddharth"
-  role: "Sovereign Systems & Cloud Security"
+  role: "Founder, Salowtech"
   avatar: "/assets/salowtech_mascot_3d.png"
 image: "https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=1200&q=80"
 keyTakeaways:

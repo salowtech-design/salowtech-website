@@ -7,7 +7,7 @@ readTime: "6min read"
 date: "September 17, 2026"
 author:
   name: "Saladi Siddharth"
-  role: "Revenue Architecture & CRM Systems"
+  role: "Founder, Salowtech"
   avatar: "/assets/salowtech_mascot_3d.png"
 image: "https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=1200&q=80"
 keyTakeaways:

@@ -7,7 +7,7 @@ readTime: "6min read"
 date: "September 28, 2026"
 author:
   name: "Saladi Siddharth"
-  role: "Frontend Architecture & Conversion Systems"
+  role: "Founder, Salowtech"
   avatar: "/assets/salowtech_mascot_3d.png"
 image: "https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?auto=format&fit=crop&w=1200&q=80"
 keyTakeaways:
