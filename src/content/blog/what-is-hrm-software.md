@@ -6,7 +6,7 @@ categoryPill: "HRM & People"
 readTime: "6min read"
 date: "October 20, 2026"
 author:
-  name: "Salowtech Engineering"
+  name: "Saladi Siddharth"
   role: "Workforce Systems & Enterprise HRM Architecture"
   avatar: "/assets/salowtech_mascot_3d.png"
 image: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1200&q=80"

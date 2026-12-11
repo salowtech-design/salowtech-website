@@ -6,7 +6,7 @@ categoryPill: "SEO & Growth"
 readTime: "6min read"
 date: "August 17, 2026"
 author:
-  name: "Salowtech Engineering"
+  name: "Saladi Siddharth"
   role: "Search Architecture & Generative Engine Optimization (GEO)"
   avatar: "/assets/salowtech_mascot_3d.png"
 image: "https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?auto=format&fit=crop&w=1200&q=80"

@@ -6,8 +6,8 @@ categoryPill: "Software Planning"
 readTime: "9min read"
 date: "November 30, 2026"
 author:
-  name: "Salowtech Engineering"
-  role: "Business Software & Automation"
+  name: "Saladi Siddharth"
+  role: "Founder, Salowtech"
   avatar: "/assets/salowtech_mascot_3d.png"
 image: "/blog/custom-software-cost-india/cover.webp"
 keyTakeaways:

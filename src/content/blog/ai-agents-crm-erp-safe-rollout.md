@@ -6,8 +6,8 @@ categoryPill: "AI & Automation"
 readTime: "7min read"
 date: "November 21, 2026"
 author:
-  name: "Salowtech Engineering"
-  role: "Business Software & Automation"
+  name: "Saladi Siddharth"
+  role: "Founder, Salowtech"
   avatar: "/assets/salowtech_mascot_3d.png"
 image: ""
 keyTakeaways:

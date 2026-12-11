@@ -85,6 +85,11 @@ export async function handle(request,env,fetcher=fetch){
  if(url.pathname.startsWith('/api/admin/auth/'))return handleIdentityAuth(request,env,fetcher);
  if(url.pathname.startsWith('/api/admin/'))return handleAdmin(request,env,fetcher);
  if(!url.pathname.startsWith('/api/')){
+  // The testimonials page was removed (no client quotes exist yet). Old links and
+  // search results go to the About page rather than a dead 404.
+  if(url.pathname==='/testimonials'||url.pathname==='/testimonials/'){
+   return Response.redirect(new URL('/about-us',url).toString(),301);
+  }
   // Long-cache static assets: /_astro/* files are content-hashed (immutable);
   // /assets/* and root icons change rarely (one week). HTML keeps must-revalidate.
   if(url.pathname.startsWith('/_astro/')||url.pathname.startsWith('/assets/')||/^\/(favicon|apple-touch-icon|site\.webmanifest)/.test(url.pathname)){

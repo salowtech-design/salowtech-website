@@ -90,13 +90,6 @@ export const pagesSEO: Record<string, PageSEO> = {
     canonicalPath: "/about-us",
     h1: "About Us"
   },
-  testimonials: {
-    title: "Testimonials | Salowtech",
-    description:
-      "Client testimonials are coming soon. Contact Salowtech to discuss your software project.",
-    canonicalPath: "/testimonials",
-    h1: "Testimonials"
-  },
   contactUs: {
     title: "Contact Us | Salowtech",
     description:

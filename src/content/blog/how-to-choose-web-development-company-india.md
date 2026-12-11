@@ -6,8 +6,8 @@ categoryPill: "Web Development"
 readTime: "6min read"
 date: "December 2, 2026"
 author:
-  name: "Salowtech Engineering"
-  role: "Business Software & Automation"
+  name: "Saladi Siddharth"
+  role: "Founder, Salowtech"
   avatar: "/assets/salowtech_mascot_3d.png"
 image: ""
 keyTakeaways:

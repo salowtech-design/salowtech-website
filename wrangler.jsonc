@@ -14,6 +14,8 @@
     "binding": "ASSETS",
     "run_worker_first": [
       "/api/*",
+      "/testimonials",
+      "/testimonials/*",
       "/_astro/*",
       "/assets/*",
       "/favicon.ico",

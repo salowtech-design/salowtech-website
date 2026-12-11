@@ -13,8 +13,13 @@ export function getOrganizationEntity() {
     "@type": "Organization",
     "@id": `${siteConfig.siteUrl}/#organization`,
     name: "Salow Technologies",
-    alternateName: ["Salowtech", "Salow Tech", "Salow Technologies India", "Salotech", "Solotech", "Salowtec", "Salo Tech", "Solow Tech"],
+    alternateName: ["Salowtech", "Salow Tech", "Salow Technologies India"],
     slogan: "Your growth, our engineering",
+    founder: {
+      "@type": "Person",
+      name: "Saladi Siddharth",
+      jobTitle: "Founder"
+    },
     email: siteConfig.contact.email,
     knowsAbout: [
       "Web Application Development",
@@ -157,7 +162,6 @@ export function getSiteNavigationElements() {
   const items: [string, string][] = [
     ["Home", "/"],
     ["About Us", "/about-us"],
-    ["Testimonials", "/testimonials"],
     ["Web Development", "/web-development"],
     ["Mobile App Development", "/mobile-app-development"],
     ["ERP Development", "/erp-development"],
@@ -439,38 +443,6 @@ export function getContactSchema() {
   };
 }
 
-export function getTestimonialsSchema() {
-  const url = `${siteConfig.siteUrl}/testimonials`;
-  const faq = null;
-  const graph: any[] = [
-    {
-      "@type": "WebPage",
-      "@id": `${url}#webpage`,
-      url: url,
-      name: "Testimonials | Salowtech",
-      description:
-        "Client testimonials are coming soon.",
-      isPartOf: {
-        "@type": "WebSite",
-        "@id": `${siteConfig.siteUrl}/#website`,
-        url: `${siteConfig.siteUrl}/`,
-        name: "Salowtech"
-      }
-    },
-    getBreadcrumbList([
-      { name: "Home", url: `${siteConfig.siteUrl}/` },
-      { name: "Testimonials", url: url }
-    ]),
-    ...getSiteNavigationElements()
-  ];
-  if (faq) graph.push(faq);
-
-  return {
-    "@context": "https://schema.org",
-    "@graph": graph
-  };
-}
-
 export function getBlogIndexSchema(posts?: any[]) {
   const url = `${siteConfig.siteUrl}/blog`;
   const articleItems =
@@ -598,10 +570,10 @@ export function getBlogPostingSchema(post: any, slug: string) {
     dateModified: modifiedDate,
     inLanguage: "en",
     author: {
-      "@type": "Organization",
-      "@id": `${siteConfig.siteUrl}/#organization`,
-      name: post.data.author?.name || "Salowtech Engineering",
-      url: `${siteConfig.siteUrl}/`
+      "@type": "Person",
+      name: post.data.author?.name || "Saladi Siddharth",
+      jobTitle: post.data.author?.role || "Founder",
+      url: `${siteConfig.siteUrl}/about-us`
     },
     publisher: {
       "@type": "Organization",

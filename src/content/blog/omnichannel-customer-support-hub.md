@@ -6,7 +6,7 @@ categoryPill: "Customer Experience"
 readTime: "6min read"
 date: "August 12, 2026"
 author:
-  name: "Salowtech Engineering"
+  name: "Saladi Siddharth"
   role: "Omnichannel Architecture & Communication Infrastructure"
   avatar: "/assets/salowtech_mascot_3d.png"
 image: "https://images.unsplash.com/photo-1534536281715-e28d76689b4d?auto=format&fit=crop&w=1200&q=80"

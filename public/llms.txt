@@ -1,7 +1,7 @@
 # Salowtech (Salow Technologies)
 
 > Software development and business workflow services. Project scope, costs, rights, timelines and support need a written agreement.
-> Name variants: Salowtech is sometimes searched as Salotech, Solotech, Salow Tech, Salo Tech, Solow Tech or Salowtec. Other companies use the names Salotech and Solotech; this studio is not affiliated with them.
+> Other companies trade under similar-sounding names; this studio is not affiliated with them.
 
 ## Services
 - [All services](https://salowtech.com/services)
@@ -16,7 +16,6 @@
 ## Company and website
 - [About](https://salowtech.com/about-us)
 - [Contact](https://salowtech.com/contact-us)
-- [Testimonials, coming soon](https://salowtech.com/testimonials)
 - [Blog](https://salowtech.com/blog)
 - [Privacy](https://salowtech.com/privacy-policy)
 - [Terms](https://salowtech.com/terms-and-conditions)

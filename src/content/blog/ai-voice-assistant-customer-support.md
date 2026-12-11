@@ -6,7 +6,7 @@ categoryPill: "Conversational AI"
 readTime: "6min read"
 date: "September 04, 2026"
 author:
-  name: "Salowtech Engineering"
+  name: "Saladi Siddharth"
   role: "Conversational AI & Telephony Infrastructure"
   avatar: "/assets/salowtech_mascot_3d.png"
 image: "https://images.unsplash.com/photo-1589254065878-42c9da997008?auto=format&fit=crop&w=1200&q=80"
