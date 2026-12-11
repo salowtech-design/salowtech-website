@@ -97,6 +97,35 @@ import assets from '../generated/assets.json';
 
               <div class="flex flex-col space-y-0.5">
                 <a
+                  href="/salow-os"
+                  class={`flex items-center gap-3.5 px-3 py-2.5 rounded-xl hover:bg-[#F5EFEB] text-left transition-colors duration-150 group/item ${activePath === "/salow-os" ? "bg-[#F5EFEB]" : ""}`}
+                >
+                  <div class="w-6 flex items-center justify-center text-[#7D3024] flex-shrink-0">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <rect
+                        x="2.5"
+                        y="4"
+                        width="19"
+                        height="13"
+                        rx="2.5"
+                        stroke-width="1.8"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M8 20.5h8" />
+                    </svg>
+                  </div>
+                  <div class="flex flex-col">
+                    <span class="text-sm font-semibold text-neutral-900 group-hover/item:text-[#7D3024] transition-colors leading-tight">
+                      Salow OS
+                    </span>
+                    <span class="text-xs text-neutral-500 font-normal mt-0.5 leading-snug">
+                      Our own operating system
+                    </span>
+                  </div>
+                </a>
+
+                <a
                   href="/about-us"
                   class={`flex items-center gap-3.5 px-3 py-2.5 rounded-xl hover:bg-[#F5EFEB] text-left transition-colors duration-150 group/item ${activePath === "/about-us" ? "bg-[#F5EFEB]" : ""}`}
                 >
@@ -119,6 +148,7 @@ import assets from '../generated/assets.json';
                     </span>
                   </div>
                 </a>
+
 
               </div>
             </div>
@@ -489,6 +519,9 @@ import assets from '../generated/assets.json';
           </svg>
         </button>
         <div class="mobile-accordion-panel hidden pb-3.5 pl-2 space-y-1">
+          <a href="/salow-os" class="block py-2.5 text-[15px] text-neutral-700 hover:text-[#7D3024] font-medium transition-colors">
+            Salow OS
+          </a>
           <a href="/about-us" class="block py-2.5 text-[15px] text-neutral-700 hover:text-[#7D3024] font-medium transition-colors">
             About Us
           </a>

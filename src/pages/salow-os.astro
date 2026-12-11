@@ -1,0 +1,809 @@
+---
+/**
+ * Salow OS product page.
+ * Every sentence here is one of three things: something a frame shows,
+ * something checked in the test machine on 11 December 2026, or a statement
+ * about what the page and the OS are. There is no download, no install date
+ * and no app count, because none of those can be pointed at a frame.
+ */
+import Layout from "../layouts/Layout.astro";
+
+const title = "Salow OS · A desktop operating system written from the kernel up";
+const description =
+  "Salow OS has its own kernel, its own C library and its own browser engine, and it boots in 256 MB of RAM. Not a Linux distribution with a new face on it. Join the waitlist to hear when there is a build.";
+const canonicalPath = "/salow-os";
+
+const layers = [
+  {
+    name: "Apps",
+    tag: "what you see",
+    line: "Each app is a separate program the OS loads from disk, in its own window.",
+    tint: "apps",
+  },
+  {
+    name: "C library",
+    tag: "what programs call",
+    line: "Salow OS ships its own C library, so a C program built against it runs here.",
+    tint: "library",
+  },
+  {
+    name: "Kernel",
+    tag: "what touches the machine",
+    line: "It starts the machine, starts the programs, draws the screen and keeps the files. Not Linux, and not built on one.",
+    tint: "kernel",
+  },
+];
+
+const today = [
+  {
+    name: "It boots in 256 MB of RAM",
+    detail:
+      "The small edition. That is the laptop in the cupboard that stopped keeping up. It runs on hardware people already own.",
+  },
+  {
+    name: "It loads real websites in its own engine",
+    detail:
+      "Wikipedia, BBC, CNN and Apple render in Salow's browser engine. It is not a wrapper around someone else's browser.",
+  },
+  {
+    name: "Eleven Indian scripts render out of the box",
+    detail:
+      "Hindi, Marathi, Bengali, Tamil, Telugu, Kannada, Malayalam, Gujarati, Punjabi, Odia and Sinhala, on the 256 MB build. For most of the country that is the difference between a computer that works and one that does not.",
+  },
+  {
+    name: "Every app asks before it acts",
+    detail:
+      "An app asks the kernel before it reads a file, opens a socket or reaches the microphone.",
+  },
+  {
+    name: "Fourteen accessibility apps ship inside it",
+    detail:
+      "Narrator, Magnifier, Captions, Accessibility Check, Contrast Checker, Focus Outline, Display Options, Adaptive Glass, Theme Changer, Keyboard Navigation, Sticky Keys and Pointing Assist are among them.",
+  },
+  {
+    name: "A shell your hands already know",
+    detail: "Alt+Tab, window snapping, a power menu, a lock screen. The shortcuts sit where Windows put them.",
+  },
+];
+
+const audience = [
+  "A student who needs a computer, not a new one.",
+  "A small office running on hardware nobody wants to replace.",
+  "Someone who writes in a script most software ignores.",
+];
+---
+
+<Layout
+  title={title}
+  description={description}
+  canonicalPath={canonicalPath}
+  bodyClass="bg-cream-200 text-slate-800 font-sans antialiased selection:bg-maroon selection:text-white"
+  activePath={canonicalPath}
+  noindex={false}
+>
+  <main class="osx-world">
+    <div class="osx-inner">
+      <header class="osx-lead">
+        <div class="osx-mark" aria-hidden="true"></div>
+        <p class="osx-eyebrow">Salow OS &middot; in development</p>
+        <h1 class="osx-display">A desktop operating system written from the kernel up.</h1>
+        <p class="osx-sub">
+          Its own kernel. Its own C library. Its own browser engine. Not a Linux distribution with a new face on it. It
+          runs in a test machine today, built at Salow Technologies.
+        </p>
+      </header>
+
+      <figure class="osx-hero">
+        <div class="osx-frame">
+          <img
+            src="/assets/salow-os/hello.png"
+            width="1280"
+            height="800"
+            alt="The Salow OS desktop: twelve app icons down the left of a peach, lilac and blue wallpaper, an open window titled Hello from Salow OS showing processor, memory, display and memory manager readings, and the round Start button at the bottom centre"
+            fetchpriority="high"
+            decoding="async"
+          />
+        </div>
+        <figcaption>The desktop in the test machine, 11 December 2026.</figcaption>
+      </figure>
+
+      <section class="osx-section">
+        <p class="osx-label">Checked in the test machine</p>
+        <h2 class="osx-heading">What it does today</h2>
+        <div class="osx-rows">
+          {
+            today.map((item) => (
+              <div class="osx-row">
+                <h3 class="osx-row-name">{item.name}</h3>
+                <p class="osx-row-detail">{item.detail}</p>
+              </div>
+            ))
+          }
+        </div>
+        <p class="osx-note">Each line checked on 11 December 2026 in the test machine, not on a laptop.</p>
+      </section>
+
+      <section class="osx-section">
+        <p class="osx-label">Built in</p>
+        <h2 class="osx-heading">More of what is already inside it</h2>
+
+        <h3 class="osx-group-name">The desktop</h3>
+        <div class="osx-feats">
+          <div class="osx-feat">
+            <span class="osx-feat-name">Drawn by the OS itself</span>
+            <p>The shell, the wallpaper and every window are drawn by Salow's own code, so it looks the same on every
+              machine that boots it.</p>
+          </div>
+          <div class="osx-feat">
+            <span class="osx-feat-name">A Start button you can drop anywhere</span>
+            <p>It rests as a ball at the bottom of the screen, and the dock opens where you left it.</p>
+          </div>
+          <div class="osx-feat">
+            <span class="osx-feat-name">Window snapping and Alt+Tab</span>
+            <p>Windows snap to the edges and switch with the shortcuts your hands already know.</p>
+          </div>
+          <div class="osx-feat">
+            <span class="osx-feat-name">A lock screen and a power menu</span>
+            <p>Lock, sleep, restart or shut down, the way a Mac or a PC does it.</p>
+          </div>
+          <div class="osx-feat">
+            <span class="osx-feat-name">An icon for every app</span>
+            <p>Ninety-one icons drawn by hand, each one showing what its app does.</p>
+          </div>
+        </div>
+
+        <h3 class="osx-group-name">Built into the OS</h3>
+        <div class="osx-feats">
+          <div class="osx-feat">
+            <span class="osx-feat-name">App Library</span>
+            <p>Every app on the machine as a card grid, read live from the disk. Type to filter, Enter to open.</p>
+          </div>
+          <div class="osx-feat">
+            <span class="osx-feat-name">System Monitor</span>
+            <p>Processor and memory, live, with a treemap of what is using the processor.</p>
+          </div>
+          <div class="osx-feat">
+            <span class="osx-feat-name">Terminal</span>
+            <p>A real shell, running the OS's own programs.</p>
+          </div>
+          <div class="osx-feat">
+            <span class="osx-feat-name">Files and File Search</span>
+            <p>Browse with thumbnails, and search the disk by name.</p>
+          </div>
+          <div class="osx-feat">
+            <span class="osx-feat-name">Screenshot and screen recorder</span>
+            <p>Capture the screen, or record what happens on it.</p>
+          </div>
+          <div class="osx-feat">
+            <span class="osx-feat-name">QR Maker</span>
+            <p>Your own colours, a gradient, a frame and a label, exported at the scale you pick.</p>
+          </div>
+          <div class="osx-feat">
+            <span class="osx-feat-name">Screen ruler</span>
+            <p>Measure anything on the screen in pixels, centimetres or inches.</p>
+          </div>
+          <div class="osx-feat">
+            <span class="osx-feat-name">Character map and emoji</span>
+            <p>Every glyph the fonts carry, ready to copy into anything.</p>
+          </div>
+          <div class="osx-feat">
+            <span class="osx-feat-name">Password Vault</span>
+            <p>Passwords kept by the OS itself, not by a browser.</p>
+          </div>
+          <div class="osx-feat">
+            <span class="osx-feat-name">Clipboard history</span>
+            <p>Everything you copied, still there when you need it again.</p>
+          </div>
+        </div>
+
+        <h3 class="osx-group-name">The apps inside it</h3>
+        <p class="osx-applist">
+          Writer, Notes, Sticky notes, To-do, Journal, Habits, Expense, Invoice, Bookings, Calculator, Clock, World
+          clock, Stopwatch, Pomodoro timer, Unit converter, Whiteboard, Draw pad, Photos, Mail, SALOW-V and Diagram.
+        </p>
+      </section>
+
+      <section class="osx-section">
+        <p class="osx-label">Who it is for</p>
+        <ul class="osx-audience">
+          {audience.map((line) => <li>{line}</li>)}
+        </ul>
+      </section>
+
+      <section class="osx-section">
+        <p class="osx-label">The build</p>
+        <h2 class="osx-heading">Three layers, all ours</h2>
+        <p class="osx-key">
+          Salow OS is not a Linux distribution. The kernel, the C library and the browser engine are Salow's own code.
+        </p>
+        <p class="osx-body">
+          So the layers under a program are ours to fix, and nothing arrives from another operating system that we
+          cannot see inside.
+        </p>
+        <div class="osx-stack">
+          {
+            layers.map((layer) => (
+              <div class="osx-layer" data-tint={layer.tint}>
+                <span class="osx-layer-name">{layer.name}</span>
+                <p class="osx-layer-line">{layer.line}</p>
+                <span class="osx-layer-tag">{layer.tag}</span>
+              </div>
+            ))
+          }
+          <div class="osx-layer osx-layer-base">
+            <span class="osx-layer-name">Firmware</span>
+            <p class="osx-layer-line">
+              The PC's own firmware starts the OS and hands it a screen to draw on.
+            </p>
+            <span class="osx-layer-tag">what starts it</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="osx-section">
+        <p class="osx-label">Up close</p>
+        <h2 class="osx-heading">The shell, at the size you use it</h2>
+        <figure class="osx-detail osx-detail-window">
+          <img
+            src="/assets/salow-os/hello-window.png"
+            width="580"
+            height="362"
+            loading="lazy"
+            decoding="async"
+            alt="Close view of the Hello window: a rounded window with a tinted title bar, four rows reading processor, memory, display and memory manager, a Hello button and a slider at 60 percent"
+          />
+          <figcaption>The Hello window, showing the machine's own readings.</figcaption>
+        </figure>
+        <figure class="osx-detail osx-detail-icons">
+          <img
+            src="/assets/salow-os/icons.png"
+            width="330"
+            height="442"
+            loading="lazy"
+            decoding="async"
+            alt="Close view of twelve app icons in soft pastel squares: Salowdata, Music, Files, Desktop, Videos, Store, Documents, Trash, Settings, Downloads, Photos and Calculator"
+          />
+          <figcaption>Every app has its own icon, drawn for what it does.</figcaption>
+        </figure>
+        <p class="osx-note">Both views are cropped from the frame above.</p>
+      </section>
+
+      <section class="osx-section osx-wait">
+        <div class="osx-wait-card">
+          <p class="osx-label">The waitlist</p>
+          <h2 class="osx-heading">Hear when there is a build</h2>
+          <p class="osx-body">When there is a build, you will hear first: one message, and nothing else.</p>
+          <div class="osx-wait-field">
+            <span class="osx-address" id="osx-address">info@salowtech.com</span>
+            <button class="osx-copy" type="button" id="osx-copy" data-copy="info@salowtech.com">Copy address</button>
+          </div>
+          <p class="osx-note">Send one line to that address and you are on the list.</p>
+        </div>
+      </section>
+
+      <p class="osx-closing">
+        Salow OS is in development at Salow Technologies. Frames and facts checked 11 December 2026.
+      </p>
+    </div>
+  </main>
+</Layout>
+
+<script>
+  const copy = document.getElementById("osx-copy");
+  copy?.addEventListener("click", async () => {
+    const text = copy.dataset.copy || "";
+    try {
+      await navigator.clipboard.writeText(text);
+      copy.textContent = "Copied";
+      setTimeout(() => {
+        copy.textContent = "Copy address";
+      }, 2000);
+    } catch {
+      copy.textContent = text;
+    }
+  });
+</script>
+
+<style is:global>
+  /* ---------------------------------------------------------------------------
+     Salow OS page.
+     The page is built out of the OS's own material: the wallpaper's peach,
+     lilac and sky, the Start button's violet, and the rounded window shape.
+     Colours are sampled from the desktop frame in /assets/salow-os/desktop.png.
+     Every class is prefixed osx- so it cannot match a site class.
+  --------------------------------------------------------------------------- */
+  .osx-world {
+    --osx-ink: #241e3d;
+    --osx-ink-2: #565079;
+    --osx-ink-3: #7d77a0;
+    --osx-hairline: rgba(58, 44, 120, 0.13);
+    --osx-violet: #6a55e0;
+    padding: 104px 0 0;
+    color: var(--osx-ink);
+    background:
+      radial-gradient(70% 42% at 6% 0%, rgba(252, 217, 200, 0.55) 0%, rgba(252, 217, 200, 0) 70%),
+      radial-gradient(64% 40% at 96% 2%, rgba(198, 190, 255, 0.6) 0%, rgba(198, 190, 255, 0) 72%),
+      linear-gradient(180deg, #fbf9ff 0%, #f7f4ff 42%, #f5f7ff 100%);
+    padding-bottom: 0;
+  }
+
+  .osx-inner {
+    width: 100%;
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 0 20px 64px;
+  }
+
+  .osx-mark {
+    width: 44px;
+    height: 4px;
+    border-radius: 2px;
+    margin-bottom: 22px;
+    background: linear-gradient(90deg, #fcd9c8 0%, #c6beff 50%, #bcc7ff 100%);
+  }
+
+  .osx-eyebrow {
+    margin: 0;
+    font-size: 11px;
+    line-height: 20px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--osx-violet);
+  }
+
+  .osx-display {
+    margin: 12px 0 0;
+    max-width: 20ch;
+    font-size: clamp(32px, 6vw, 58px);
+    font-weight: 600;
+    line-height: 1.04;
+    letter-spacing: -0.035em;
+    color: var(--osx-ink);
+    text-wrap: balance;
+  }
+
+  .osx-sub {
+    margin: 20px 0 0;
+    max-width: 60ch;
+    font-size: 15px;
+    line-height: 26px;
+    color: var(--osx-ink-2);
+  }
+
+  .osx-hero {
+    margin: 32px 0 0;
+  }
+
+  .osx-frame {
+    position: relative;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow:
+      0 0 0 1px rgba(60, 44, 120, 0.1),
+      0 3px 6px rgba(60, 44, 120, 0.06),
+      0 42px 72px -34px rgba(60, 44, 120, 0.55);
+    animation: osx-rise 900ms cubic-bezier(0.2, 0.7, 0.3, 1) both;
+  }
+
+  .osx-frame img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .osx-frame::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55);
+    pointer-events: none;
+  }
+
+  .osx-hero figcaption,
+  .osx-detail figcaption {
+    margin-top: 12px;
+    font-size: 12px;
+    line-height: 20px;
+    color: var(--osx-ink-3);
+  }
+
+  .osx-section {
+    margin-top: 72px;
+  }
+
+  .osx-label {
+    margin: 0;
+    font-size: 11px;
+    line-height: 20px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--osx-violet);
+  }
+
+  .osx-heading {
+    margin: 10px 0 0;
+    font-size: clamp(24px, 3.4vw, 34px);
+    font-weight: 600;
+    line-height: 1.16;
+    letter-spacing: -0.03em;
+    color: var(--osx-ink);
+    text-wrap: balance;
+  }
+
+  .osx-key {
+    margin: 18px 0 0;
+    max-width: 46ch;
+    font-size: 18px;
+    line-height: 29px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    color: var(--osx-ink);
+  }
+
+  .osx-body {
+    margin: 14px 0 0;
+    max-width: 62ch;
+    font-size: 15px;
+    line-height: 26px;
+    color: var(--osx-ink-2);
+  }
+
+  /* --- who it is for ----------------------------------------------------- */
+
+  .osx-audience {
+    margin: 22px 0 0;
+    padding: 0;
+    list-style: none;
+    max-width: 52ch;
+  }
+
+  .osx-audience li {
+    position: relative;
+    padding: 0 0 0 22px;
+    margin-top: 14px;
+    font-size: clamp(18px, 2.2vw, 22px);
+    line-height: 1.4;
+    font-weight: 500;
+    letter-spacing: -0.015em;
+    color: var(--osx-ink);
+  }
+
+  .osx-audience li:first-child {
+    margin-top: 0;
+  }
+
+  .osx-audience li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.62em;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #fcd9c8 0%, #c6beff 60%, #bcc7ff 100%);
+  }
+
+  /* --- the stack --------------------------------------------------------- */
+
+  .osx-stack {
+    margin-top: 26px;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 0 0 1px var(--osx-hairline);
+  }
+
+  .osx-layer {
+    display: grid;
+    gap: 4px;
+    padding: 16px 18px;
+    border-top: 1px solid rgba(58, 44, 120, 0.08);
+  }
+
+  .osx-layer:first-child {
+    border-top: 0;
+  }
+
+  .osx-layer[data-tint="apps"] {
+    background: linear-gradient(180deg, rgba(252, 217, 200, 0.62), rgba(252, 217, 200, 0.34));
+  }
+
+  .osx-layer[data-tint="library"] {
+    background: linear-gradient(180deg, rgba(198, 190, 255, 0.55), rgba(198, 190, 255, 0.3));
+  }
+
+  .osx-layer[data-tint="kernel"] {
+    background: linear-gradient(180deg, rgba(188, 199, 255, 0.5), rgba(188, 199, 255, 0.3));
+  }
+
+  .osx-layer-base {
+    background: rgba(255, 255, 255, 0.62);
+  }
+
+  .osx-layer-name {
+    font-size: 17px;
+    line-height: 24px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--osx-ink);
+  }
+
+  .osx-layer-line {
+    margin: 0;
+    font-size: 14px;
+    line-height: 22px;
+    color: var(--osx-ink-2);
+  }
+
+  .osx-layer-tag {
+    font-size: 12px;
+    line-height: 20px;
+    color: var(--osx-ink-3);
+  }
+
+  /* --- what it does today ------------------------------------------------ */
+
+  .osx-rows {
+    margin-top: 26px;
+    border-top: 1px solid var(--osx-hairline);
+  }
+
+  .osx-row {
+    padding: 18px 0;
+    border-bottom: 1px solid var(--osx-hairline);
+  }
+
+  .osx-row-name {
+    margin: 0;
+    font-size: 16px;
+    line-height: 24px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--osx-ink);
+  }
+
+  .osx-row-detail {
+    margin: 6px 0 0;
+    max-width: 66ch;
+    font-size: 14px;
+    line-height: 23px;
+    color: var(--osx-ink-2);
+  }
+
+  .osx-note {
+    margin: 14px 0 0;
+    font-size: 12px;
+    line-height: 20px;
+    color: var(--osx-ink-3);
+  }
+
+  /* --- more of what is inside ------------------------------------------- */
+
+  .osx-group-name {
+    margin: 34px 0 0;
+    font-size: 15px;
+    line-height: 22px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--osx-ink);
+  }
+
+  .osx-feats {
+    display: grid;
+    gap: 16px;
+    margin-top: 14px;
+  }
+
+  .osx-feat {
+    padding: 14px 16px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.62);
+    box-shadow: 0 0 0 1px var(--osx-hairline);
+  }
+
+  .osx-feat-name {
+    display: block;
+    font-size: 15px;
+    line-height: 22px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--osx-ink);
+  }
+
+  .osx-feat p {
+    margin: 5px 0 0;
+    font-size: 14px;
+    line-height: 22px;
+    color: var(--osx-ink-2);
+  }
+
+  .osx-applist {
+    margin: 14px 0 0;
+    max-width: 74ch;
+    font-size: 15px;
+    line-height: 27px;
+    color: var(--osx-ink-2);
+  }
+
+  /* --- up close ---------------------------------------------------------- */
+
+  .osx-detail {
+    margin: 26px 0 0;
+  }
+
+  .osx-detail-window {
+    max-width: 760px;
+  }
+
+  .osx-detail-icons {
+    max-width: 330px;
+  }
+
+  .osx-detail img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 16px;
+    box-shadow:
+      0 0 0 1px rgba(60, 44, 120, 0.09),
+      0 18px 34px -22px rgba(60, 44, 120, 0.5);
+  }
+
+  /* --- waitlist ---------------------------------------------------------- */
+
+  .osx-wait-card {
+    box-sizing: border-box;
+    max-width: 640px;
+    padding: 26px 20px 28px;
+    border-radius: 22px;
+    background: #ffffff;
+    box-shadow:
+      0 0 0 1px rgba(60, 44, 120, 0.09),
+      0 26px 50px -32px rgba(60, 44, 120, 0.5);
+  }
+
+  .osx-wait-field {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-top: 20px;
+    padding: 10px 12px 10px 16px;
+    border-radius: 12px;
+    background: #fbfaff;
+    box-shadow: inset 0 0 0 1px var(--osx-hairline);
+  }
+
+  .osx-address {
+    flex: 1 1 auto;
+    min-width: 0;
+    font-size: 16px;
+    line-height: 28px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--osx-ink);
+    overflow-wrap: anywhere;
+  }
+
+  .osx-copy {
+    flex: 0 0 auto;
+    appearance: none;
+    border: 0;
+    cursor: pointer;
+    padding: 9px 16px;
+    border-radius: 10px;
+    font: inherit;
+    font-size: 13px;
+    line-height: 20px;
+    font-weight: 600;
+    color: #ffffff;
+    background: linear-gradient(180deg, #7b66ea 0%, #6a55e0 100%);
+    box-shadow: 0 8px 18px -10px rgba(90, 70, 210, 0.9);
+    transition: transform 160ms ease, filter 160ms ease;
+  }
+
+  .osx-copy:hover {
+    filter: brightness(1.05);
+  }
+
+  .osx-copy:active {
+    transform: translateY(1px);
+  }
+
+  .osx-copy:focus-visible {
+    outline: 2px solid #6a55e0;
+    outline-offset: 3px;
+  }
+
+  /* --- closing ----------------------------------------------------------- */
+
+  .osx-closing {
+    margin: 64px 0 0;
+    padding-bottom: 72px;
+    font-size: 12px;
+    line-height: 20px;
+    color: var(--osx-ink-3);
+  }
+
+  /* Transform only: the frame is never transparent, so the page reads the same
+     in a screenshot, in print and mid-animation. */
+  @keyframes osx-rise {
+    from {
+      transform: translateY(14px) scale(0.996);
+    }
+    to {
+      transform: none;
+    }
+  }
+
+  @media (min-width: 768px) {
+    .osx-world {
+      padding-top: 132px;
+    }
+
+    .osx-inner {
+      padding: 0 32px 88px;
+    }
+
+    .osx-sub {
+      font-size: 16px;
+      line-height: 28px;
+    }
+
+    .osx-hero {
+      margin-top: 44px;
+    }
+
+    .osx-section {
+      margin-top: 104px;
+    }
+
+    .osx-layer {
+      grid-template-columns: 150px minmax(0, 1fr) auto;
+      align-items: baseline;
+      gap: 0 24px;
+      padding: 20px 22px;
+    }
+
+    .osx-layer-name {
+      font-size: 18px;
+    }
+
+    .osx-layer-tag {
+      text-align: right;
+    }
+
+    .osx-row {
+      display: grid;
+      grid-template-columns: 300px minmax(0, 1fr);
+      gap: 0 36px;
+      align-items: baseline;
+      padding: 20px 0;
+    }
+
+    .osx-row-detail {
+      margin: 0;
+    }
+
+    .osx-feats {
+      grid-template-columns: 1fr 1fr;
+      gap: 18px 22px;
+    }
+
+    .osx-wait-card {
+      padding: 34px 34px 36px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .osx-frame {
+      animation: none;
+    }
+
+    .osx-copy {
+      transition: none;
+    }
+  }
+</style>
