@@ -7,6 +7,9 @@
  * and no app count, because none of those can be pointed at a frame.
  */
 import Layout from "../layouts/Layout.astro";
+import helloFrame from "../drafts/salow-os/hello.png";
+import helloWindow from "../drafts/salow-os/hello-window.png";
+import iconsFrame from "../drafts/salow-os/icons.png";
 
 const title = "Salow OS · A desktop operating system written from the kernel up";
 const description =
@@ -96,7 +99,7 @@ const audience = [
       <figure class="osx-hero">
         <div class="osx-frame">
           <img
-            src="/assets/salow-os/hello.png"
+            src={helloFrame.src}
             width="1280"
             height="800"
             alt="The Salow OS desktop: twelve app icons down the left of a peach, lilac and blue wallpaper, an open window titled Hello from Salow OS showing processor, memory, display and memory manager readings, and the round Start button at the bottom centre"
@@ -245,7 +248,7 @@ const audience = [
         <h2 class="osx-heading">The shell, at the size you use it</h2>
         <figure class="osx-detail osx-detail-window">
           <img
-            src="/assets/salow-os/hello-window.png"
+            src={helloWindow.src}
             width="580"
             height="362"
             loading="lazy"
@@ -256,7 +259,7 @@ const audience = [
         </figure>
         <figure class="osx-detail osx-detail-icons">
           <img
-            src="/assets/salow-os/icons.png"
+            src={iconsFrame.src}
             width="330"
             height="442"
             loading="lazy"
