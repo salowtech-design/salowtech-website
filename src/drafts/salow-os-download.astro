@@ -41,26 +41,31 @@ const ready = build.url !== "";
 const works = [
   {
     name: "It loads real websites in its own engine",
+    checked: "8 December 2026",
     detail:
       "Wikipedia, BBC, CNN and Apple render in Salow's browser engine. It is not a wrapper around someone else's browser.",
   },
   {
     name: "Eleven Indian scripts render out of the box",
+    checked: "5 December 2026",
     detail:
       "Hindi, Marathi, Bengali, Tamil, Telugu, Kannada, Malayalam, Gujarati, Punjabi, Odia and Sinhala. Arabic, Persian, Urdu, Hebrew, Chinese, Japanese, Korean and Thai render too.",
   },
   {
     name: "It runs C programs against its own C library",
+    checked: "27 November 2026",
     detail:
       "A C program built against Salow's own C library runs on it, because the library and the kernel underneath it are ours.",
   },
   {
     name: "The desktop is drawn by Salow's own code",
+    checked: "11 December 2026",
     detail:
       "Start menu, dock, window snapping, Alt+Tab, a lock screen and a power menu. The shortcuts sit where Windows put them.",
   },
   {
     name: "Accessibility ships inside it",
+    checked: "9 December 2026",
     detail:
       "Narrator, Magnifier, Captions, Contrast Checker, Focus Outline, Sticky Keys and Pointing Assist are part of the build, not add-ons.",
   },
@@ -69,33 +74,40 @@ const works = [
 const notYet = [
   {
     name: "It has never run on a real PC",
+    checked: "11 December 2026",
     detail:
       "Every line on this page was checked in a test machine, not on physical hardware. The first real laptop boot has not happened yet. Treat the USB steps below as instructions for a machine that may not work, not as a promise that it will.",
   },
   {
     name: "Apps installed from the Store do not launch",
+    checked: "11 December 2026",
     detail:
       "On the current build the loader is handed the wrong length for a downloaded app, so it never starts. That is being fixed. Until it is, treat the Store as a window you can look at.",
   },
   {
     name: "Wi-Fi, Bluetooth, sound and camera drivers are not in this build",
+    checked: "9 December 2026",
     detail:
       "Apps that need a microphone, a speaker or a camera open, but they cannot do their job. Plug in a wired network connection.",
   },
   {
     name: "Windows and Mac programs do not run on it",
+    checked: "3 December 2026",
     detail: "Windows support is a long way off, and Mac apps further.",
   },
   {
     name: "There is no dual boot",
+    checked: "3 December 2026",
     detail: "There is no boot menu that keeps another system on the same machine. This build boots from the stick.",
   },
   {
     name: "Voice Control and Voice Typing cannot transcribe yet",
+    checked: "9 December 2026",
     detail: "Both apps open. Neither can hear you until the audio driver lands.",
   },
   {
     name: "Large saves were failing in the last check",
+    checked: "5 December 2026",
     detail: "Saving a file of about 8 MB or more failed, and that is being fixed. Keep anything you care about somewhere else.",
   },
 ];
@@ -231,8 +243,9 @@ const schemaJson = {
           What works, and what does not
         </h2>
         <p class="mt-3 text-sm sm:text-base text-stone-600 leading-relaxed">
-          Both lists come from the test machine, not from a laptop. Where a line says something is missing, it is
-          missing from the build you are about to download, not planned for it.
+          Both lists come from the test machine, not from a laptop, and each line carries the date it was last
+          checked. Where a line says something is missing, it is missing from the build you are about to download,
+          not planned for it.
         </p>
       </div>
 
@@ -251,6 +264,7 @@ const schemaJson = {
               <li class="border-t border-stone-100 pt-4 first:border-0 first:pt-0">
                 <p class="text-sm font-semibold text-neutral-950 leading-snug">{item.name}</p>
                 <p class="mt-1 text-sm text-stone-600 leading-relaxed">{item.detail}</p>
+                <p class="mt-1.5 text-[11px] uppercase tracking-wider text-stone-400">checked {item.checked}</p>
               </li>
             ))}
           </ul>
@@ -270,6 +284,7 @@ const schemaJson = {
               <li class="border-t border-stone-100 pt-4 first:border-0 first:pt-0">
                 <p class="text-sm font-semibold text-neutral-950 leading-snug">{item.name}</p>
                 <p class="mt-1 text-sm text-stone-600 leading-relaxed">{item.detail}</p>
+                <p class="mt-1.5 text-[11px] uppercase tracking-wider text-stone-400">checked {item.checked}</p>
               </li>
             ))}
           </ul>
