@@ -27,7 +27,7 @@ const build = {
   edition: "Preview build",
   version: "", // e.g. "3.0 preview 1"
   checkedOn: "11 December 2026", // date of the test pass the two lists come from
-  releaseDate: "31 December 2026",
+  releaseDate: "1 January 2027",
   // Fill these four from the final artifact. While url is empty the page says
   // the build is not out yet instead of showing a dead download button.
   url: "",
@@ -37,6 +37,13 @@ const build = {
 };
 
 const ready = build.url !== "";
+
+const lead = {
+  name: "It has never run on a real PC",
+  checked: "11 December 2026",
+  detail:
+    "Every line on this page was checked in a test machine, not on physical hardware. The first real laptop boot has not happened yet. Treat the USB steps below as instructions for a machine that may not work, not as a promise that it will.",
+};
 
 const works = [
   {
@@ -66,12 +73,6 @@ const works = [
 ];
 
 const notYet = [
-  {
-    name: "It has never run on a real PC",
-    checked: "11 December 2026",
-    detail:
-      "Every line on this page was checked in a test machine, not on physical hardware. The first real laptop boot has not happened yet. Treat the USB steps below as instructions for a machine that may not work, not as a promise that it will.",
-  },
   {
     name: "Apps installed from the Store do not launch",
     checked: "11 December 2026",
@@ -223,6 +224,24 @@ const schemaJson = {
               The desktop in the test machine, {build.checkedOn}.
             </figcaption>
           </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- The one thing to read before the lists -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12">
+      <div class="rounded-3xl border border-[#E8D2CF] bg-[#FAF3F1] p-6 sm:p-8">
+        <div class="flex items-start gap-4">
+          <span class="shrink-0 inline-flex items-center justify-center w-10 h-10 rounded-full bg-[#7D3024] text-white">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v4m0 4h.01M10.3 3.9L2.4 17.4A1.5 1.5 0 003.7 19.7h16.6a1.5 1.5 0 001.3-2.3L13.7 3.9a1.5 1.5 0 00-2.6 0z" />
+            </svg>
+          </span>
+          <div class="min-w-0">
+            <p class="text-lg sm:text-xl font-bold text-[#7D3024] leading-snug">{lead.name}</p>
+            <p class="mt-2 text-sm sm:text-base text-stone-700 leading-relaxed max-w-3xl">{lead.detail}</p>
+            <p class="mt-2 text-[11px] uppercase tracking-wider text-stone-400">checked {lead.checked}</p>
+          </div>
         </div>
       </div>
     </section>
