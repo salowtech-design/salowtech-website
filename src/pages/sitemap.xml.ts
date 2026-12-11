@@ -1,6 +1,6 @@
 import { getCollection } from "astro:content";
 export async function GET() {
-  const routes = ["/", "/services", "/salow-os", "/software-development-company-surat", "/about-us", "/contact-us", "/web-development", "/mobile-app-development", "/crm-development", "/erp-development", "/hrm-payroll", "/ai-voice-assistant", "/seo-and-growth", "/blog", "/privacy-policy", "/terms-and-conditions"];
+  const routes = ["/", "/services", "/software-development-company-surat", "/about-us", "/contact-us", "/web-development", "/mobile-app-development", "/crm-development", "/erp-development", "/hrm-payroll", "/ai-voice-assistant", "/seo-and-growth", "/blog", "/privacy-policy", "/terms-and-conditions"];
   const posts = await getCollection("blog");
   for (const post of posts) routes.push(`/blog/${post.data.id || post.id}`);
   const escape = (value: string) => value.replaceAll("&", "&amp;").replaceAll("<", "&lt;");
