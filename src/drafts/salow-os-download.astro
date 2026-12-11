@@ -90,6 +90,12 @@ const notYet = [
       "The loader reads 178,621 bytes for a 111,976 byte file, because it reads the store as text. That is the bug being fixed.",
   },
   {
+    name: "It cannot read the files on a USB stick",
+    checked: "11 December 2026",
+    detail:
+      "The OS can read and write raw sectors on a stick, but there is no filesystem driver for the files on one, so a stick's contents never appear in Files. This is missing code, not a bug.",
+  },
+  {
     name: "On image 7ee2c38, Notepad and Settings did not open",
     checked: "11 December 2026",
     detail: "They failed before any save, on that image. The build in the frame above is a different one.",
